@@ -15,6 +15,13 @@ Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
 DNS: rekord `hwl` (CNAME → `bartoszosiej.github.io`, **proxied = false**) w strefie
 `hartwell-labs.pl` na Cloudflare; certyfikat HTTPS Pages: `approved`.
 
+**CI (`repo.yml`):** buduje wszystkie paczki i zostawia je jako artefakt.
+Publikacja na `gh-pages` jest warunkowa — wymaga sekretu `HWL_REPO_GPG_PASS`,
+bo klucz repozytorium ma hasło (`generate-key.sh` nie używał `--passphrase ''`).
+Bez tego sekretu job kończy się sukcesem z adnotacją i nic nie publikuje.
+Workflow klonuje `gh-pages` (nie force-pushuje), żeby nie skasować strony, `CNAME`
+i `hwl-os.gpg`.
+
 ## 1. Co istnieje w repozytorium
 
 ```
