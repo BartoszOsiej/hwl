@@ -1,17 +1,17 @@
 ---
-title: "Linie HWL OS — FOAL, Gaming, Office, Cybersecurity"
+title: "HWL OS lines — FOAL, Gaming, Office, Cybersecurity"
 url: https://hwl.hartwell-labs.pl/lines/
 canonical: https://hwl.hartwell-labs.pl/lines/
-lang: pl
+lang: en
 page_type: catalog
-description: "Cztery linie HWL OS na wspólnym fundamencie: FOAL (codzienny, LTS), Gaming (zen, Steam, Wine, gamescope), Office (dokumenty, druk, OnlyOffice) i Cybersecurity (ofensywa, audyt, sieć)."
+description: "Four HWL OS lines on a shared foundation: FOAL (everyday, LTS), Gaming (zen, Steam, Wine, gamescope), Office (documents, printing, OnlyOffice) and Cybersecurity (offensive work, audits, networking)."
 source_html: https://hwl.hartwell-labs.pl/lines/
 markdown_twin: https://hwl.hartwell-labs.pl/lines.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# Linie HWL OS — FOAL, Gaming, Office, Cybersecurity
+# HWL OS lines — FOAL, Gaming, Office, Cybersecurity
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -20,95 +20,95 @@ generator: tools/build-ai-pages.py
 
 ## Page content
 
-*Linie*
+*Lines*
 
-# Cztery zestawy paczek, jeden wygląd i jedne skróty.
+# Four package sets, one look and one set of keybindings.
 
-Hyprland, waybar, foot, wofi, sddm, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie jest SUPER+Enter.
+Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
 
 ## FOAL
 
-*01 · codzienny*
+*01 · everyday*
 
-System na co dzień, projektowany pod 8 GB RAM. Bez Steama i bez biurowego balastu: jądro LTS, Hyprland i narzędzia, do których prowadzą domyślne skróty.
+A system for daily use, designed around 8 GB of RAM. No Steam and no office ballast: LTS kernel, Hyprland and the tools the default shortcuts point at.
 
-| Warstwa | Zawartość |
+| Layer | Contents |
 |---|---|
-| Jądro | linux-lts + nagłówki |
-| Pulpit | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
-| Dopieszczenie | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
-| Typografia | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct i qt6-wayland dla aplikacji Qt |
+| Kernel | linux-lts plus headers |
+| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
+| Polish | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
+| Typography | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps |
 
 ## Gaming
 
-*02 · gry*
+*02 · gaming*
 
-Jądro linux-zen i pełny stos: Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud. Audio przez PipeWire z niskimi opóźnieniami.
+The linux-zen kernel and the full stack: Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud. Audio through low-latency PipeWire.
 
-| Warstwa | Zawartość |
+| Layer | Contents |
 |---|---|
-| Jądro | linux-zen (ntsync, niskie opóźnienia) |
-| GPU | Vulkan Intel, intel-media-driver, libva; NVIDIA Maxwell (580xx) jeszcze nie jest w repo |
-| Gry | steam, lutris, retroarch, wine, wine-mono, winetricks |
-| Warstwa wydajności | gamemode, mangohud, gamescope |
-| Pulpit | Hyprland domyślnie; plasma-meta jako opcja dla HDR i VRR |
+| Kernel | linux-zen (ntsync, low latency) |
+| GPU | Vulkan Intel, intel-media-driver, libva; NVIDIA Maxwell (580xx) is not in the repo yet |
+| Games | steam, lutris, retroarch, wine, wine-mono, winetricks |
+| Performance layer | gamemode, mangohud, gamescope |
+| Desktop | Hyprland by default; plasma-meta as an option for HDR and VRR |
 
-Uczciwie:
- sterowniki NVIDIA 580xx nie są częścią Archa — muszą
-      powstać jako nasza paczka. Do pierwszego bootu wystarcza iGPU Intela; offload
-      Optimusa jest w planie.
+Honestly:
+ NVIDIA 580xx drivers are not part of Arch — they have to
+      be built as our package. The Intel iGPU is enough for the first boot; Optimus
+      offload is planned.
     
 
 ## Office
 
-*03 · biuro*
+*03 · office*
 
-Dokumenty, druk, skan, poczta, zdalne pulpity. Fonty o metrykach Worda, żeby pliki z Windowsa nie rozjeżdżały się przy otwieraniu.
+Documents, printing, scanning, mail, remote desktops. Word-metric fonts so files from Windows do not fall apart when opened.
 
-| Warstwa | Zawartość |
+| Layer | Contents |
 |---|---|
-| Dokumenty | libreoffice-fresh jako baza zgodności; OnlyOffice jako nasza paczka onlyoffice-bin |
-| PDF i OCR | papers, okular, tesseract (+ polski), ghostscript |
-| Fonty | ttf-liberation, ttf-carlito, ttf-caladea — metryki Arial, Calibri, Cambria |
-| Druk i skan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
-| Praca zdalna | thunderbird, nextcloud-client, remmina, keepassxc |
-| Grafika | gimp, inkscape |
+| Documents | libreoffice-fresh as the compatibility base; OnlyOffice as our onlyoffice-bin package |
+| PDF and OCR | papers, okular, tesseract (with Polish), ghostscript |
+| Fonts | ttf-liberation, ttf-carlito, ttf-caladea — Arial, Calibri, Cambria metrics |
+| Print and scan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
+| Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
+| Graphics | gimp, inkscape |
 
 ## Cybersecurity
 
-*04 · bezpieczeństwo*
+*04 · security*
 
-Środowisko do testów penetracyjnych i audytu: rozpoznanie, podsłuch, łamanie haseł, inżynieria odwrotna, anonimizacja i higiena systemu.
+An environment for penetration tests and audits: reconnaissance, sniffing, password cracking, reverse engineering, anonymisation and system hygiene.
 
-| Obszar | Narzędzia |
+| Area | Tools |
 |---|---|
-| Rozpoznanie | nmap, rustscan, nikto, gobuster |
-| Sieć | wireshark-qt, tcpdump, bettercap, mitmproxy, kismet, aircrack-ng, reaver |
-| Hasła | hashcat, john, hydra |
-| Web i exploity | sqlmap, exploitdb, metasploit, zaproxy |
+| Reconnaissance | nmap, rustscan, nikto, gobuster |
+| Networking | wireshark-qt, tcpdump, bettercap, mitmproxy, kismet, aircrack-ng, reaver |
+| Passwords | hashcat, john, hydra |
+| Web and exploits | sqlmap, exploitdb, metasploit, zaproxy |
 | Reverse engineering | radare2, binwalk, ghidra |
-| Anonimizacja | tor, torsocks, proxychains-ng, macchanger |
-| Higiena | keepassxc, lynis |
+| Anonymisation | tor, torsocks, proxychains-ng, macchanger |
+| Hygiene | keepassxc, lynis |
 
-## Co jest identyczne w każdej linii
+## What is identical in every line
 
-*Wspólne*
+*Shared*
 
 #### Rice
 
-Konfiguracje Hyprlanda, waybara, foota, wofi, hyprlocka i hypridle w /etc/skel — nowe konto dostaje je od razu.
+Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel — a new account gets them immediately.
 
-#### Skróty
+#### Shortcuts
 
-Każdy skrót ma zainstalowane narzędzie: bez grim/slurp zrzut ekranu nie działa, bez cliphist nie ma historii schowka.
+Every shortcut has its tool installed: without grim/slurp screenshots fail, without cliphist there is no clipboard history.
 
-#### Instalator
+#### Installer
 
-Ten sam hwl-installer, ta sama struktura btrfs i systemd-boot. Różni się tylko lista paczek.
+The same hwl-installer, the same btrfs layout and systemd-boot. Only the package list differs.
 
-#### Repozytorium
+#### Repository
 
-Wszystkie linie czerpią z Archa plus [hwl] — żadna nie potrzebuje AUR.
+All lines pull from Arch plus [hwl] — none of them needs AUR.
 
 ---
 ## Visual specification
@@ -152,27 +152,27 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/lines/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
-   - Eyebrow (kicker, `--txt-3`, wersaliki): _Linie_
-   - H1: _Cztery zestawy paczek, jeden wygląd i jedne skróty._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie j_
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Lines_
+   - H1: _Four package sets, one look and one set of keybindings._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUP_
 3. **Sekcja `#foal`** — *FOAL*
-   - Kicker: _01 · codzienny_ (11–12px, wersaliki, `--txt-3`)
+   - Kicker: _01 · everyday_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
 4. **Sekcja `#gaming`** — *Gaming*
-   - Kicker: _02 · gry_ (11–12px, wersaliki, `--txt-3`)
+   - Kicker: _02 · gaming_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
 5. **Sekcja `#office`** — *Office*
-   - Kicker: _03 · biuro_ (11–12px, wersaliki, `--txt-3`)
+   - Kicker: _03 · office_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
 6. **Sekcja `#cyber`** — *Cybersecurity*
-   - Kicker: _04 · bezpieczeństwo_ (11–12px, wersaliki, `--txt-3`)
+   - Kicker: _04 · security_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
-7. **Sekcja `#wspolne`** — *Co jest identyczne w każdej linii*
-   - Kicker: _Wspólne_ (11–12px, wersaliki, `--txt-3`)
+7. **Sekcja `#shared`** — *What is identical in every line*
+   - Kicker: _Shared_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 4 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
-8. **Footer** — tło `--bg-subtle`, kolumny: Projekt, Zasoby, Dla maszyn, Firma (15 linków), na dobie fine-print z licencją i krajem.
+8. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 

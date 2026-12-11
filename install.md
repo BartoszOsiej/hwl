@@ -1,17 +1,17 @@
 ---
-title: "Instalacja HWL OS — netinstall w TUI"
+title: "Installing HWL OS — netinstall in a TUI"
 url: https://hwl.hartwell-labs.pl/install/
 canonical: https://hwl.hartwell-labs.pl/install/
-lang: pl
+lang: en
 page_type: guide
-description: "Jak zainstalować HWL OS: pobranie ISO 0.1.0, zapis na nośnik, boot w BIOS/UEFI, instalator netinstall (btrfs, systemd-boot), pierwsze kroki po instalacji i znane ograniczenia."
+description: "How to install HWL OS: download the 0.1.0 ISO, write it to a medium, boot in BIOS/UEFI, run the netinstall installer (btrfs, systemd-boot), first steps after install and known limitations."
 source_html: https://hwl.hartwell-labs.pl/install/
 markdown_twin: https://hwl.hartwell-labs.pl/install.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# Instalacja HWL OS — netinstall w TUI
+# Installing HWL OS — netinstall in a TUI
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -20,29 +20,29 @@ generator: tools/build-ai-pages.py
 
 ## Page content
 
-*Instalacja*
+*Installation*
 
-# Netinstall w konsoli, bez klikania w ciemno.
+# Netinstall in a console, not clicking in the dark.
 
-Instalator pokazuje plan przed wykonaniem. Domyślnie bierze cały dysk: 512 MB partycji EFI i resztę jako btrfs z subwolumenami. Nie ma ekranu wyboru języka ani LUKS-a — to jeszcze nie te wydania.
+The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet — those are not these releases.
 
-## Pobierz ISO
+## Download the ISO
 
-*Krok 1*
+*Step 1*
 
-Wydanie 0.1.0, 984 MB. Boot w BIOS i UEFI, konsola live z instalatorem.
+Release 0.1.0, 984 MB. Boots in BIOS and UEFI, live console with the installer.
 
 ```console
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
 ```
 
-Zapisz nośnik poprawnie.
- Zapis przez 
+Write the medium carefully.
+ Writing with 
 dd
- na zły dysk jest
-      nieodwracalny. Sprawdź 
+ to the wrong
+      disk is irreversible. Check 
 lsblk
- dwa razy — partycja, nie dysk z danymi.
+ twice — a partition, not the disk with your data.
     
 
 ```console
@@ -53,45 +53,45 @@ lsblk
 sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-## Uruchom instalator
+## Run the installer
 
-*Krok 2*
+*Step 2*
 
-Po zbootowaniu z nośnika jesteś w konsoli jako root. Instalator odmawia startu bez roota i nie pokaże dysku, na którym stoi aktualnie uruchomiony system.
+After booting from the medium you are in a root console. The installer refuses to start without root and never lists the disk your running system lives on.
 
 ```console
 hwl-installer --list
 ```
 
-Lista pokazuje tylko dyski nadające się na instalację — dysk z rootem i /boot jest ukryty, także gdy root siedzi na LVM lub dm.
+The list shows only disks suitable for installation — the disk holding root and /boot is hidden, including when root sits on LVM or dm.
 
 ```console
 hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
 ```
 
---dry-run wypisuje 34 kroki i pełne polecenia, nic nie dotykając. Linie: foal, gaming, office, cyber.
+--dry-run prints all 34 steps and the full commands without touching anything. Lines: foal, gaming, office, cyber.
 
 ```console
 hwl-installer
 ```
 
-Tryb interaktywny: wybór linii, dysku, hostname i hasła, potem ekran potwierdzenia — instalacja rusza dopiero po wpisaniu pełnej ścieżki dysku.
+Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen — installation starts only after you type the full disk path.
 
-| Co robi instalator | Szczegół |
+| What the installer does | Detail |
 |---|---|
-| Partycjonowanie | GPT: 512 MB EFI (ef00) + resztę jako btrfs (8304) |
+| Partitioning | GPT: 512 MB EFI (ef00) plus the rest as btrfs (8304) |
 | Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
-| Paczki | pacstrap z list linii, wszystko z oficjalnych mirrorów Archa |
-| Konfiguracja | fstab po UUID, strefa czasu, locale, hostname, PRETTY_NAME z nazwą linii |
-| Boot | systemd-boot i wpis hwl.conf z jądrem LTS i mikrokodem |
-| Konto | hwl w grupie wheel, sudoers, rice z /etc/skel |
-| Usługi | NetworkManager, timesyncd, fstrim, sddm; snapper na @snapshots |
+| Packages | pacstrap from the line's list, all from official Arch mirrors |
+| Configuration | UUID-based fstab, timezone, locale, hostname, PRETTY_NAME with the line name |
+| Boot | systemd-boot and an hwl.conf entry with the LTS kernel and microcode |
+| Account | hwl in group wheel, sudoers, rice from /etc/skel |
+| Services | NetworkManager, timesyncd, fstrim, sddm; snapper on @snapshots |
 
-## Pierwsze minuty po instalacji
+## First minutes after install
 
-*Krok 3*
+*Step 3*
 
-Hasło startowe to nazwa użytkownika. Zmień je od razu, potem dodaj repozytorium.
+The starting password equals the username. Change it immediately, then add the repository.
 
 ```console
 passwd
@@ -105,19 +105,19 @@ sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
 sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 ```
 
-Dalej wpis [hwl] w /etc/pacman.conf — gotowy fragment jest na stronie Repozytorium.
+Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Repository page.
 
-## Ograniczenia 0.1.0 — bez owijania
+## 0.1.0 limitations — no sugar-coating
 
-*Zanim zainstalujesz*
+*Before you install*
 
-| Ograniczenie | Co to znaczy w praktyce |
+| Limitation | What it means in practice |
 |---|---|
-| Cały dysk | Brak dual-bootu. Instalator nie dzieli dysku z istniejącym systemem. |
-| Bez LUKS | Szyfrowanie dysku jest w planie, nie w tym wydaniu. |
-| Stałe locale | pl_PL.UTF-8, Europe/Warsaw, klawiatura pl — bez ekranu wyboru. |
-| Hasło startowe | Równe nazwie użytkownika. Zmiana to pierwsza czynność po instalacji. |
-| Instalacja nietestowana na sprzęcie | Sprawdzone: --list i --dry-run na realnym dysku, boot ISO w QEMU. Pełna instalacja na dysk nie została jeszcze wykonana. |
+| Whole disk | No dual-boot. The installer does not share a disk with an existing system. |
+| No LUKS | Disk encryption is planned, not in this release. |
+| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl — no picker screen. |
+| Starting password | Equal to the username. Changing it is the first thing to do. |
+| Install not tested on hardware | Verified: --list and --dry-run on a real disk, ISO boot in QEMU. A full install to disk has not been performed yet. |
 
 ---
 ## Visual specification
@@ -161,24 +161,24 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/install/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
-   - Eyebrow (kicker, `--txt-3`, wersaliki): _Instalacja_
-   - H1: _Netinstall w konsoli, bez klikania w ciemno._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Instalator pokazuje plan przed wykonaniem. Domyślnie bierze cały dysk: 512 MB partycji EFI i resztę jako btrfs z subwolumenami. Nie ma ekranu wyboru języka ani _
-3. **Sekcja `#pobierz`** — *Pobierz ISO*
-   - Kicker: _Krok 1_ (11–12px, wersaliki, `--txt-3`)
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Installation_
+   - H1: _Netinstall in a console, not clicking in the dark._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no lan_
+3. **Sekcja `#download`** — *Download the ISO*
+   - Kicker: _Step 1_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-4. **Sekcja `#instalator`** — *Uruchom instalator*
-   - Kicker: _Krok 2_ (11–12px, wersaliki, `--txt-3`)
+4. **Sekcja `#installer`** — *Run the installer*
+   - Kicker: _Step 2_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka); 1 tabel
-5. **Sekcja `#po`** — *Pierwsze minuty po instalacji*
-   - Kicker: _Krok 3_ (11–12px, wersaliki, `--txt-3`)
+5. **Sekcja `#after`** — *First minutes after install*
+   - Kicker: _Step 3_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-6. **Sekcja `#ograniczenia`** — *Ograniczenia 0.1.0 — bez owijania*
-   - Kicker: _Zanim zainstalujesz_ (11–12px, wersaliki, `--txt-3`)
+6. **Sekcja `#limits`** — *0.1.0 limitations — no sugar-coating*
+   - Kicker: _Before you install_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel
-7. **Footer** — tło `--bg-subtle`, kolumny: Projekt, Zasoby, Dla maszyn, Firma (15 linków), na dobie fine-print z licencją i krajem.
+7. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 
