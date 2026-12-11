@@ -1,43 +1,44 @@
 # HWL OS
 
-Dystrybucja Linuksa oparta na Arch Linuksie, rozwijana w [Hartwell Labs](https://hartwell-labs.pl).
-Cztery linie na wspólnym fundamencie, instalator netinstall i własne, podpisane
-repozytorium paczek. **Zero AUR w produkcji.**
+An Arch Linux distribution built by [Hartwell Labs](https://hartwell-labs.pl).
+Four lines on a shared foundation, a netinstall installer and our own signed
+package repository. **No AUR in production.**
 
-Strona i repozytorium paczek: **https://hwl.hartwell-labs.pl**
-ISO i OnlyOffice: [Releases](https://github.com/BartoszOsiej/hwl/releases)
+Site and package repository: **https://hwl.hartwell-labs.pl**
+ISO and OnlyOffice: [Releases](https://github.com/BartoszOsiej/hwl/releases)
+Docs: [wiki.hartwell-labs.pl/projects/hwl-os](https://wiki.hartwell-labs.pl/projects/hwl-os/)
 
-## Linie
+## Lines
 
-| Linia | Jądro | Do czego |
+| Line | Kernel | For |
 |---|---|---|
-| **FOAL** | `linux-lts` | Codzienny system, projektowany pod 8 GB RAM. Hyprland, bez balastu gamingowego. |
-| **Gaming** | `linux-zen` | Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud, PipeWire niskich opóźnień. |
-| **Office** | `linux-lts` | Dokumenty, druk, skan, OCR, poczta, RDP. Fonty o metrykach Worda, OnlyOffice jako nasza paczka. |
-| **Cybersecurity** | `linux-lts` | Nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor, KeePassXC, lynis. |
+| **FOAL** | `linux-lts` | Everyday system, designed around 8 GB RAM. Hyprland, no gaming or office ballast. |
+| **Gaming** | `linux-zen` | Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud, low-latency PipeWire. |
+| **Office** | `linux-lts` | Documents, printing, scanning, OCR, mail, RDP. Word-metric fonts, OnlyOffice as our package. |
+| **Cybersecurity** | `linux-lts` | nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor, KeePassXC, lynis. |
 
-W każdej linii ten sam pulpit (Hyprland), ten sam rice z `/etc/skel`, ta sama struktura
-btrfs i ten sam instalator. Różni się zestaw paczek, nie skróty klawiszowe.
+Every line ships the same desktop (Hyprland), the same rice from `/etc/skel`,
+the same btrfs layout and the same installer. Only the package set differs.
 
-## Instalacja w skrócie
+## Install in short
 
 ```bash
 # 1. ISO (984 MB, BIOS + UEFI)
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
 sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
-# 2. po zbootowaniu — najpierw plan, potem instalacja
+# 2. after booting the medium — plan first, then install
 hwl-installer --list
 hwl-installer --dry-run -v --disk /dev/nvme0n1 --line foal
 hwl-installer
 
-# 3. po instalacji: hasło i repozytorium
+# 3. after install: password and repository
 passwd
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
 sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 ```
 
-Wpis do `/etc/pacman.conf`:
+Entry for `/etc/pacman.conf`:
 
 ```ini
 [hwl]
@@ -45,42 +46,43 @@ SigLevel = Required DatabaseOptional
 Server = https://hwl.hartwell-labs.pl/$arch
 ```
 
-Pełna instrukcja: https://hwl.hartwell-labs.pl/install/
+Full guide: https://hwl.hartwell-labs.pl/install/
 
-## Repozytorium `[hwl]`
+## The `[hwl]` repository
 
-Klucz: `913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41`
+Key: `913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41`
 (`https://hwl.hartwell-labs.pl/hwl-os.gpg`)
 
-| Paczka | Co to |
+| Package | What it is |
 |---|---|
-| `hwl-keyring` | Klucz PGP repozytorium |
-| `hwl-mirrorlist` | Mirrory Archa + konwencja HWL |
-| `hwl-installer` | Instalator netinstall (Rust, ratatui) |
-| `talus-monitor` | Monitor systemu Talus |
-| `onlyoffice-bin` | OnlyOffice Desktop Editors — **asset Release'a**, nie w repo git (368 MB vs limit 100 MB) |
+| `hwl-keyring` | Repository PGP key |
+| `hwl-mirrorlist` | Arch mirrors plus the HWL configuration convention |
+| `hwl-installer` | Netinstall installer (Rust, ratatui) |
+| `talus-monitor` | Talus system monitor |
+| `onlyoffice-bin` | OnlyOffice Desktop Editors — a **release asset**, not in git (368 MB vs the 100 MB limit) |
 
-Repo zawiera **tylko to, czego nie ma w Archu** — inaczej Pages przekroczyłby limity.
+The repository holds **only what Arch does not ship** — otherwise Pages would blow
+its limits.
 
-## Struktura projektu
+## Project layout
 
 ```
-hwl-os/          # cztery linie mkosi (configi, mkosi.extra, mkosi.finalize)
-hwl-iso/         # profil archiso: ISO netinstall (BIOS + UEFI)
-hwl-installer/   # instalator TUI (Rust + ratatui), źródła
-hwl-pkgs/        # PKGBUILD-y paczek z [hwl]
-site/            # strona hwl.hartwell-labs.pl + generator .md (llms.txt)
-.github/         # CI: budowa paczek i publikacja repo
-Plans.md         # plan techniczny i decyzje
-STATUS.md        # stan na dziś: co sprawdzone, co nie
+hwl-os/          four mkosi lines (configs, mkosi.extra, mkosi.finalize)
+hwl-iso/         archiso profile: netinstall ISO (BIOS + UEFI)
+hwl-installer/   TUI installer sources (Rust + ratatui)
+hwl-pkgs/        PKGBUILDs for the [hwl] packages
+site/            hwl.hartwell-labs.pl sources + .md/llms.txt generator
+.github/         CI: package build and repository publishing
+Plans.md         technical plan and decisions (Polish)
+STATUS.md        dated state: what is verified, what is not (Polish)
 ```
 
-## Budowanie
+## Building
 
-Obrazy linii (mkosi, host Arch):
+Line images (mkosi, Arch host):
 
 ```bash
-cd hwl-os/foal && mkosi --force     # albo gaming/office/cyber
+cd hwl-os/foal && mkosi --force     # or gaming/office/cyber
 ```
 
 ISO (archiso):
@@ -89,20 +91,24 @@ ISO (archiso):
 sudo mkarchiso -v -w /var/tmp/hwl-iso-work -o /var/tmp/hwl-iso-out hwl-iso
 ```
 
-Strona (wymaga `pandoc`? nie — tylko Pythona 3): patrz `site/tools/`.
+Site (Python 3 only; needs the site sources):
 
-## Stan 0.1.0 — bez marketingowego „production ready”
+```bash
+cd site && python3 tools/build-ai-pages.py      # HTML -> .md twins + llms.txt
+```
 
-Sprawdzone: boot ISO w QEMU do live roota, podpis bazy repo (`pacman -Sy` z wymaganą
-weryfikacją), obrazy FOAL i Office zamontowane i sprawdzone, instalator w `--list`
-i `--dry-run` na realnym sprzęcie, CI na zielono.
+## 0.1.0 status — no marketing “production ready”
 
-Nie testowane: instalacja na dysk, boot przez loader z firmware, NetworkManager
-w live, wygląd TUI i rice'a na ekranie, LUKS, dual-boot.
+Verified: ISO boot in QEMU to a live root, repository signature (`pacman -Sy` with
+required verification), FOAL and Office images mounted and checked, installer in
+`--list` and `--dry-run` on real hardware, CI green.
 
-Szczegóły i kolejność kroków: [STATUS.md](STATUS.md).
+Not tested: install to disk, boot via the firmware loader, NetworkManager in live,
+TUI and rice appearance on a screen, LUKS, dual-boot.
 
-## Licencja
+Details and the order of next steps: [STATUS.md](STATUS.md).
 
-Kod narzędzi i konfiguracje: MIT. Paczki firm trzecich zachowują własne licencje
-(Arch, OnlyOffice, Talus). Nazwa i logo Hartwell Labs nie są objęte licencją MIT.
+## Licence
+
+Tooling and configuration: MIT. Third-party packages keep their own licences
+(Arch, OnlyOffice, Talus). The Hartwell Labs name and logo are not MIT licensed.
