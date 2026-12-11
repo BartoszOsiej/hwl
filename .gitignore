@@ -18,3 +18,6 @@ hwl-iso/out/
 __pycache__/
 *.vmlinuz
 hwl-pkgs/talus-monitor/talus-*
+
+# notatki wewnętrzne (poza repo)
+Point rewards for AI.md
