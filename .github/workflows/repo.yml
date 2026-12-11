@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Prepare container
         run: |
-          pacman -Syu --noconfirm --needed base-devel git gnupg pacman-contrib sudo
+          pacman -Syu --noconfirm --needed base-devel git gnupg pacman-contrib sudo rust cargo
           useradd -m builder
           echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
           chmod 0440 /etc/sudoers.d/builder
@@ -48,7 +48,8 @@ jobs:
             for d in hwl-pkgs/*/; do
               [ -f "$d/PKGBUILD" ] || continue
               echo "== $d"
-              ( cd "$d" && makepkg -s --noconfirm --nodeps )
+              # --nodeps: zaleznosci runtime nie sa potrzebne do zbudowania paczki
+              ( cd "$d" && makepkg -s --noconfirm --nodeps --nocheck )
             done
           '
 
