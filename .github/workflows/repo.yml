@@ -38,6 +38,11 @@ jobs:
             exit 1
           fi
           echo "$HWL_REPO_GPG_KEY" | base64 -d | gpg --batch --import
+          # Brak TTY w kontenerze: bez trybu loopback gpg chce pinentry i pada
+          # na "Inappropriate ioctl for device". Klucz nie ma hasla.
+          mkdir -p ~/.gnupg && chmod 700 ~/.gnupg
+          printf 'batch\npinentry-mode loopback\n' > ~/.gnupg/gpg.conf
+          gpgconf --kill gpg-agent || true
           gpg --list-secret-keys
 
       - name: Build packages
@@ -66,7 +71,8 @@ jobs:
             -exec cp {} staging/x86_64/ \;
           cd staging/x86_64
           for p in *.pkg.tar.zst; do
-            gpg --batch --yes --detach-sign --use-agent -u "$HWL_REPO_GPG_KEY_ID" "$p"
+            gpg --batch --yes --pinentry-mode loopback --passphrase '' \
+              --detach-sign -u "$HWL_REPO_GPG_KEY_ID" "$p"
           done
           repo-add --sign --key "$HWL_REPO_GPG_KEY_ID" hwl.db.tar.gz *.pkg.tar.zst
           ls -lh
