@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>HWL OS lines: FOAL, Gaming, Office, Cybersecurity</title>
@@ -16,13 +17,15 @@
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/lines/" />
 <meta name="theme-color" content="#0a0e14" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/Inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/Inter-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header>
   <div class="container header-in">
@@ -42,7 +45,7 @@
   </div>
 </header>
 
-<div class="container hero" style="padding-bottom:36px;">
+<div class="container hero" id="main" style="padding-bottom:36px;">
   <div class="eyebrow">Lines</div>
   <h1>Four package sets, <span class="dim">one look and one set of keybindings.</span></h1>
   <p class="lede">Hyprland, waybar, foot, wofi, sddm, the same rice from <code>/etc/skel</code>

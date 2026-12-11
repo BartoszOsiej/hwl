@@ -1,0 +1,6 @@
+Contact: mailto:dev@hartwell-labs.pl
+Contact: https://hartwell-labs.pl/security
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, pl
+Canonical: https://hwl.hartwell-labs.pl/.well-known/security.txt
+Policy: https://hartwell-labs.pl/security
