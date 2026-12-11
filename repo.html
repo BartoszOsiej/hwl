@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Repozytorium [hwl] — paczki i klucz PGP</title>
+<meta name="description" content="Jak dodać podpisane repozytorium [hwl] do Arch Linuksa: klucz PGP 913F6098, wpis w pacman.conf, lista paczek, OnlyOffice z wydania GitHub i weryfikacja podpisu bazy." />
+<link rel="canonical" href="https://hwl.hartwell-labs.pl/repo.html" />
+<meta property="og:site_name" content="HWL OS" />
+<meta property="og:title" content="Repozytorium [hwl] — paczki i klucz PGP" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://hwl.hartwell-labs.pl/repo.html" />
+<meta name="theme-color" content="#0a0e14" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+
+<header>
+  <div class="container header-in">
+    <a class="logo" href="/">
+      <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HWL&nbsp;OS
+    </a>
+    <nav class="main">
+      <a href="/install.html">Instalacja</a>
+      <a href="/repo.html" aria-current="page">Repozytorium</a>
+      <a href="/lines.html">Linie</a>
+      <a href="/status.html">Status</a>
+      <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="container hero" style="padding-bottom:36px;">
+  <div class="eyebrow">Repozytorium</div>
+  <h1>Nasze paczki, <span class="dim">pod naszym kluczem.</span></h1>
+  <p class="lede">Repozytorium <code>[hwl]</code> zawiera tylko to, czego nie ma w Archu.
+     Baza jest podpisana kluczem <code>913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41</code>,
+     a weryfikacja podpisu jest wymagana — nie opcjonalna.</p>
+</div>
+
+<section id="dodaj">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Konfiguracja</div>
+      <h2>Dodanie repozytorium</h2>
+      <p>Trzy polecenia i jeden wpis w konfiguracji. Klucz trzeba lokalnie podpisać,
+         inaczej pacman odrzuci bazę — i dobrze.</p>
+    </div>
+    <div class="cmd">
+      <code>sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41</code>
+      <button class="cp" data-code="sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41">COPY</button>
+    </div>
+    <div class="cmd">
+      <code>sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41</code>
+      <button class="cp" data-code="sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41">COPY</button>
+    </div>
+    <pre class="block"><code># /etc/pacman.conf
+[hwl]
+SigLevel = Required DatabaseOptional
+Server = https://hwl.hartwell-labs.pl/$arch</code></pre>
+    <div class="cmd">
+      <code>sudo pacman -Sy</code>
+      <button class="cp" data-code="sudo pacman -Sy">COPY</button>
+    </div>
+  </div>
+</section>
+
+<section id="paczki">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Zawartość</div>
+      <h2>Cztery paczki w repozytorium</h2>
+      <p>Świadomie mało. Każda paczka tutaj to coś, czego Arch nie daje,
+         a linie HWL OS potrzebują.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="policy">
+        <tr><th>Paczka</th><th>Wersja</th><th>Do czego</th></tr>
+        <tr><td>hwl-keyring</td><td>2026.12.10</td><td>Klucz PGP repozytorium w <code>/usr/share/pacman/keyrings</code></td></tr>
+        <tr><td>hwl-mirrorlist</td><td>1-1</td><td>Mirrory Archa + konwencja konfiguracji HWL</td></tr>
+        <tr><td>hwl-installer</td><td>0.1.0</td><td>Instalator netinstall w Rust (ratatui), 34 kroki</td></tr>
+        <tr><td>talus-monitor</td><td>0.8.6</td><td>Monitor systemu Talus</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="onlyoffice">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Wyjątek</div>
+      <h2>OnlyOffice poza repozytorium</h2>
+      <p>Paczka <code>onlyoffice-bin</code> waży 368 MB i przekracza limit 100 MB na
+         pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja
+         jednym poleceniem, bez kompilowania i bez AUR.</p>
+    </div>
+    <div class="cmd">
+      <code>sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst</code>
+      <button class="cp" data-code="sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst">COPY</button>
+    </div>
+    <div class="price-notice">
+      <strong>Dlaczego nie AUR.</strong> OnlyOffice nie jest w repo Archa. AUR w systemie
+      produkcyjnym jest wyłączony, więc pakiet budujemy z oficjalnego <code>.deb</code>
+      i podpisujemy sami.
+    </div>
+  </div>
+</section>
+
+<section id="weryfikacja">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Zaufanie</div>
+      <h2>Jak sprawdzić, że to naprawdę my</h2>
+      <p>Baza i podpis leżą obok siebie; podpis pochodzi z klucza w <code>hwl-keyring</code>.
+         Możesz sprawdzić to ręcznie, bez pacmana.</p>
+    </div>
+    <div class="cmd">
+      <code>curl -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz.sig</code>
+      <button class="cp" data-code="curl -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz.sig">COPY</button>
+    </div>
+    <div class="cmd">
+      <code>gpg --verify hwl.db.tar.gz.sig hwl.db.tar.gz</code>
+      <button class="cp" data-code="gpg --verify hwl.db.tar.gz.sig hwl.db.tar.gz">COPY</button>
+    </div>
+    <p style="color:var(--txt-2); font-size:15px;">Oczekiwany wynik:
+      <code>Good signature from "HWL OS Repository Signing &lt;dev@hartwell-labs.pl&gt;"</code>.</p>
+    <p style="color:var(--txt-2); font-size:15px;">
+      Klucz publiczny w formie armor: <a href="/hwl-os.gpg">/hwl-os.gpg</a>.
+    </p>
+  </div>
+</section>
+
+<section id="ci">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Jak to jest utrzymywane</div>
+      <h2>Build w CI, publikacja pod kluczem</h2>
+      <p>Workflow <code>repo.yml</code> buduje paczki z <code>PKGBUILD</code> w kontenerze
+         Archa przy każdym pushu zmieniającym <code>hwl-pkgs/</code>. Publikacja na
+         <code>gh-pages</code> jest warunkowa i klonuje gałąź, żeby nie skasować strony
+         ani <code>CNAME</code>.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="policy">
+        <tr><th>Etap</th><th>Zachowanie</th></tr>
+        <tr><td>Build</td><td>Zawsze. Artefakt z paczkami do pobrania z runu.</td></tr>
+        <tr><td>Podpisanie</td><td>Tylko z sekretem <code>HWL_REPO_GPG_PASS</code> — klucz ma hasło.</td></tr>
+        <tr><td>Publikacja</td><td>Klonek <code>gh-pages</code>, dopisanie paczek, <code>repo-add --sign</code>, push.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        HWL&nbsp;OS
+      </div>
+      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
+         netinstall, własne podpisane repozytorium paczek.</p>
+    </div>
+    <div>
+      <h5>Projekt</h5>
+      <a href="/install.html">Instalacja</a>
+      <a href="/repo.html">Repozytorium</a>
+      <a href="/lines.html">Linie</a>
+      <a href="/status.html">Status</a>
+    </div>
+    <div>
+      <h5>Zasoby</h5>
+      <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
+      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
+      <a href="/hwl-os.gpg">Klucz publiczny</a>
+    </div>
+    <div>
+      <h5>Dla maszyn</h5>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+      <a href="/index.md">index.md</a>
+      <a href="/install.md">install.md</a>
+    </div>
+    <div>
+      <h5>Firma</h5>
+      <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
+      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
+    </div>
+  </div>
+  <div class="container f-fine">
+    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>Szczecin, Poland</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
