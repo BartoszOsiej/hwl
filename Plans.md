@@ -27,7 +27,7 @@ Wersja planu: **2.0** (po decyzjach właściciela). Plan FreeBSD i poprzednie wa
 | 16 | Cyber | pentest toolset + **Talus Process Monitor** (licencja enterprise) we wszystkich liniach |
 | 17 | Izolacja | lekka, wbudowana, „nie da się zepsuć systemu bawiąc się w hakera” |
 | 18 | Appliance sieciowy | **nie** — poza zakresem projektu |
-| 19 | Hosting | **GitHub only**: Pages = repo `[hwl]`, Releases = ISO (R2 zajęty przez Talusa) |
+| 19 | Hosting | **GitHub only**: Pages = repo `[hwl]` pod `hwl.hartwell-labs.pl` (Cloudflare DNS, proxied=false), Releases = ISO (R2 zajęty przez Talusa) |
 | 20 | Kadencja | ustalana operacyjnie, nie z góry |
 | 21 | Instalator | **własny** |
 | 22 | GPG | własne klucze i podpisy od dnia 1 |

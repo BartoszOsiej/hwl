@@ -16,3 +16,5 @@ hwl-os/*/mkosi.extra/
 hwl-iso/work/
 hwl-iso/out/
 __pycache__/
+*.vmlinuz
+hwl-pkgs/talus-monitor/talus-*

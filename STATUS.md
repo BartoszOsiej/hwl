@@ -2,6 +2,19 @@
 
 Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
 
+## 0. Publiczne adresy (od 2026-12-11)
+
+| Co | Adres |
+|---|---|
+| Strona + repo paczek | https://hwl.hartwell-labs.pl |
+| Baza repo `[hwl]` | https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz |
+| Klucz publiczny | https://hwl.hartwell-labs.pl/hwl-os.gpg |
+| ISO + onlyoffice-bin | https://github.com/BartoszOsiej/hwl/releases/tag/v0.1.0 |
+| Źródła | https://github.com/BartoszOsiej/hwl |
+
+DNS: rekord `hwl` (CNAME → `bartoszosiej.github.io`, **proxied = false**) w strefie
+`hartwell-labs.pl` na Cloudflare; certyfikat HTTPS Pages: `approved`.
+
 ## 1. Co istnieje w repozytorium
 
 ```
@@ -69,10 +82,11 @@ publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
 
 1. `VERSION` w obrazach FOAL/Gaming/Office/Cyber mówi jeszcze `(FOAL)` — finalize poprawia,
    ale obrazy nie były przebudowane po poprawce.
-2. Repo `[hwl]` nie istnieje na GitHub Pages → sekcja w `pacman.conf` obrazów jest zakomentowana,
-   a CI (`repo.yml`) czeka na sekrety `HWL_REPO_GPG_KEY` i `HWL_REPO_GPG_KEY_ID`.
-3. OnlyOffice i Talus nie są w systemie instalowanym — instalator bierze paczki z mirrorów Archa;
-   nasze paczki dojadą, gdy repo `[hwl]` będzie publiczne.
+2. ~~Repo `[hwl]` nie istnieje na GitHub Pages~~ — **zrobione 2026-12-11**: repo podpisane,
+   opublikowane na `gh-pages`, sekcja `[hwl]` odkomentowana w `mkosi.extra/etc/pacman.conf`,
+   sekrety `HWL_REPO_GPG_KEY`/`HWL_REPO_GPG_KEY_ID` ustawione w repozytorium.
+3. Talus jest w repo `[hwl]`; `onlyoffice-bin` (368 MB) **nie może** iść przez git (limit 100 MB
+   na plik) — leży jako asset Release'a i instaluje się przez `pacman -U <url>`.
 4. Instalator nie ma LUKS, dual-bootu, wyboru języka; hasło startowe = nazwa użytkownika.
 5. mkosi 27: `ExtraTrees=` i `FinalizeScripts=` trzeba podawać jawnie w profilu;
    finalize dostaje katalog obrazu w `$BUILDROOT`, nie w `$1`.
@@ -88,8 +102,8 @@ publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
 
 ## 6. Następne kroki (w kolejności)
 
-1. Push repo + sekrety → publikacja `[hwl]` na gh-pages, odkomentowanie sekcji w `pacman.conf`.
-2. Przebudowa czterech linii po poprawce `VERSION`.
+1. ~~Push repo + sekrety → publikacja `[hwl]`~~ — zrobione.
+2. Przebudowa czterech linii po odkomentowaniu `[hwl]` (obrazy z 2026-12-10 go nie mają).
 3. Realna instalacja na osobnym dysku (boot z QEMU już przechodzi do roota).
 4. LUKS + dual-boot w instalatorze.
 5. Podpięcie `onlyoffice-bin` i `talus-monitor` do list pakietów linii Office/Gaming po publikacji repo.

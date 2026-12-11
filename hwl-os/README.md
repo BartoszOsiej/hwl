@@ -92,7 +92,7 @@ Sprawdzone: kompilacja, wykrywanie dysków (ukrywa dysk z rootem), plan dla wszy
 
 Każda linia dostaje własną nazwę w `os-release` (`HWL OS 0.1.0 (OFFICE)` itd.) — finalize mapuje `$IMAGE_ID` na nazwę linii.
 
-**Blokada Office:** OnlyOffice (decyzja właściciela) nie istnieje w repo Archa, a AUR w produkcji jest wyłączony. Dlatego linia ma LibreOffice jako bazę zgodności, a OnlyOffice ma wejść jako nasza paczka `onlyoffice-bin` do repo `[hwl]`.
+**Office:** OnlyOffice nie istnieje w repo Archa, a AUR w produkcji jest wyłączony. Nasza paczka `onlyoffice-bin` jest zbudowana, ale waży 368 MB — przekracza limit 100 MB na plik w repozytorium git, więc leży jako asset Release'a (`pacman -U <url>`). Linia Office ma na razie LibreOffice jako bazę zgodności.
 
 **Niespójność do przebudowy:** zbudowane obrazy mają poprawny `PRETTY_NAME` per linia (`HWL OS 0.1.0 (OFFICE)` — sprawdzone montowaniem), ale `VERSION` zostaje `0.1.0 (FOAL)`, bo pochodzi ze statycznego pliku. Finalize poprawia teraz oba pola; wymaga to kolejnego buildu każdej linii (niezrobione, ~20 min/linia).
 

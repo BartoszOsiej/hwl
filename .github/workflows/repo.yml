@@ -58,12 +58,16 @@ jobs:
         run: |
           set -eu
           mkdir -p staging/x86_64
-          find hwl-pkgs -name '*.pkg.tar.zst' -exec cp {} staging/x86_64/ \;
+          # onlyoffice-bin (368 MB) przekracza limit 100 MB na plik w repo git —
+          # wydajemy go jako asset Release'a, nie przez gh-pages.
+          find hwl-pkgs -name '*.pkg.tar.zst' \
+            ! -name '*-debug-*' ! -name 'onlyoffice-*' \
+            -exec cp {} staging/x86_64/ \;
           cd staging/x86_64
           for p in *.pkg.tar.zst; do
             gpg --batch --yes --detach-sign --use-agent -u "$HWL_REPO_GPG_KEY_ID" "$p"
           done
-          repo-add --sign --key "$HWL_REPO_GPG_KEY_ID" hwl-os.db.tar.zst *.pkg.tar.zst
+          repo-add --sign --key "$HWL_REPO_GPG_KEY_ID" hwl.db.tar.gz *.pkg.tar.zst
           ls -lh
 
       - name: Publish to gh-pages
