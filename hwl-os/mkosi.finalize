@@ -1,0 +1,57 @@
+#!/bin/bash
+# HWL OS — finalizacja obrazu.
+# mkosi uruchamia ten skrypt na hoście (jako root) i podaje katalog obrazu w $BUILDROOT.
+# NIE używać $1 — ten parametr nie jest przekazywany (kiedyś na tym poległo).
+
+set -euo pipefail
+
+ROOT="${BUILDROOT:?mkosi nie ustawił BUILDROOT}"
+
+echo "HWL: tożsamość linii"
+if [ -f "$ROOT/etc/os-release" ] && [ -n "${IMAGE_ID:-}" ]; then
+    case "$IMAGE_ID" in
+        *foal*)   line="FOAL" ;;
+        *gaming*) line="GAMING" ;;
+        *office*) line="OFFICE" ;;
+        *cyber*)  line="CYBERSECURITY" ;;
+        *)        line="BASE" ;;
+    esac
+    sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"HWL OS ${IMAGE_VERSION:-0.1.0} (${line})\"|" "$ROOT/etc/os-release"
+    sed -i "s|^VERSION=.*|VERSION=\"${IMAGE_VERSION:-0.1.0} (${line})\"|" "$ROOT/etc/os-release"
+fi
+
+echo "HWL: strefa czasu Europe/Warsaw"
+ln -sf /usr/share/zoneinfo/Europe/Warsaw "$ROOT/etc/localtime"
+echo "Europe/Warsaw" > "$ROOT/etc/timezone"
+
+if [ -f "$ROOT/etc/locale.gen" ]; then
+    echo "HWL: generowanie locale"
+    chroot "$ROOT" locale-gen
+fi
+
+echo "HWL: tworzenie konta użytkownika hwl"
+if ! grep -q '^hwl:' "$ROOT/etc/passwd"; then
+    # -m kopiuje /etc/skel (dotfiles Hyprland/waybar/foot/wofi/tapeta)
+    chroot "$ROOT" useradd -m -G wheel -s /bin/bash -c "HWL User" hwl
+fi
+
+# Hasło startowe. WYMAGANE do zmiany po pierwszym zalogowaniu (patrz README).
+echo 'hwl:hwl' | chroot "$ROOT" chpasswd
+
+echo "HWL: włączanie usług"
+# mkosi włącza systemd-networkd domyślnie — wyłączamy, żeby nie walczył z NetworkManagerem
+if [ -L "$ROOT/etc/systemd/system/multi-user.target.wants/systemd-networkd.service" ]; then
+    systemctl --root="$ROOT" disable systemd-networkd.service
+fi
+for unit in NetworkManager.service systemd-timesyncd.service fstrim.timer; do
+    if [ -f "$ROOT/usr/lib/systemd/system/$unit" ]; then
+        systemctl --root="$ROOT" enable "$unit"
+    fi
+done
+
+# SDDM istnieje tylko w liniach z GUI (FOAL, Gaming) — obraz bazowy go nie ma.
+if [ -f "$ROOT/usr/lib/systemd/system/sddm.service" ]; then
+    systemctl --root="$ROOT" enable sddm.service
+fi
+
+echo "HWL: gotowe"

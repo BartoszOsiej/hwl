@@ -1,0 +1,151 @@
+/* ============================================================
+   HWL OS — waybar
+   tło #0c0e12 · powierzchnia #14171d · akcent #00aaff
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* pasek jako wyspa */
+window#waybar {
+    background: transparent;
+    color: #e6e6e6;
+}
+
+window#waybar > box {
+    background: rgba(12, 14, 18, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 0 6px;
+}
+
+/* ── lewa strona ───────────────────────────────────────── */
+
+#custom-hwl {
+    color: #00aaff;
+    font-weight: 700;
+    padding: 0 14px 0 10px;
+    letter-spacing: 0.5px;
+}
+
+#workspaces {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 3px 4px;
+    margin: 6px 6px 6px 0;
+}
+
+#workspaces button {
+    min-width: 26px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-radius: 8px;
+    color: #6f7784;
+    background: transparent;
+    transition: all 120ms ease-out;
+}
+
+#workspaces button:hover {
+    color: #c8ccd2;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#workspaces button.active {
+    color: #0c0e12;
+    background: #00aaff;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #ff5555;
+}
+
+#window {
+    color: #8b93a1;
+    padding: 0 12px;
+    font-weight: 400;
+}
+
+/* ── środek ────────────────────────────────────────────── */
+
+#clock {
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0 16px;
+    letter-spacing: 0.5px;
+}
+
+/* ── prawa strona ──────────────────────────────────────── */
+
+#tray,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#custom-lock {
+    padding: 0 12px;
+    color: #c3c9d2;
+    border-radius: 10px;
+    transition: all 120ms ease-out;
+}
+
+#tray {
+    padding: 0 10px;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-lock:hover {
+    background: rgba(0, 170, 255, 0.14);
+    color: #00aaff;
+}
+
+#custom-lock {
+    color: #6f7784;
+    padding-right: 14px;
+}
+
+#custom-lock:hover {
+    color: #00aaff;
+    background: transparent;
+}
+
+#battery.warning {
+    color: #ffb454;
+}
+
+#battery.critical {
+    color: #ff5555;
+    animation: blink 1.2s steps(2) infinite;
+}
+
+#network.disconnected {
+    color: #ff5555;
+}
+
+@keyframes blink {
+    to { color: #ffffff; }
+}
+
+/* tooltip */
+tooltip {
+    background: rgba(20, 23, 29, 0.97);
+    border: 1px solid rgba(0, 170, 255, 0.35);
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #e6e6e6;
+    padding: 6px;
+}

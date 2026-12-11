@@ -1,0 +1,75 @@
+name: hwl repo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hwl-pkgs/**'
+      - '.github/workflows/repo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-repo:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - name: Prepare container
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git gnupg pacman-contrib sudo
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          chmod 0440 /etc/sudoers.d/builder
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import signing key
+        env:
+          HWL_REPO_GPG_KEY: ${{ secrets.HWL_REPO_GPG_KEY }}
+        run: |
+          if [ -z "${HWL_REPO_GPG_KEY:-}" ]; then
+            echo "::error::Brak sekretu HWL_REPO_GPG_KEY (klucz prywatny base64)."
+            exit 1
+          fi
+          echo "$HWL_REPO_GPG_KEY" | base64 -d | gpg --batch --import
+          gpg --list-secret-keys
+
+      - name: Build packages
+        run: |
+          chown -R builder:builder hwl-pkgs
+          su builder -c '
+            set -eu
+            for d in hwl-pkgs/*/; do
+              [ -f "$d/PKGBUILD" ] || continue
+              echo "== $d"
+              ( cd "$d" && makepkg -s --noconfirm --nodeps )
+            done
+          '
+
+      - name: Create signed repo database
+        env:
+          HWL_REPO_GPG_KEY_ID: ${{ secrets.HWL_REPO_GPG_KEY_ID }}
+        run: |
+          set -eu
+          mkdir -p staging/x86_64
+          find hwl-pkgs -name '*.pkg.tar.zst' -exec cp {} staging/x86_64/ \;
+          cd staging/x86_64
+          for p in *.pkg.tar.zst; do
+            gpg --batch --yes --detach-sign --use-agent -u "$HWL_REPO_GPG_KEY_ID" "$p"
+          done
+          repo-add --sign --key "$HWL_REPO_GPG_KEY_ID" hwl-os.db.tar.zst *.pkg.tar.zst
+          ls -lh
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: staging
+          keep_files: true

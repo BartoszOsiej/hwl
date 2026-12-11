@@ -1,0 +1,95 @@
+# HWL OS — stan na 2026-12-10
+
+Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
+
+## 1. Co istnieje w repozytorium
+
+```
+hwl-os/          obrazy systemu (mkosi) — 4 linie
+  mkosi.conf             wspólna baza
+  mkosi.extra/           branding, pacman.conf, skel (rice + tapeta)
+  mkosi.finalize         konto, locale, strefa, usługi, nazwa linii
+  foal/ gaming/ office/ cyber/   konfiguracje linii
+hwl-iso/         profil archiso → bootowalne ISO netinstall
+hwl-installer/   instalator TUI (Rust + ratatui), 34 kroki
+hwl-pkgs/        PKGBUILD-y: hwl-keyring, hwl-mirrorlist, talus-monitor,
+                 hwl-installer, onlyoffice-bin
+Plans.md         plan v2: decyzje, polityka ISO, monetyzacja, sprzęt
+Point rewards for AI.md    rejestr nagród (suma 7.5)
+```
+
+## 2. Artefakty zbudowane dziś
+
+| Artefakt | Rozmiar | Status |
+|---|---|---|
+| `foal/…raw.zst` | 2.10 GiB | ✔ build OK, warstwa HWL zweryfikowana montowaniem |
+| `gaming/…raw.zst` | 3.5 GB | ✔ build OK |
+| `office/…raw.zst` | 2.9 GB | ✔ build OK, `PRETTY_NAME` zweryfikowany montowaniem |
+| `cyber/…raw.zst` | 3.7 GB | ✔ build OK |
+| `hwl-pkgs/hwl-keyring/*.pkg.tar.zst` | 17 KB | ✔ zbudowana |
+| `hwl-pkgs/talus-monitor/*.pkg.tar.zst` | 6.7 MB | ✔ zbudowana (sumy z wydania v0.8.6) |
+| `hwl-pkgs/hwl-installer/*.pkg.tar.zst` | 356 KB | ✔ zbudowana |
+| `hwl-pkgs/onlyoffice-bin/*.pkg.tar.zst` | 368 MB | ✔ zbudowana z oficjalnego .deb 10.0.0-169 |
+| `hwl-iso` → `hwl-os-0.1.0-x86_64.iso` | 984 MB | ✔ ISO hybrydowe (BIOS+UEFI); **boot przetestowany w QEMU do prawdziwego roota** |
+
+ISO znajduje się w `/var/tmp/hwl-iso-out/hwl-os-0.1.0-x86_64.iso` (poza repo — artefakt, nie commitować).
+UUID nośnika tego builda: `2026-12-11-10-48-50-00` (zmienia się przy każdym buildzie).
+
+Klucz GPG repo: `HWL OS Repository Signing <dev@hartwell-labs.pl>`,
+fingerprint **913F6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41**.
+Klucz prywatny leży w `~/.gnupg` — **bez hasła**, to klucz deweloperski do wymiany przed
+publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
+
+## 3. Co jest sprawdzone (dowody, nie założenia)
+
+- FOAL: montowanie obrazu → konto `hwl` uid 1000, hash w `/etc/shadow`,
+  `~/.config` z rice'em, `display-manager.service → sddm`, NetworkManager,
+  `PRETTY_NAME="HWL OS 0.1.0 (FOAL)"`, hostname `hwl`, `Europe/Warsaw`, `locale-archive` 5.4 MB.
+- Office: montowanie obrazu → `PRETTY_NAME="HWL OS 0.1.0 (OFFICE)"`.
+- Rice: każdy znak spoza ASCII sprawdzony w `cmap` JetBrainsMono Nerd Font (12 262 glify).
+- Instalator: `--list` na realnym sprzęcie (ukrywa dysk z rootem), `--dry-run -v` dla 4 linii,
+  odmowa startu bez roota, kompilacja bez ostrzeżeń.
+- ISO: hybrydowe (MBR + partycja EFI FAT), `BOOTx64.EFI`, wpis `hwl.conf` z poprawnymi
+  ścieżkami, squashfs zawiera `hwl-installer`, `talus-tui`, rice i branding LIVE.
+  Wpis loadera zweryfikowany na obu warstwach (ISO9660 i partycja EFI): odwołuje się tylko
+  do istniejących plików (`vmlinuz-linux-lts`, `initramfs-linux-lts.img`) — linie initrd
+  z `intel-ucode.img`/`amd-ucode.img` usunięte, bo tych plików nie ma na ISO.
+
+## 4. Czego NIE sprawdzono
+
+- ISO nie było bootowane z **własnego loadera** (syslinux/systemd-boot) — test w QEMU szedł
+  przez `-kernel` z tymi samymi parametrami jądra; sam menedżer bootowania nie był klikany.
+- Nie sprawdzono **NetworkManager** w QEMU (brak sieci w maszynie testowej, start usługi
+  czekał do timeoutu).
+- Instalacja nie została **wykonana** — wymagałaby skasowania dysku.
+- TUI instalatora nie był **obejrzany** (brak TTY).
+- Wygląd rice'a nie był **obejrzany** (brak sesji Hyprlanda).
+
+## 5. Znane braki i pułapki
+
+1. `VERSION` w obrazach FOAL/Gaming/Office/Cyber mówi jeszcze `(FOAL)` — finalize poprawia,
+   ale obrazy nie były przebudowane po poprawce.
+2. Repo `[hwl]` nie istnieje na GitHub Pages → sekcja w `pacman.conf` obrazów jest zakomentowana,
+   a CI (`repo.yml`) czeka na sekrety `HWL_REPO_GPG_KEY` i `HWL_REPO_GPG_KEY_ID`.
+3. OnlyOffice i Talus nie są w systemie instalowanym — instalator bierze paczki z mirrorów Archa;
+   nasze paczki dojadą, gdy repo `[hwl]` będzie publiczne.
+4. Instalator nie ma LUKS, dual-bootu, wyboru języka; hasło startowe = nazwa użytkownika.
+5. mkosi 27: `ExtraTrees=` i `FinalizeScripts=` trzeba podawać jawnie w profilu;
+   finalize dostaje katalog obrazu w `$BUILDROOT`, nie w `$1`.
+6. archiso: `file_permissions` tylko dla plików z `airootfs`; na partycji EFI ISO **nie ma**
+   `intel-ucode.img`/`amd-ucode.img` — wpis loadera nie może ich wymieniać.
+7. **Rozwiązane 2026-12-11:** brak `mkinitcpio-archiso` w `packages.x86_64` i brak
+   `airootfs/etc/mkinitcpio.conf.d/archiso.conf` → initramfs bez hooka `archiso` nie montował
+   squashfs (switch-root fail). Dodano pakiet + hooki; boot w QEMU dochodzi do „Welcome to
+   HWL OS 0.1.0 (LIVE)” i montuje `/dev/loop0` jako root.
+8. `archisosearchuuid` działa tylko z plikiem-znacznikiem `/boot/<uuid>.uuid` — mkarchiso
+   tworzy go przy buildzie ISO; przy testach trzeba brać UUID **z tego konkretnego builda**.
+9. Obrazy dysku przekraczają limit 2 GiB Release'a — wydajemy tylko ISO.
+
+## 6. Następne kroki (w kolejności)
+
+1. Push repo + sekrety → publikacja `[hwl]` na gh-pages, odkomentowanie sekcji w `pacman.conf`.
+2. Przebudowa czterech linii po poprawce `VERSION`.
+3. Realna instalacja na osobnym dysku (boot z QEMU już przechodzi do roota).
+4. LUKS + dual-boot w instalatorze.
+5. Podpięcie `onlyoffice-bin` i `talus-monitor` do list pakietów linii Office/Gaming po publikacji repo.

@@ -1,0 +1,19 @@
+# Maintainer: Hartwell Labs <dev@hartwell-labs.pl>
+pkgname=hwl-keyring
+pkgver=2026.12.10
+pkgrel=1
+pkgdesc="HWL OS: PGP keyring for the [hwl] repository"
+arch=('any')
+url="https://github.com/Hartwell-Labs/hwl-os"
+license=('CC0-1.0')
+depends=('archlinux-keyring')
+install="$pkgname.install"
+source=('hwl-os.gpg' 'hwl-os-trusted' 'hwl-os-revoked')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+package() {
+    install -dm755 "$pkgdir/usr/share/pacman/keyrings"
+    install -Dm644 "$srcdir/hwl-os.gpg"      "$pkgdir/usr/share/pacman/keyrings/hwl-os.gpg"
+    install -Dm644 "$srcdir/hwl-os-trusted"  "$pkgdir/usr/share/pacman/keyrings/hwl-os-trusted"
+    install -Dm644 "$srcdir/hwl-os-revoked"  "$pkgdir/usr/share/pacman/keyrings/hwl-os-revoked"
+}

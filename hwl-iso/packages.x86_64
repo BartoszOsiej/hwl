@@ -1,0 +1,46 @@
+# HWL OS — live netinstall: tylko to, co potrzebne do instalacji.
+# Docelowy system jest dociągany przez pacstrap z oficjalnych mirrorów.
+
+base
+linux-lts
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+
+# bootowanie nośnika (BIOS)
+syslinux
+
+# instalacja
+arch-install-scripts
+btrfs-progs
+gptfdisk
+parted
+dosfstools
+e2fsprogs
+efibootmgr
+util-linux
+squashfs-tools
+
+# sieć
+networkmanager
+wpa_supplicant
+iwd
+openssh
+reflector
+curl
+
+# narzędzia live
+sudo
+nano
+less
+which
+pacman-contrib
+terminus-font
+zram-generator
+
+# nasze paczki (z lokalnego repo [hwl-local])
+hwl-installer
+hwl-keyring
+talus-monitor

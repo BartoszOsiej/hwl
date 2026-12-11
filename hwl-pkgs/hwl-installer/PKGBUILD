@@ -1,0 +1,30 @@
+# Maintainer: HWL OS <packages@hartwell-labs.pl>
+# Instalator HWL OS (Rust + ratatui).
+#
+# Źródło: tarball z katalogu hwl-installer/ (bez target/).
+# Gdy repo będzie publiczne, podmienić na:
+#   source=("git+https://github.com/Hartwell-Labs/hwl-os.git#tag=v$pkgver")
+
+pkgname=hwl-installer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="HWL OS installer — netinstall TUI (btrfs, systemd-boot, pacstrap)"
+arch=('x86_64')
+url="https://github.com/Hartwell-Labs/hwl-os"
+license=('MIT')
+depends=('gcc-libs' 'arch-install-scripts' 'gptfdisk' 'btrfs-progs' 'dosfstools' 'e2fsprogs' 'parted')
+makedepends=('cargo' 'rust')
+source=("hwl-installer-${pkgver}.tar.gz")
+sha256sums=('6c27d3e042a853be544ff1c8474c7f7482627e4bea594a14fb34b32d6181f992')
+
+build() {
+    cd "$srcdir/hwl-installer"
+    cargo build --release --offline
+}
+
+package() {
+    install -Dm755 "$srcdir/hwl-installer/target/release/hwl-installer" \
+        "$pkgdir/usr/bin/hwl-installer"
+    install -Dm644 "$srcdir/hwl-installer/README.md" \
+        "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

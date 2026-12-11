@@ -1,0 +1,46 @@
+# Maintainer: HWL OS <packages@hartwell-labs.pl>
+# Talus Process Monitor — paczkujemy gotowe binarki z wydania upstream.
+# Repo: https://github.com/Hartwell-Labs/talus-process-monitor
+#
+# UWAGA (ustalenie z wydania v0.8.6): talus-tui i talus-web mają IDENTYCZNY
+# sha256 (787700f2…c9b9) — upstream publikuje ten sam plik pod dwiema nazwami.
+# Do wyjaśnienia z autorem Talusa; do tego czasu oba trafiają do paczki.
+
+pkgname=talus-monitor
+pkgver=0.8.6
+pkgrel=1
+pkgdesc="Talus Process Monitor — eBPF process monitor (TUI + web) for HWL OS"
+arch=('x86_64')
+url="https://github.com/Hartwell-Labs/talus-process-monitor"
+license=('MIT')
+depends=('glibc')
+optdepends=('libbpf: dla modułu eBPF')
+provides=('talus')
+source=(
+    "talus-tui-${pkgver}::${url}/releases/download/v${pkgver}/talus-tui"
+    "talus-web-${pkgver}::${url}/releases/download/v${pkgver}/talus-web"
+    "talus-installer-${pkgver}::${url}/releases/download/v${pkgver}/talus-installer"
+    "talus-ebpf-${pkgver}::${url}/releases/download/v${pkgver}/talus-ebpf.o"
+    "checksums-sha256.txt::${url}/releases/download/v${pkgver}/checksums-sha256.txt"
+    "LICENSE::${url}/raw/v${pkgver}/LICENSE"
+)
+sha256sums=(
+    '787700f2374818b6418a936b65f07029bf13f4c49496a74c9e6f8bae4471c9b9'
+    '787700f2374818b6418a936b65f07029bf13f4c49496a74c9e6f8bae4471c9b9'
+    'SKIP'   # talus-installer nie ma sumy w checksums-sha256.txt wydania
+    'ab6954e058ced6d35f4d591cf0090f7efb02316a3e6ecd5b67c56205cf7a736e'
+    'SKIP'
+    'SKIP'
+)
+
+package() {
+    install -Dm755 "talus-tui-${pkgver}"       "$pkgdir/usr/bin/talus-tui"
+    install -Dm755 "talus-web-${pkgver}"       "$pkgdir/usr/bin/talus-web"
+    install -Dm755 "talus-installer-${pkgver}" "$pkgdir/usr/bin/talus-installer"
+    install -Dm644 "talus-ebpf-${pkgver}"      "$pkgdir/usr/lib/talus/talus-ebpf.o"
+    install -Dm644 "LICENSE"                   "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "checksums-sha256.txt"      "$pkgdir/usr/share/doc/$pkgname/checksums-sha256.txt"
+
+    # licencja komercyjna dołączana przez CI przy budowie wydania (nie w repo)
+    # install -Dm644 LICENSE.commercial "$pkgdir/usr/share/licenses/$pkgname/LICENSE.commercial"
+}

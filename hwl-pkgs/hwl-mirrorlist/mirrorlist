@@ -1,0 +1,12 @@
+##
+## HWL OS — mirrorlist
+## Oficjalne repozytoria Arch Linux (globalny redirect) + nasze repo [hwl].
+##
+
+# --- Arch Linux: core, extra, multilib ---
+Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch
+Server = https://mirror.rackspace.com/archlinux/$repo/os/$arch
+
+# --- HWL OS: wylacznie nasze paczki (Pages) ---
+# UWAGA: [hwl] jest zdefiniowane osobno w /etc/pacman.conf, bo ma inna kolejnosc
+# niz oficjalne repo. Ten plik obsluguje tylko oficjalne mirrory.
