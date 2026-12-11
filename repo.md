@@ -1,11 +1,11 @@
 ---
 title: "Repozytorium [hwl] — paczki i klucz PGP"
-url: https://hwl.hartwell-labs.pl/repo.html
-canonical: https://hwl.hartwell-labs.pl/repo.html
+url: https://hwl.hartwell-labs.pl/repo/
+canonical: https://hwl.hartwell-labs.pl/repo/
 lang: pl
 page_type: documentation
 description: "Jak dodać podpisane repozytorium [hwl] do Arch Linuksa: klucz PGP 913F6098, wpis w pacman.conf, lista paczek, OnlyOffice z wydania GitHub i weryfikacja podpisu bazy."
-source_html: https://hwl.hartwell-labs.pl/repo.html
+source_html: https://hwl.hartwell-labs.pl/repo/
 markdown_twin: https://hwl.hartwell-labs.pl/repo.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
@@ -151,7 +151,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install.html`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo.html`, `Linie` → `https://hwl.hartwell-labs.pl/lines.html`, `Status` → `https://hwl.hartwell-labs.pl/status.html`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Repozytorium_
    - H1: _Nasze paczki, pod naszym kluczem._ (krój 44–68px, `letter-spacing: -.02em`)

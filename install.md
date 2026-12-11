@@ -1,11 +1,11 @@
 ---
 title: "Instalacja HWL OS — netinstall w TUI"
-url: https://hwl.hartwell-labs.pl/install.html
-canonical: https://hwl.hartwell-labs.pl/install.html
+url: https://hwl.hartwell-labs.pl/install/
+canonical: https://hwl.hartwell-labs.pl/install/
 lang: pl
 page_type: guide
 description: "Jak zainstalować HWL OS: pobranie ISO 0.1.0, zapis na nośnik, boot w BIOS/UEFI, instalator netinstall (btrfs, systemd-boot), pierwsze kroki po instalacji i znane ograniczenia."
-source_html: https://hwl.hartwell-labs.pl/install.html
+source_html: https://hwl.hartwell-labs.pl/install/
 markdown_twin: https://hwl.hartwell-labs.pl/install.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
@@ -161,7 +161,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install.html`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo.html`, `Linie` → `https://hwl.hartwell-labs.pl/lines.html`, `Status` → `https://hwl.hartwell-labs.pl/status.html`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Instalacja_
    - H1: _Netinstall w konsoli, bez klikania w ciemno._ (krój 44–68px, `letter-spacing: -.02em`)

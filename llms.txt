@@ -43,21 +43,21 @@ Kod narzędzi i konfiguracje: MIT. Paczki firm trzecich zachowują własne licen
 
 ### Catalog
 
-- [Linie HWL OS — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines.html): Cztery zestawy paczek, jeden wygląd i jedne skróty.
+- [Linie HWL OS — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines/): Cztery zestawy paczek, jeden wygląd i jedne skróty.
   - markdown: `https://hwl.hartwell-labs.pl/lines.md`
 
 ### Documentation
 
-- [Repozytorium [hwl] — paczki i klucz PGP](https://hwl.hartwell-labs.pl/repo.html): Nasze paczki, pod naszym kluczem.
+- [Repozytorium [hwl] — paczki i klucz PGP](https://hwl.hartwell-labs.pl/repo/): Nasze paczki, pod naszym kluczem.
   - markdown: `https://hwl.hartwell-labs.pl/repo.md`
 
 ### Guides
 
-- [Instalacja HWL OS — netinstall w TUI](https://hwl.hartwell-labs.pl/install.html): Netinstall w konsoli, bez klikania w ciemno.
+- [Instalacja HWL OS — netinstall w TUI](https://hwl.hartwell-labs.pl/install/): Netinstall w konsoli, bez klikania w ciemno.
   - markdown: `https://hwl.hartwell-labs.pl/install.md`
 
 ### Reports
 
-- [Status HWL OS 0.1.0 — co działa, co jest w planie](https://hwl.hartwell-labs.pl/status.html): Wersja 0.1.0. Wczesna i mówi o tym głośno.
+- [Status HWL OS 0.1.0 — co działa, co jest w planie](https://hwl.hartwell-labs.pl/status/): Wersja 0.1.0. Wczesna i mówi o tym głośno.
   - markdown: `https://hwl.hartwell-labs.pl/status.md`
 
