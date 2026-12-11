@@ -6,7 +6,9 @@ Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
 
 | Co | Adres |
 |---|---|
-| Strona + repo paczek | https://hwl.hartwell-labs.pl |
+| Strona (EN, domyślna) | https://hwl.hartwell-labs.pl |
+| Strona (PL) | https://hwl.hartwell-labs.pl/pl/ |
+| Dokumentacja w wiki | https://wiki.hartwell-labs.pl/projects/hwl-os/ |
 | Strona: instalacja | https://hwl.hartwell-labs.pl/install/ |
 | Strona: repozytorium | https://hwl.hartwell-labs.pl/repo/ |
 | Strona: linie | https://hwl.hartwell-labs.pl/lines/ |
@@ -17,11 +19,16 @@ Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
 | ISO + onlyoffice-bin | https://github.com/BartoszOsiej/hwl/releases/tag/v0.1.0 |
 | Źródła | https://github.com/BartoszOsiej/hwl |
 
-**Strona:** pięć podstron zbudowanych na firmowym design systemie z `hartwell-labs.pl`
+**Strona:** angielski jest językiem domyślnym (jak na `hartwell-labs.pl`), polskie wersje
+pod `/pl/` z `hreflang` i przełącznikiem. Pięć podstron zbudowanych na firmowym design systemie z `hartwell-labs.pl`
 (`site/assets/site.css`, Inter + JetBrains Mono, te komponenty, co reszta firmy).
 Bliźniaki `.md`, `llms.txt` i `llms-full.txt` generuje `site/tools/build-ai-pages.py`
-(ten sam system co na stronie firmowej). Źródła strony są w `site/`, więc strona
-przestaje być ręcznym HTML-em w `gh-pages`.
+(ten sam system co na stronie firmowej) — osobne indeksy `llms.txt` dla EN i PL.
+Źródła strony są w `site/`, więc strona przestaje być ręcznym HTML-em w `gh-pages`.
+
+**Wiki:** HWL OS jest wpisany w `wiki.hartwell-labs.pl` jako projekt — przegląd,
+instalacja, repozytorium i linie (`projects/hwl-os/`), plus wiersz w `Home`,
+rejestrze `projects` i sidebarze. Źródło: wiki-repo GitHuba, deploy workerem.
 
 DNS: rekord `hwl` (CNAME → `bartoszosiej.github.io`, **proxied = false**) w strefie
 `hartwell-labs.pl` na Cloudflare; certyfikat HTTPS Pages: `approved`.
