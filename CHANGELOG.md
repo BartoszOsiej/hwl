@@ -7,6 +7,17 @@ All notable changes to HWL OS are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Hyprland configuration ported to `hyprland.lua`: since Hyprland 0.57 the legacy
+  `hyprland.conf` is ignored, so 0.1.0 images would start with a generated default
+  config and no keybindings or bar.
+- One palette across Hyprland, KDE Plasma, Qt (qt6ct) and GTK: `HWL.colors`,
+  `kdeglobals`, `kcminputrc`, `gtk-3.0`/`gtk-4.0`, `breeze`/`breeze-icons`.
+- SDDM configuration with the `maya` theme in the HWL palette, font and cursor.
+- `hwl-os/tools/check-rice.py` and a CI job that validates the rice against the
+  real Hyprland binary (`--verify-config`), the Nerd Font cmap, the palette,
+  referenced files and per-line package sets.
+- Missing rice packages in the Gaming line (Nerd Font, mako, hypridle, cliphist,
+  wl-clip-persist, qt6ct, qt6-wayland) and `dbus` in the base image.
 - Self-hosted fonts and a Content Security Policy on the project site.
 - `sitemap.xml`, `robots.txt`, a 404 page and `.well-known/security.txt`.
 - Repository hygiene: licence, contribution and security policies, issue and

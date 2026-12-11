@@ -60,7 +60,7 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 
 | Plik | Rola |
 |---|---|
-| `hypr/hyprland.conf` | gapy 4/12, zaokrąglenie 12, blur (6/3, xray, vibrancy), cienie, 8 krzywych animacji, gesty swipe (3 palce), reguły warstw (blur pod waybarem i wofi), keybindy sesji/okien/mediów/zrzutów/schowka, `kb_layout=pl` |
+| `hypr/hyprland.lua` | **Lua**: od Hyprlanda 0.57 `hyprland.conf` nie jest czytany. Gapy 4/12, zaokrąglenie 12, blur (6/3, xray, vibrancy), cienie, krzywe animacji, gesty swipe (3 palce), reguły warstw (blur pod waybarem i wofi), keybindy sesji/okien/mediów/zrzutów/schowka, `kb_layout=pl` |
 | `hypr/hyprlock.conf` | ekran blokady: tapeta z blur, zegar 96 px, data, akcent #00aaff, obsługa Caps Locka i błędnego hasła |
 | `hypr/hypridle.conf` | 4 min przygaszenie, 8 min blokada, 15 min suspend |
 | `hypr/hyprpaper.conf` | tapeta `/usr/share/backgrounds/hwl-os/default.jpg` |
@@ -68,10 +68,19 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 | `mako/config` | powiadomienia w palecie HWL, krytyczne bez timeoutu |
 | `wofi/style.css` | launcher z blur, akcentową ramką i podświetleniem wyboru |
 | `foot/foot.ini` | JetBrainsMono Nerd Font 11, padding 14×10, paleta zgodna z akcentem |
+| `kdeglobals`, `kcminputrc` | motyw KDE (`HWL`), fonty, ikony `breeze-dark`, kursor `breeze_cursors` — sesja Plasma wygląda jak Hyprland |
+| `qt6ct/qt6ct.conf` | aplikacje Qt poza KDE: styl Fusion, paleta `HWL`, ta sama czcionka i ikony |
+| `gtk-3.0/`, `gtk-4.0/` | `Adwaita-dark` + `gtk.css` z paletą HWL: Firefox i dialogi GTK nie są już jasne |
+| `/usr/share/color-schemes/HWL.colors` | jedno źródło palety dla KDE i Qt (te same wartości co w rice) |
+| `/etc/sddm.conf.d/10-hwl.conf` | ekran logowania: motyw `maya` w palecie HWL, font i kursor |
 
-**Weryfikacja glifów:** wszystkie znaki specjalne użyte w configach sprawdzone w `cmap` JetBrainsMono Nerd Font (12 262 glifów) — żaden nie renderuje się jako puste pudełko.
+**Weryfikacja:** `hwl-os/tools/check-rice.py` (uruchamiany w CI) sprawdza:
+`Hyprland --verify-config` na prawdziwym binarce (Hyprland 0.57.2 — wynik `config ok`),
+komplet glifów w `cmap` JetBrainsMono Nerd Font, brak kolorów poza paletą,
+istnienie plików tapety i ekranu blokady, obecność wymaganych pakietów w każdej linii,
+spójność `HWL.colors`/`kdeglobals`/`qt6ct` oraz konfigurację SDDM.
 
-**Weryfikacja wizualna: NIEWYKONANA.** Nie da się uruchomić Hyprlanda w tym środowisku, więc wygląd nie został obejrzany — sprawdzona jest tylko składnia (JSON, nawiasy), obecność glifów i to, że pakiety się instalują.
+**Weryfikacja wizualna: NIEWYKONANA.** Sesji nie da się uruchomić w tym środowisku (brak DRM/seatu; backend headless Aquamarine kończy się `CBackend::create() failed`), więc wyglądu nie obejrzano. Sprawdzone: parsowanie konfiguracji przez sam Hyprland, glify, paleta, pakiety. Zrzut ekranu pulpitu i ekranu logowania to pierwsza rzecz do zrobienia na sprzęcie.
 
 **Uwaga o rozmiarze:** po dodaniu rice obraz FOAL ma **2.10 GiB** (2 252 613 903 B) — o 100 MB ponad limit 2 GiB Release'a. Kolejny argument, że wydajemy netinstall ISO, nie obraz dysku.
 

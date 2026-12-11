@@ -76,3 +76,21 @@ jobs:
         run: |
           set -euo pipefail
           for f in $(find hwl-pkgs -name PKGBUILD); do bash -n "$f"; done
+
+  rice:
+    name: Desktop rice — Hyprland, KDE/Qt/GTK, packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Prepare container
+        run: |
+          pacman -Syu --noconfirm --needed hyprland ttf-jetbrains-mono-nerd python-fonttools git
+          useradd -m rice
+          printf 'rice ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/rice
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate rice
+        run: |
+          chown -R rice:rice "$GITHUB_WORKSPACE"
+          su rice -c "cd '$GITHUB_WORKSPACE' && XDG_RUNTIME_DIR=\$(mktemp -d) python3 hwl-os/tools/check-rice.py"

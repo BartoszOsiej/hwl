@@ -1,0 +1,28 @@
+[General]
+ColorScheme=HWL
+Name=HWL
+font=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+fixed=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+menuFont=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+toolBarFont=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=JetBrainsMono Nerd Font,8,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+SingleClick=false
+contrast=4
+LookAndFeelPackage=org.kde.breezedark.desktop
+widgetStyle=Breeze
+
+[KFileDialog Settings]
+Show hidden files=false
+
+[WM]
+activeBackground=12,14,18
+activeBlend=230,230,230
+activeForeground=230,230,230
+inactiveBackground=12,14,18
+inactiveBlend=155,163,175
+inactiveForeground=155,163,175

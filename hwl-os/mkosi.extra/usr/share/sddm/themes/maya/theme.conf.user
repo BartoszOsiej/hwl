@@ -1,0 +1,11 @@
+[General]
+primaryShade=#0c0e12
+primaryLight=#14171d
+primaryDark=#06070a
+accentShade=#00aaff
+accentLight=#4dc4ff
+accentDark=#0077b3
+normalText=#e6e6e6
+successText=#50fa7b
+failureText=#ff5555
+warningText=#ffb454
