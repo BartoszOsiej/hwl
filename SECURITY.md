@@ -40,6 +40,14 @@ Out of scope: vulnerabilities in upstream Arch packages (report them to Arch),
 OnlyOffice (report to OnlyOffice), and anything requiring physical access to an
 already compromised machine.
 
+## Known advisories
+
+| Package | Severity | Path | Status |
+|---|---|---|---|
+| `lru` 0.12.5 | low | transitive through `ratatui` in `hwl-installer` | fixed only in `lru` 0.16.3, which needs a `ratatui` major upgrade; tracked, no network input reaches the affected API |
+
+Dependabot alerts and automated security fixes are enabled on the repository.
+
 ## Repository signing
 
 Package databases are signed with key
