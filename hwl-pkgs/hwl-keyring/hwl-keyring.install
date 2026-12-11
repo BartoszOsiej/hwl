@@ -1,0 +1,15 @@
+post_install() {
+    # Import klucza publicznego HWL OS do lokalnego keyringu pacmana
+    pacman-key --add /usr/share/pacman/keyrings/hwl-os.gpg >/dev/null 2>&1 || true
+
+    # Zaufanie lokalne (TOFU) — klucz jest dostarczony w paczce podpisanej przez HWL
+    local fp
+    fp=$(grep -m1 -E '^[0-9A-F]{40,64}$' /usr/share/pacman/keyrings/hwl-os-trusted 2>/dev/null)
+    if [ -n "$fp" ]; then
+        pacman-key --lsign-key "$fp" >/dev/null 2>&1 || true
+    fi
+}
+
+post_upgrade() {
+    post_install
+}

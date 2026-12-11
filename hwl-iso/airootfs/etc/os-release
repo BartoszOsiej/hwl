@@ -1,0 +1,13 @@
+NAME="HWL OS"
+PRETTY_NAME="HWL OS 0.1.0 (LIVE)"
+ID=arch
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;0;170;255"
+HOME_URL="https://hartwell-labs.pl"
+DOCUMENTATION_URL="https://hartwell-labs.pl/docs"
+SUPPORT_URL="https://hartwell-labs.pl/support"
+BUG_REPORT_URL="https://github.com/Hartwell-Labs/hwl-os/issues"
+LOGO=hwl
+VERSION_ID=0.1.0
+VERSION="0.1.0 (LIVE)"

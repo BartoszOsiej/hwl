@@ -1,0 +1,10 @@
+# HWL OS — launcher aplikacji (wofi)
+show=drun
+width=640
+height=420
+location=center
+prompt=Szukaj
+insensitive=true
+allow_images=true
+image_size=24
+columns=1

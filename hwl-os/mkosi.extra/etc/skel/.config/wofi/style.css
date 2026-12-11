@@ -1,0 +1,63 @@
+/* HWL OS — launcher (wofi) */
+
+window {
+    margin: 0px;
+    background-color: rgba(12, 14, 18, 0.96);
+    border: 1px solid rgba(0, 170, 255, 0.55);
+    border-radius: 14px;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+}
+
+#outer-box {
+    margin: 6px;
+    padding: 6px;
+}
+
+#input {
+    margin: 4px 4px 10px 4px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background-color: #14171d;
+    color: #ffffff;
+    caret-color: #00aaff;
+}
+
+#input:focus {
+    border: 1px solid rgba(0, 170, 255, 0.7);
+}
+
+#scroll {
+    margin: 0;
+}
+
+#entry {
+    padding: 9px 12px;
+    margin: 2px 2px;
+    border-radius: 9px;
+    background: transparent;
+    transition: all 100ms ease-out;
+}
+
+#entry:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+#entry:selected {
+    background-color: rgba(0, 170, 255, 0.18);
+    border: 1px solid rgba(0, 170, 255, 0.55);
+}
+
+#text {
+    margin-left: 10px;
+    color: #e6e6e6;
+}
+
+#entry:selected #text {
+    color: #ffffff;
+}
+
+#img {
+    margin-right: 8px;
+}

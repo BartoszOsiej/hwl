@@ -1,0 +1,21 @@
+  ██╗  ██╗██╗    ██╗██╗         ██████╗ ███████╗
+  ██║  ██║██║    ██║██║        ██╔═══██╗██╔════╝
+  ███████║██║ █╗ ██║██║        ██║   ██║███████╗
+  ██╔══██║██║███╗██║██║        ██║   ██║╚════██║
+  ██║  ██║╚███╔███╔╝███████╗   ╚██████╔╝███████║
+  ╚═╝  ╚═╝ ╚══╝╚══╝ ╚══════╝    ╚═════╝ ╚══════╝
+
+  HWL OS 0.1.0 — live netinstall
+
+  Instalacja:
+      hwl-installer            (TUI: wybór dysku → linia → potwierdzenie)
+
+  Podgląd planu bez dotykania dysku:
+      hwl-installer --dry-run -v --disk /dev/sda --line foal
+
+  Linie: foal · gaming · office · cyber
+
+  Sieć:      nmcli device wifi list / nmtui
+  Talus:     talus-tui
+  Dokumentacja: https://hartwell-labs.pl/docs
+

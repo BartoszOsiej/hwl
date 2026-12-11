@@ -1,0 +1,15 @@
+# Maintainer: Hartwell Labs <dev@hartwell-labs.pl>
+pkgname=hwl-mirrorlist
+pkgver=1
+pkgrel=1
+pkgdesc="HWL OS: mirrorlist (official Arch mirrors + [hwl] repo)"
+arch=('any')
+url="https://github.com/Hartwell-Labs/hwl-os"
+license=('MIT')
+backup=('etc/pacman.d/mirrorlist')
+source=('mirrorlist')
+sha256sums=('SKIP')
+
+package() {
+    install -Dm644 "$srcdir/mirrorlist" "$pkgdir/etc/pacman.d/mirrorlist"
+}

@@ -1,0 +1,18 @@
+# artefakty buildów — nigdy do repo
+*.raw.zst
+*.raw
+*.initrd
+*.iso
+*.cpio.zst
+*.img
+*.deb
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.sig
+hwl-pkgs/*/src/
+hwl-pkgs/*/pkg/
+hwl-installer/target/
+hwl-os/*/mkosi.extra/
+hwl-iso/work/
+hwl-iso/out/
+__pycache__/
