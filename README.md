@@ -45,7 +45,7 @@ SigLevel = Required DatabaseOptional
 Server = https://hwl.hartwell-labs.pl/$arch
 ```
 
-Pełna instrukcja: https://hwl.hartwell-labs.pl/install.html
+Pełna instrukcja: https://hwl.hartwell-labs.pl/install/
 
 ## Repozytorium `[hwl]`
 

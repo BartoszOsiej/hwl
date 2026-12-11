@@ -7,10 +7,21 @@ Dokument do wznowienia pracy: co istnieje, co jest sprawdzone, co czeka.
 | Co | Adres |
 |---|---|
 | Strona + repo paczek | https://hwl.hartwell-labs.pl |
+| Strona: instalacja | https://hwl.hartwell-labs.pl/install/ |
+| Strona: repozytorium | https://hwl.hartwell-labs.pl/repo/ |
+| Strona: linie | https://hwl.hartwell-labs.pl/lines/ |
+| Strona: status | https://hwl.hartwell-labs.pl/status/ |
+| Wersje dla maszyn | https://hwl.hartwell-labs.pl/llms.txt (+ `/llms-full.txt`, `/index.md`) |
 | Baza repo `[hwl]` | https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz |
 | Klucz publiczny | https://hwl.hartwell-labs.pl/hwl-os.gpg |
 | ISO + onlyoffice-bin | https://github.com/BartoszOsiej/hwl/releases/tag/v0.1.0 |
 | Źródła | https://github.com/BartoszOsiej/hwl |
+
+**Strona:** pięć podstron zbudowanych na firmowym design systemie z `hartwell-labs.pl`
+(`site/assets/site.css`, Inter + JetBrains Mono, te komponenty, co reszta firmy).
+Bliźniaki `.md`, `llms.txt` i `llms-full.txt` generuje `site/tools/build-ai-pages.py`
+(ten sam system co na stronie firmowej). Źródła strony są w `site/`, więc strona
+przestaje być ręcznym HTML-em w `gh-pages`.
 
 DNS: rekord `hwl` (CNAME → `bartoszosiej.github.io`, **proxied = false**) w strefie
 `hartwell-labs.pl` na Cloudflare; certyfikat HTTPS Pages: `approved`.

@@ -549,10 +549,10 @@ def describe_page(root: Node, url: str, css: str, page_type: str) -> str:
 # --------------------------------------------------------------------------- #
 PAGE_TYPES = {
     "/": ("landing", "Strona główna HWL OS"),
-    "/install.html": ("guide", "Instalacja — netinstall krok po kroku"),
-    "/repo.html": ("documentation", "Repozytorium paczek [hwl] i klucz PGP"),
-    "/lines.html": ("catalog", "Linie: FOAL, Gaming, Office, Cybersecurity"),
-    "/status.html": ("report", "Status 0.1.0 — co sprawdzone, co nie"),
+    "/install/": ("guide", "Instalacja — netinstall krok po kroku"),
+    "/repo/": ("documentation", "Repozytorium paczek [hwl] i klucz PGP"),
+    "/lines/": ("catalog", "Linie: FOAL, Gaming, Office, Cybersecurity"),
+    "/status/": ("report", "Status 0.1.0 — co sprawdzone, co nie"),
 }
 
 

@@ -1,11 +1,11 @@
 ---
 title: "Linie HWL OS — FOAL, Gaming, Office, Cybersecurity"
-url: https://hwl.hartwell-labs.pl/lines.html
-canonical: https://hwl.hartwell-labs.pl/lines.html
+url: https://hwl.hartwell-labs.pl/lines/
+canonical: https://hwl.hartwell-labs.pl/lines/
 lang: pl
 page_type: catalog
 description: "Cztery linie HWL OS na wspólnym fundamencie: FOAL (codzienny, LTS), Gaming (zen, Steam, Wine, gamescope), Office (dokumenty, druk, OnlyOffice) i Cybersecurity (ofensywa, audyt, sieć)."
-source_html: https://hwl.hartwell-labs.pl/lines.html
+source_html: https://hwl.hartwell-labs.pl/lines/
 markdown_twin: https://hwl.hartwell-labs.pl/lines.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
@@ -152,7 +152,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install.html`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo.html`, `Linie` → `https://hwl.hartwell-labs.pl/lines.html`, `Status` → `https://hwl.hartwell-labs.pl/status.html`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Linie_
    - H1: _Cztery zestawy paczek, jeden wygląd i jedne skróty._ (krój 44–68px, `letter-spacing: -.02em`)

@@ -1,11 +1,11 @@
 ---
 title: "Status HWL OS 0.1.0 — co działa, co jest w planie"
-url: https://hwl.hartwell-labs.pl/status.html
-canonical: https://hwl.hartwell-labs.pl/status.html
+url: https://hwl.hartwell-labs.pl/status/
+canonical: https://hwl.hartwell-labs.pl/status/
 lang: pl
 page_type: report
 description: "Rzetelny status HWL OS 0.1.0: co jest zbudowane i sprawdzone, czego nie testowano (instalacja na dysk, loader z firmware, LUKS), oraz kolejność następnych kroków."
-source_html: https://hwl.hartwell-labs.pl/status.html
+source_html: https://hwl.hartwell-labs.pl/status/
 markdown_twin: https://hwl.hartwell-labs.pl/status.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
@@ -126,7 +126,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install.html`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo.html`, `Linie` → `https://hwl.hartwell-labs.pl/lines.html`, `Status` → `https://hwl.hartwell-labs.pl/status.html`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Status · 11 grudnia 2026_
    - H1: _Wersja 0.1.0. Wczesna i mówi o tym głośno._ (krój 44–68px, `letter-spacing: -.02em`)

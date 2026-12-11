@@ -26,7 +26,7 @@ generator: tools/build-ai-pages.py
 
 HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyprland jest domyślnym pulpitem, instalator prowadzi przez netinstall w TUI, a wszystko, czego nie ma w Archu, trafia do własnego, podpisanego repozytorium [hwl]. Zero AUR w produkcji.
 
-[Pobierz ISO 0.1.0](https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso) → [Jak zainstalować](https://hwl.hartwell-labs.pl/install.html)
+[Pobierz ISO 0.1.0](https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso) → [Jak zainstalować](https://hwl.hartwell-labs.pl/install/)
 
 | Value | Label |
 |---|---|
@@ -133,13 +133,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install.html`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo.html`, `Linie` → `https://hwl.hartwell-labs.pl/lines.html`, `Status` → `https://hwl.hartwell-labs.pl/status.html`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Arch Linux · cztery linie · netinstall_
    - H1: _Cztery systemy, jeden podpisany fundament._ (krój 44–68px, `letter-spacing: -.02em`)
    - Lede (`--txt-2`, ~19px): _HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyprland jest domyślnym pulpitem, instalator prowadzi przez netinstall w TUI, a wsz_
    - przycisk główny: **Pobierz ISO 0.1.0** → `https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso`
-   - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/install.html`
+   - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — linie: FOAL, Gaming, Office, Cyber
    - **984 MB** — ISO netinstall, BIOS + UEFI
