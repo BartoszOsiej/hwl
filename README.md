@@ -1,5 +1,10 @@
 # HWL OS
 
+[![CI](https://github.com/BartoszOsiej/hwl/actions/workflows/ci.yml/badge.svg)](https://github.com/BartoszOsiej/hwl/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/BartoszOsiej/hwl?label=release)](https://github.com/BartoszOsiej/hwl/releases)
+[![Licence](https://img.shields.io/badge/licence-MIT-4f46e5)](LICENSE)
+[![ISO](https://img.shields.io/badge/ISO-984%20MiB-4f46e5)](https://github.com/BartoszOsiej/hwl/releases/latest)
+
 An Arch Linux distribution built by [Hartwell Labs](https://hartwell-labs.pl).
 Four lines on a shared foundation, a netinstall installer and our own signed
 package repository. **No AUR in production.**
@@ -107,6 +112,20 @@ Not tested: install to disk, boot via the firmware loader, NetworkManager in liv
 TUI and rice appearance on a screen, LUKS, dual-boot.
 
 Details and the order of next steps: [STATUS.md](STATUS.md).
+
+## Contributing and security
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): constraints (no AUR, ISO under 2,048 MiB,
+  one shared look), what to run before a pull request, commit style.
+- [SECURITY.md](SECURITY.md): supported versions, the 48-hour acknowledgement,
+  what is in scope, and the repository signing key.
+- [CHANGELOG.md](CHANGELOG.md): released versions and known limitations.
+
+Pull requests run three checks: generated site files are current and the site
+validates (links, CSP, sitemap, markdown twins), the installer passes
+`fmt`/`clippy`/tests, and every `PKGBUILD` passes ShellCheck. A tag `v*`
+builds the ISO and the packages, checks the ISO size, and publishes a release
+with `SHA256SUMS`.
 
 ## Licence
 

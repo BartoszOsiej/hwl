@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: mailto:dev@hartwell-labs.pl
+    about: Report vulnerabilities privately, not in a public issue.
+  - name: Documentation
+    url: https://wiki.hartwell-labs.pl/projects/hwl-os/
+    about: Installation, repository and line documentation.

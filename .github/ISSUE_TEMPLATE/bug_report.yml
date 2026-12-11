@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the ISO, the installer, a package or the repository does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go to dev@hartwell-labs.pl, not to a public issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - ISO image
+        - Installer (hwl-installer)
+        - Package in [hwl]
+        - Repository or signing
+        - Project site
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0, or the commit hash
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens instead
+      description: Paste the exact message. For boot problems, include the last screen before it failed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      placeholder: |
+        1. Boot the ISO in UEFI mode
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware or VM
+      placeholder: ThinkPad T480, QEMU 9.1 with OVMF, ...

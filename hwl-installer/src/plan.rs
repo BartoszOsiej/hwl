@@ -20,10 +20,16 @@ pub struct Step {
 
 impl Step {
     fn shell(desc: &str, cmd: impl Into<String>) -> Self {
-        Step { desc: desc.into(), cmd: Cmd::Shell(cmd.into()) }
+        Step {
+            desc: desc.into(),
+            cmd: Cmd::Shell(cmd.into()),
+        }
     }
     fn chroot(desc: &str, cmd: impl Into<String>) -> Self {
-        Step { desc: desc.into(), cmd: Cmd::Chroot(cmd.into()) }
+        Step {
+            desc: desc.into(),
+            cmd: Cmd::Chroot(cmd.into()),
+        }
     }
 }
 
@@ -92,19 +98,23 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
     ));
 
     // --- subwolumeny ---
-    steps.push(Step::shell("Montowanie roota tymczasowo", format!("mount {root} {MNT}")));
+    steps.push(Step::shell(
+        "Montowanie roota tymczasowo",
+        format!("mount {root} {MNT}"),
+    ));
     steps.push(Step::shell(
         "Tworzenie subwolumenów btrfs (@ @home @snapshots @log @cache)",
         format!(
             "for sv in @ @home @snapshots @log @cache; do btrfs subvolume create {MNT}/$sv; done"
         ),
     ));
-    steps.push(Step::shell("Odmontowanie po utworzeniu subwolumenów", format!("umount {MNT}")));
+    steps.push(Step::shell(
+        "Odmontowanie po utworzeniu subwolumenów",
+        format!("umount {MNT}"),
+    ));
     steps.push(Step::shell(
         "Montowanie roota z kompresją zstd",
-        format!(
-            "mount -o noatime,compress=zstd:3,ssd,space_cache=v2,subvol=@ {root} {MNT}"
-        ),
+        format!("mount -o noatime,compress=zstd:3,ssd,space_cache=v2,subvol=@ {root} {MNT}"),
     ));
     steps.push(Step::shell(
         "Punkty montowania dla subwolumenów",
@@ -142,7 +152,10 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
     // --- konfiguracja systemu ---
     steps.push(Step::chroot(
         &format!("Strefa czasowa: {}", cfg.timezone),
-        format!("ln -sf /usr/share/zoneinfo/{} /etc/localtime && hwclock --systohc", cfg.timezone),
+        format!(
+            "ln -sf /usr/share/zoneinfo/{} /etc/localtime && hwclock --systohc",
+            cfg.timezone
+        ),
     ));
     steps.push(Step::shell(
         "Włączanie locale w /etc/locale.gen",
@@ -191,7 +204,10 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
 
     // --- konto ---
     steps.push(Step::chroot(
-        &format!("Tworzenie konta {} (kopia rice'a z /etc/skel)", cfg.username),
+        &format!(
+            "Tworzenie konta {} (kopia rice'a z /etc/skel)",
+            cfg.username
+        ),
         format!(
             "id -u {u} >/dev/null 2>&1 || useradd -m -G wheel -s /bin/bash -c '{f}' {u}",
             u = cfg.username,
@@ -204,7 +220,9 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
     ));
     steps.push(Step::shell(
         "Nadanie sudo grupie wheel",
-        format!("sed -i 's/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' {MNT}/etc/sudoers"),
+        format!(
+            "sed -i 's/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' {MNT}/etc/sudoers"
+        ),
     ));
     steps.push(Step::chroot(
         "Włączanie usług: sieć, czas, menedżer logowania",
@@ -216,11 +234,11 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
     ));
 
     // --- porządki ---
-    steps.push(Step::shell("Odmontowanie systemu docelowego", format!("umount -R {MNT}")));
     steps.push(Step::shell(
-        "Synchronizacja zapisów",
-        "sync",
+        "Odmontowanie systemu docelowego",
+        format!("umount -R {MNT}"),
     ));
+    steps.push(Step::shell("Synchronizacja zapisów", "sync"));
 
     steps
 }

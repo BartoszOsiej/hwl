@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+  - package-ecosystem: cargo
+    directory: /hwl-installer
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: installer
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

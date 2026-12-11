@@ -1,0 +1,164 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to publish (must already exist)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ARCHISO_OUT: /var/tmp/hwl-iso-out
+
+jobs:
+  iso:
+    name: ISO — build and checksum
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - name: Toolchain
+        run: |
+          pacman -Syu --noconfirm --needed archiso base-devel git squashfs-tools dosfstools libisoburn mtools
+          modprobe loop || true
+          if ! losetup -f >/dev/null 2>&1; then
+            echo "::error::No free loop device. The runner cannot build an ISO image."
+            exit 1
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p "$ARCHISO_OUT"
+          mkarchiso -v -w /var/tmp/hwl-iso-work -o "$ARCHISO_OUT" hwl-iso
+      - name: Record size and checksum
+        run: |
+          set -euo pipefail
+          cd "$ARCHISO_OUT"
+          ls -l
+          size=$(stat -c %s ./*.iso)
+          echo "ISO bytes: $size"
+          if [ "$size" -ge 2147483648 ]; then
+            echo "::error::ISO exceeds 2,048 MiB"
+            exit 1
+          fi
+          sha256sum ./*.iso > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: iso
+          path: |
+            /var/tmp/hwl-iso-out/*.iso
+            /var/tmp/hwl-iso-out/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+
+  packages:
+    name: Packages — build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - name: Toolchain
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git sudo
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          chmod 0440 /etc/sudoers.d/builder
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build packages
+        run: |
+          set -euo pipefail
+          chown -R builder:builder hwl-pkgs
+          su builder -c '
+            set -eu
+            for d in hwl-pkgs/*/; do
+              [ -f "$d/PKGBUILD" ] || continue
+              echo "== $d"
+              ( cd "$d" && makepkg -s --noconfirm --nodeps --nocheck )
+            done
+          '
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          find hwl-pkgs -name '*.pkg.tar.zst' ! -name '*-debug-*' -exec cp {} dist/ \;
+          cd dist
+          sha256sum ./*.pkg.tar.zst > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packages
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    name: Publish release
+    needs: [iso, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Assemble assets
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          find artifacts -maxdepth 2 -type f \( -name '*.iso' -o -name '*.pkg.tar.zst' \) -exec cp {} out/ \;
+          ( cd out && sha256sum ./* > SHA256SUMS )
+          ls -lh out
+          cat out/SHA256SUMS
+      - name: Release notes
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" {flag=1; next}
+            flag && /^## / {exit}
+            flag {print}
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "Release $tag. See CHANGELOG.md for the full history." > notes.md
+          fi
+          {
+            echo "### Artifacts"
+            echo
+            echo "| File | Size |"
+            echo "|---|---|"
+            for f in out/*; do
+              [ "$(basename "$f")" = "SHA256SUMS" ] && continue
+              printf '| `%s` | %s MiB |\n' "$(basename "$f")" "$(( $(stat -c %s "$f") / 1024 / 1024 ))"
+            done
+            echo
+            echo "Verify with \`sha256sum -c SHA256SUMS\`."
+            echo
+            cat notes.md
+          } > body.md
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          gh release create "$tag" out/* \
+            --title "HWL OS $tag" \
+            --notes-file body.md \
+            --verify-tag

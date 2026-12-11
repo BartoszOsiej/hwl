@@ -75,8 +75,8 @@ pub fn detect() -> Result<Vec<Disk>, String> {
         return Err("lsblk zwrócił błąd".into());
     }
 
-    let parsed: Lsblk = serde_json::from_slice(&out.stdout)
-        .map_err(|e| format!("nie rozumiem lsblk -J: {e}"))?;
+    let parsed: Lsblk =
+        serde_json::from_slice(&out.stdout).map_err(|e| format!("nie rozumiem lsblk -J: {e}"))?;
 
     let protected = protected_disks();
 
@@ -90,17 +90,20 @@ pub fn detect() -> Result<Vec<Disk>, String> {
             continue;
         }
         // pomiń urządzenia pętlowe i z raid
-        if dev.name.starts_with("loop") || dev.name.starts_with("zram") || dev.name.starts_with("md") {
+        if dev.name.starts_with("loop")
+            || dev.name.starts_with("zram")
+            || dev.name.starts_with("md")
+        {
             continue;
         }
 
         // dysk z partycją systemową (/boot, /home) też jest wykluczony
-        let hosts_boot = dev
-            .children
-            .as_deref()
-            .unwrap_or(&[])
-            .iter()
-            .any(|c| matches!(c.mountpoint.as_deref(), Some("/") | Some("/boot") | Some("/home")));
+        let hosts_boot = dev.children.as_deref().unwrap_or(&[]).iter().any(|c| {
+            matches!(
+                c.mountpoint.as_deref(),
+                Some("/") | Some("/boot") | Some("/home")
+            )
+        });
         if hosts_boot {
             continue;
         }
@@ -123,14 +126,16 @@ fn protected_disks() -> Vec<String> {
 
     // urządzenie źródłowe dla "/" z /proc/mounts
     let mounts = std::fs::read_to_string("/proc/mounts").unwrap_or_default();
-    let root_src = mounts
-        .lines()
-        .find_map(|l| {
-            let mut it = l.split_whitespace();
-            let src = it.next()?;
-            let target = it.next()?;
-            if target == "/" { Some(src.to_string()) } else { None }
-        });
+    let root_src = mounts.lines().find_map(|l| {
+        let mut it = l.split_whitespace();
+        let src = it.next()?;
+        let target = it.next()?;
+        if target == "/" {
+            Some(src.to_string())
+        } else {
+            None
+        }
+    });
 
     if let Some(src) = root_src {
         if let Ok(o) = std::process::Command::new("lsblk")
@@ -138,7 +143,10 @@ fn protected_disks() -> Vec<String> {
             .output()
         {
             for line in String::from_utf8_lossy(&o.stdout).lines() {
-                let name = line.trim().trim_start_matches(['└', '├', '─', '│', ' ']).to_string();
+                let name = line
+                    .trim()
+                    .trim_start_matches(['└', '├', '─', '│', ' '])
+                    .to_string();
                 if !name.is_empty() {
                     out.push(name);
                 }
@@ -163,7 +171,11 @@ fn human_size(bytes: &str) -> String {
 
 /// Nazwa partycji zależna od typu dysku: /dev/sda -> sda1, /dev/nvme0n1 -> nvme0n1p1.
 pub fn partition_path(disk: &str, index: u32) -> String {
-    let ends_with_digit = disk.chars().last().map(|c| c.is_ascii_digit()).unwrap_or(false);
+    let ends_with_digit = disk
+        .chars()
+        .last()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false);
     if ends_with_digit {
         format!("{disk}p{index}")
     } else {

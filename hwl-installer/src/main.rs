@@ -134,9 +134,7 @@ fn main() -> io::Result<()> {
     }
 
     // instalacja i partycjonowanie wymagają roota — sprawdzamy PRZED jakimkolwiek dotknięciem dysku
-    if !args.iter().any(|a| a == "--list" || a == "--dry-run")
-        && unsafe { libc_geteuid() } != 0
-    {
+    if !args.iter().any(|a| a == "--list" || a == "--dry-run") && unsafe { libc_geteuid() } != 0 {
         eprintln!("hwl-installer musi być uruchomiony jako root.");
         std::process::exit(1);
     }
@@ -228,7 +226,10 @@ fn run_ui(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> io::Result<
             }
             if event::poll(Duration::from_millis(120))? {
                 if let Event::Key(k) = event::read()? {
-                    if k.kind == KeyEventKind::Press && k.code == KeyCode::Char('q') && app.screen == Screen::Done {
+                    if k.kind == KeyEventKind::Press
+                        && k.code == KeyCode::Char('q')
+                        && app.screen == Screen::Done
+                    {
                         return Ok(());
                     }
                 }
@@ -272,7 +273,10 @@ fn run_ui(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> io::Result<
                 }
                 (Screen::Confirm, KeyCode::Esc) => app.screen = Screen::Line,
                 (Screen::Confirm, KeyCode::Enter) => {
-                    let disk = app.selected_disk().map(|d| d.path.clone()).unwrap_or_default();
+                    let disk = app
+                        .selected_disk()
+                        .map(|d| d.path.clone())
+                        .unwrap_or_default();
                     if app.confirm_input.trim() == disk {
                         start_install(app, &disk);
                     } else {
@@ -313,7 +317,9 @@ fn start_install(app: &mut App, disk: &str) {
                 }
             }
         }
-        let _ = tx.send(Msg::Log("Instalacja zakończona. Możesz uruchomić ponownie.".into()));
+        let _ = tx.send(Msg::Log(
+            "Instalacja zakończona. Możesz uruchomić ponownie.".into(),
+        ));
         let _ = tx.send(Msg::Finished);
     });
 }
@@ -321,7 +327,10 @@ fn start_install(app: &mut App, disk: &str) {
 fn run_step(step: &Step) -> Result<(), String> {
     let (program, args): (&str, Vec<String>) = match &step.cmd {
         Cmd::Shell(c) => ("sh", vec!["-c".into(), c.clone()]),
-        Cmd::Chroot(c) => ("arch-chroot", vec![plan::MNT.into(), "sh".into(), "-c".into(), c.clone()]),
+        Cmd::Chroot(c) => (
+            "arch-chroot",
+            vec![plan::MNT.into(), "sh".into(), "-c".into(), c.clone()],
+        ),
     };
 
     let out = std::process::Command::new(program)
@@ -369,12 +378,22 @@ fn draw_header(f: &mut Frame, area: Rect, app: &App) {
         Screen::Done => "zakończono",
     };
     let title = Line::from(vec![
-        Span::styled(" HWL OS ", Style::default().fg(Color::Black).bg(ACCENT).add_modifier(Modifier::BOLD)),
+        Span::styled(
+            " HWL OS ",
+            Style::default()
+                .fg(Color::Black)
+                .bg(ACCENT)
+                .add_modifier(Modifier::BOLD),
+        ),
         Span::styled("  instalator  ", Style::default().fg(DIM)),
         Span::styled(step, Style::default().fg(ACCENT)),
     ]);
     f.render_widget(
-        Paragraph::new(title).block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(ACCENT))),
+        Paragraph::new(title).block(
+            Block::default()
+                .borders(Borders::ALL)
+                .border_style(Style::default().fg(ACCENT)),
+        ),
         area,
     );
 }
@@ -393,7 +412,12 @@ fn draw_disks(f: &mut Frame, area: Rect, app: &App) {
                 .title(" dyski (wskaże ten, na którym NIE stoi live system) ")
                 .border_style(Style::default().fg(DIM)),
         )
-        .highlight_style(Style::default().bg(ACCENT).fg(Color::Black).add_modifier(Modifier::BOLD))
+        .highlight_style(
+            Style::default()
+                .bg(ACCENT)
+                .fg(Color::Black)
+                .add_modifier(Modifier::BOLD),
+        )
         .highlight_symbol("▶ ");
 
     let mut state = app.disk_sel.clone();
@@ -405,7 +429,10 @@ fn draw_lines(f: &mut Frame, area: Rect, app: &App) {
         .iter()
         .map(|(name, desc)| {
             ListItem::new(Line::from(vec![
-                Span::styled(format!("{name:<8}"), Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)),
+                Span::styled(
+                    format!("{name:<8}"),
+                    Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+                ),
                 Span::raw(*desc),
             ]))
         })
@@ -426,24 +453,39 @@ fn draw_lines(f: &mut Frame, area: Rect, app: &App) {
 }
 
 fn draw_confirm(f: &mut Frame, area: Rect, app: &App) {
-    let disk = app.selected_disk().map(|d| d.path.clone()).unwrap_or_default();
+    let disk = app
+        .selected_disk()
+        .map(|d| d.path.clone())
+        .unwrap_or_default();
     let line = app.selected_line();
     let pkgs = packages_for(line).len();
 
     let text = vec![
         Line::from(""),
         Line::from(vec![
-            Span::styled("  UWAGA: ", Style::default().fg(WARN).add_modifier(Modifier::BOLD)),
-            Span::styled("wszystkie dane na tym dysku zostaną usunięte.", Style::default().fg(WARN)),
+            Span::styled(
+                "  UWAGA: ",
+                Style::default().fg(WARN).add_modifier(Modifier::BOLD),
+            ),
+            Span::styled(
+                "wszystkie dane na tym dysku zostaną usunięte.",
+                Style::default().fg(WARN),
+            ),
         ]),
         Line::from(""),
         Line::from(vec![
             Span::raw("  dysk:  "),
-            Span::styled(disk.clone(), Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)),
+            Span::styled(
+                disk.clone(),
+                Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+            ),
         ]),
         Line::from(vec![
             Span::raw("  linia: "),
-            Span::styled(line.to_uppercase(), Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)),
+            Span::styled(
+                line.to_uppercase(),
+                Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+            ),
         ]),
         Line::from(vec![
             Span::raw("  paczki: "),
@@ -460,9 +502,11 @@ fn draw_confirm(f: &mut Frame, area: Rect, app: &App) {
     ];
 
     f.render_widget(
-        Paragraph::new(text)
-            .wrap(Wrap { trim: false })
-            .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(WARN))),
+        Paragraph::new(text).wrap(Wrap { trim: false }).block(
+            Block::default()
+                .borders(Borders::ALL)
+                .border_style(Style::default().fg(WARN)),
+        ),
         area,
     );
 }
@@ -504,8 +548,15 @@ fn draw_footer(f: &mut Frame, area: Rect, app: &App) {
         Screen::Done => "q wyjście",
     };
     f.render_widget(
-        Paragraph::new(Line::from(Span::styled(format!(" {hint}"), Style::default().fg(DIM))))
-            .block(Block::default().borders(Borders::ALL).border_style(Style::default().fg(DIM))),
+        Paragraph::new(Line::from(Span::styled(
+            format!(" {hint}"),
+            Style::default().fg(DIM),
+        )))
+        .block(
+            Block::default()
+                .borders(Borders::ALL)
+                .border_style(Style::default().fg(DIM)),
+        ),
         area,
     );
 }

@@ -1,0 +1,9 @@
+# normalizacja koncow linii i plikow binarnych
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary
+*.iso binary
+*.zst binary
+*.sig binary
+*.gpg binary
