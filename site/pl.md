@@ -31,7 +31,7 @@ HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyp
 | Value | Label |
 |---|---|
 | **4** | linie: FOAL, Gaming, Office, Cyber |
-| **984 MB** | ISO netinstall, BIOS + UEFI |
+| **984 MiB** | ISO netinstall, BIOS + UEFI |
 | **34** | kroki instalatora, z podglądem |
 | **0** | paczki z AUR w produkcji |
 
@@ -45,15 +45,15 @@ Każda linia to inny zestaw paczek na wspólnym jądrze konfiguracji: Hyprland, 
 
 *Jak to działa*
 
-ISO waży 984 MB, bo nie wozi systemu w środku — wozi instalator i jądro. System powstaje na dysku z paczek Archa plus naszego repozytorium.
+ISO waży 984 MiB, bo nie wozi systemu w środku — wozi instalator i jądro. System powstaje na dysku z paczek Archa plus naszego repozytorium.
 
 #### 1. Boot z ISO
 
-BIOS i UEFI, jądro z mikrokodem, konsola live. Bez GUI — 984 MB to nie miejsce na drugi pulpit, który i tak zaraz zniknie.
+BIOS i UEFI, jądro z mikrokodem, konsola live. Bez GUI — 984 MiB to nie miejsce na drugi pulpit, który i tak zaraz zniknie.
 
 #### 2. Instalator TUI
 
-GPT: 512 MB EFI + btrfs z subwolumenami @, @home, @snapshots. Pacstrap, fstab po UUID, systemd-boot, konto hwl, usługi. Wszystko widać przed wykonaniem.
+GPT: 512 MiB EFI + btrfs z subwolumenami @, @home, @snapshots. Pacstrap, fstab po UUID, systemd-boot, konto hwl, usługi. Wszystko widać przed wykonaniem.
 
 #### 3. Repozytorium [hwl]
 
@@ -142,7 +142,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — linie: FOAL, Gaming, Office, Cyber
-   - **984 MB** — ISO netinstall, BIOS + UEFI
+   - **984 MiB** — ISO netinstall, BIOS + UEFI
    - **34** — kroki instalatora, z podglądem
    - **0** — paczki z AUR w produkcji
 4. **Sekcja `#linie`** — *Ten sam fundament, inny zestaw narzędzi.*

@@ -1,5 +1,5 @@
 ---
-title: "Installing HWL OS — netinstall in a TUI"
+title: "Installing HWL OS: netinstall in a TUI"
 url: https://hwl.hartwell-labs.pl/install/
 canonical: https://hwl.hartwell-labs.pl/install/
 lang: en
@@ -11,7 +11,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# Installing HWL OS — netinstall in a TUI
+# Installing HWL OS: netinstall in a TUI
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -24,13 +24,13 @@ generator: tools/build-ai-pages.py
 
 # Netinstall in a console, not clicking in the dark.
 
-The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet — those are not these releases.
+The installer shows you the plan before it runs. By default it takes the whole disk: 512 MiB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet; those are not part of this release.
 
 ## Download the ISO
 
 *Step 1*
 
-Release 0.1.0, 984 MB. Boots in BIOS and UEFI, live console with the installer.
+Release 0.1.0, 984 MiB. Boots in BIOS and UEFI, live console with the installer.
 
 ```console
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -42,7 +42,7 @@ dd
  to the wrong
       disk is irreversible. Check 
 lsblk
- twice — a partition, not the disk with your data.
+ twice: a partition, not the disk with your data.
     
 
 ```console
@@ -63,7 +63,7 @@ After booting from the medium you are in a root console. The installer refuses t
 hwl-installer --list
 ```
 
-The list shows only disks suitable for installation — the disk holding root and /boot is hidden, including when root sits on LVM or dm.
+The list shows only disks suitable for installation; the disk holding root and /boot is hidden, including when root sits on LVM or dm.
 
 ```console
 hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
@@ -75,11 +75,11 @@ hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
 hwl-installer
 ```
 
-Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen — installation starts only after you type the full disk path.
+Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen, and installation starts only after you type the full disk path.
 
 | What the installer does | Detail |
 |---|---|
-| Partitioning | GPT: 512 MB EFI (ef00) plus the rest as btrfs (8304) |
+| Partitioning | GPT: 512 MiB EFI (ef00) plus the rest as btrfs (8304) |
 | Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
 | Packages | pacstrap from the line's list, all from official Arch mirrors |
 | Configuration | UUID-based fstab, timezone, locale, hostname, PRETTY_NAME with the line name |
@@ -105,9 +105,9 @@ sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
 sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 ```
 
-Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Repository page.
+Next, the [hwl] entry in /etc/pacman.conf; the ready snippet is on the Repository page.
 
-## 0.1.0 limitations — no sugar-coating
+## 0.1.0 limitations, without sugar-coating
 
 *Before you install*
 
@@ -115,7 +115,7 @@ Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Reposi
 |---|---|
 | Whole disk | No dual-boot. The installer does not share a disk with an existing system. |
 | No LUKS | Disk encryption is planned, not in this release. |
-| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl — no picker screen. |
+| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl, with no picker screen. |
 | Starting password | Equal to the username. Changing it is the first thing to do. |
 | Install not tested on hardware | Verified: --list and --dry-run on a real disk, ISO boot in QEMU. A full install to disk has not been performed yet. |
 
@@ -165,7 +165,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Installation_
    - H1: _Netinstall in a console, not clicking in the dark._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no lan_
+   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MiB EFI partition and the rest as btrfs with subvolumes. There is no la_
 3. **Sekcja `#download`** — *Download the ISO*
    - Kicker: _Step 1_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
@@ -175,7 +175,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 5. **Sekcja `#after`** — *First minutes after install*
    - Kicker: _Step 3_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-6. **Sekcja `#limits`** — *0.1.0 limitations — no sugar-coating*
+6. **Sekcja `#limits`** — *0.1.0 limitations, without sugar-coating*
    - Kicker: _Before you install_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel
 7. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.

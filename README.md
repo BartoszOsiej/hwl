@@ -12,7 +12,7 @@ Docs: [wiki.hartwell-labs.pl/projects/hwl-os](https://wiki.hartwell-labs.pl/proj
 
 | Line | Kernel | For |
 |---|---|---|
-| **FOAL** | `linux-lts` | Everyday system, designed around 8 GB RAM. Hyprland, no gaming or office ballast. |
+| **FOAL** | `linux-lts` | Everyday system, designed around 8 GB RAM. Hyprland, no gaming or office bloat. |
 | **Gaming** | `linux-zen` | Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud, low-latency PipeWire. |
 | **Office** | `linux-lts` | Documents, printing, scanning, OCR, mail, RDP. Word-metric fonts, OnlyOffice as our package. |
 | **Cybersecurity** | `linux-lts` | nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor, KeePassXC, lynis. |
@@ -23,11 +23,11 @@ the same btrfs layout and the same installer. Only the package set differs.
 ## Install in short
 
 ```bash
-# 1. ISO (984 MB, BIOS + UEFI)
+# 1. ISO (984 MiB, BIOS + UEFI)
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
 sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
-# 2. after booting the medium — plan first, then install
+# 2. after booting the medium: plan first, then install
 hwl-installer --list
 hwl-installer --dry-run -v --disk /dev/nvme0n1 --line foal
 hwl-installer
@@ -59,9 +59,9 @@ Key: `913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41`
 | `hwl-mirrorlist` | Arch mirrors plus the HWL configuration convention |
 | `hwl-installer` | Netinstall installer (Rust, ratatui) |
 | `talus-monitor` | Talus system monitor |
-| `onlyoffice-bin` | OnlyOffice Desktop Editors — a **release asset**, not in git (368 MB vs the 100 MB limit) |
+| `onlyoffice-bin` | OnlyOffice Desktop Editors, shipped as a **release asset**, not in git (368 MiB vs the 100 MiB limit) |
 
-The repository holds **only what Arch does not ship** — otherwise Pages would blow
+The repository holds **only what Arch does not ship**; otherwise Pages would exceed
 its limits.
 
 ## Project layout
@@ -97,7 +97,7 @@ Site (Python 3 only; needs the site sources):
 cd site && python3 tools/build-ai-pages.py      # HTML -> .md twins + llms.txt
 ```
 
-## 0.1.0 status — no marketing “production ready”
+## 0.1.0 status: no production-ready claims
 
 Verified: ISO boot in QEMU to a live root, repository signature (`pacman -Sy` with
 required verification), FOAL and Office images mounted and checked, installer in

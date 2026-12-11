@@ -1,5 +1,5 @@
 ---
-title: "HWL OS lines — FOAL, Gaming, Office, Cybersecurity"
+title: "HWL OS lines: FOAL, Gaming, Office, Cybersecurity"
 url: https://hwl.hartwell-labs.pl/lines/
 canonical: https://hwl.hartwell-labs.pl/lines/
 lang: en
@@ -11,7 +11,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS lines — FOAL, Gaming, Office, Cybersecurity
+# HWL OS lines: FOAL, Gaming, Office, Cybersecurity
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -30,7 +30,7 @@ Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same sh
 
 *01 · everyday*
 
-A system for daily use, designed around 8 GB of RAM. No Steam and no office ballast: LTS kernel, Hyprland and the tools the default shortcuts point at.
+A system for daily use, designed around 8 GB of RAM. No Steam and no office bloat: LTS kernel, Hyprland and the tools the default shortcuts point at.
 
 | Layer | Contents |
 |---|---|
@@ -54,7 +54,7 @@ The linux-zen kernel and the full stack: Steam, Lutris, RetroArch, Wine, gamesco
 | Desktop | Hyprland by default; plasma-meta as an option for HDR and VRR |
 
 Honestly:
- NVIDIA 580xx drivers are not part of Arch — they have to
+ NVIDIA 580xx drivers are not part of Arch, so they have to
       be built as our package. The Intel iGPU is enough for the first boot; Optimus
       offload is planned.
     
@@ -69,7 +69,7 @@ Documents, printing, scanning, mail, remote desktops. Word-metric fonts so files
 |---|---|
 | Documents | libreoffice-fresh as the compatibility base; OnlyOffice as our onlyoffice-bin package |
 | PDF and OCR | papers, okular, tesseract (with Polish), ghostscript |
-| Fonts | ttf-liberation, ttf-carlito, ttf-caladea — Arial, Calibri, Cambria metrics |
+| Fonts | ttf-liberation, ttf-carlito, ttf-caladea (Arial, Calibri, Cambria metrics) |
 | Print and scan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
 | Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
 | Graphics | gimp, inkscape |
@@ -96,7 +96,7 @@ An environment for penetration tests and audits: reconnaissance, sniffing, passw
 
 #### Rice
 
-Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel — a new account gets them immediately.
+Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel, so a new account gets them immediately.
 
 #### Shortcuts
 
@@ -108,7 +108,7 @@ The same hwl-installer, the same btrfs layout and systemd-boot. Only the package
 
 #### Repository
 
-All lines pull from Arch plus [hwl] — none of them needs AUR.
+All lines pull from Arch plus [hwl]; none of them needs AUR.
 
 ---
 ## Visual specification

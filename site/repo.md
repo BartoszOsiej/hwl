@@ -1,5 +1,5 @@
 ---
-title: "The [hwl] repository — packages and PGP key"
+title: "The [hwl] repository: packages and PGP key"
 url: https://hwl.hartwell-labs.pl/repo/
 canonical: https://hwl.hartwell-labs.pl/repo/
 lang: en
@@ -11,7 +11,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# The [hwl] repository — packages and PGP key
+# The [hwl] repository: packages and PGP key
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -24,13 +24,13 @@ generator: tools/build-ai-pages.py
 
 # Our packages, under our key.
 
-The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required — not optional.
+The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required, not optional.
 
 ## Adding the repository
 
 *Setup*
 
-Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database — and rightly so.
+Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database, as it should.
 
 ```console
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
@@ -65,7 +65,7 @@ Deliberately few. Every package here is something Arch does not provide and the 
 
 *Exception*
 
-The onlyoffice-bin package is 368 MB, over the 100 MB per-file limit of a git repository. It ships as a release asset instead — one command, no compiling and no AUR.
+The onlyoffice-bin package is 368 MiB, over the 100 MiB per-file limit of a git repository. It ships as a release asset instead: one command, no compiling and no AUR.
 
 ```console
 sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst
@@ -106,7 +106,7 @@ The repo.yml workflow builds packages from the PKGBUILDs in an Arch container on
 | Stage | Behaviour |
 |---|---|
 | Build | Always. Packages are attached to the run as an artifact. |
-| Signing | Only with the HWL_REPO_GPG_PASS secret — the key has a passphrase. |
+| Signing | Only with the HWL_REPO_GPG_PASS secret, because the key has a passphrase. |
 | Publish | Clone gh-pages, add packages, repo-add --sign, push. |
 
 ---

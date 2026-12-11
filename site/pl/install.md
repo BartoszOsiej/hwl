@@ -30,7 +30,7 @@ Instalator pokazuje plan przed wykonaniem. Domyślnie bierze cały dysk: 512 MB 
 
 *Krok 1*
 
-Wydanie 0.1.0, 984 MB. Boot w BIOS i UEFI, konsola live z instalatorem.
+Wydanie 0.1.0, 984 MiB. Boot w BIOS i UEFI, konsola live z instalatorem.
 
 ```console
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -79,7 +79,7 @@ Tryb interaktywny: wybór linii, dysku, hostname i hasła, potem ekran potwierdz
 
 | Co robi instalator | Szczegół |
 |---|---|
-| Partycjonowanie | GPT: 512 MB EFI (ef00) + resztę jako btrfs (8304) |
+| Partycjonowanie | GPT: 512 MiB EFI (ef00) + resztę jako btrfs (8304) |
 | Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
 | Paczki | pacstrap z list linii, wszystko z oficjalnych mirrorów Archa |
 | Konfiguracja | fstab po UUID, strefa czasu, locale, hostname, PRETTY_NAME z nazwą linii |

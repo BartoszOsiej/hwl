@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>The [hwl] repository — packages and PGP key</title>
+<title>The [hwl] repository: packages and PGP key</title>
 <meta name="description" content="How to add the signed [hwl] repository to Arch Linux: PGP key 913F6098, pacman.conf entry, package list, OnlyOffice from the GitHub release and manual signature verification." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/repo/" />
 <link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/repo/" />
 <link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/repo/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="The [hwl] repository — packages and PGP key" />
+<meta property="og:title" content="The [hwl] repository: packages and PGP key" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/repo/" />
 <meta name="theme-color" content="#0a0e14" />
@@ -47,7 +47,7 @@
   <h1>Our packages, <span class="dim">under our key.</span></h1>
   <p class="lede">The <code>[hwl]</code> repository holds only what Arch does not ship.
      Its database is signed with key <code>913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41</code>,
-     and signature verification is required — not optional.</p>
+     and signature verification is required, not optional.</p>
 </div>
 
 <section id="add">
@@ -56,7 +56,7 @@
       <div class="kicker">Setup</div>
       <h2>Adding the repository</h2>
       <p>Three commands and one config entry. The key has to be locally signed, otherwise
-         pacman rejects the database — and rightly so.</p>
+         pacman rejects the database, as it should.</p>
     </div>
     <div class="cmd">
       <code>sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41</code>
@@ -102,8 +102,8 @@ Server = https://hwl.hartwell-labs.pl/$arch</code></pre>
     <div class="section-head">
       <div class="kicker">Exception</div>
       <h2>OnlyOffice outside the repository</h2>
-      <p>The <code>onlyoffice-bin</code> package is 368 MB, over the 100 MB per-file limit
-         of a git repository. It ships as a release asset instead — one command, no
+      <p>The <code>onlyoffice-bin</code> package is 368 MiB, over the 100 MiB per-file limit
+         of a git repository. It ships as a release asset instead: one command, no
          compiling and no AUR.</p>
     </div>
     <div class="cmd">
@@ -156,7 +156,7 @@ Server = https://hwl.hartwell-labs.pl/$arch</code></pre>
       <table class="policy">
         <tr><th>Stage</th><th>Behaviour</th></tr>
         <tr><td>Build</td><td>Always. Packages are attached to the run as an artifact.</td></tr>
-        <tr><td>Signing</td><td>Only with the <code>HWL_REPO_GPG_PASS</code> secret — the key has a passphrase.</td></tr>
+        <tr><td>Signing</td><td>Only with the <code>HWL_REPO_GPG_PASS</code> secret, because the key has a passphrase.</td></tr>
         <tr><td>Publish</td><td>Clone <code>gh-pages</code>, add packages, <code>repo-add --sign</code>, push.</td></tr>
       </table>
     </div>
