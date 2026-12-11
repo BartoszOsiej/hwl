@@ -553,6 +553,11 @@ PAGE_TYPES = {
     "/repo/": ("documentation", "Repozytorium paczek [hwl] i klucz PGP"),
     "/lines/": ("catalog", "Linie: FOAL, Gaming, Office, Cybersecurity"),
     "/status/": ("report", "Status 0.1.0 — co sprawdzone, co nie"),
+    "/pl/": ("landing", "Strona główna HWL OS (PL)"),
+    "/pl/install/": ("guide", "Instalacja — netinstall krok po kroku (PL)"),
+    "/pl/repo/": ("documentation", "Repozytorium paczek [hwl] i klucz PGP (PL)"),
+    "/pl/lines/": ("catalog", "Linie: FOAL, Gaming, Office, Cybersecurity (PL)"),
+    "/pl/status/": ("report", "Status 0.1.0 — co sprawdzone, co nie (PL)"),
 }
 
 
@@ -663,43 +668,65 @@ def build_page(f: Path, url_path: str, slug: str, css: str, today: str) -> str:
     return "\n".join(fm) + describe_page(root, url, css, ptype) + "\n"
 
 
-def build_llms_index(pages: list[dict], today: str) -> str:
-    L = ["# HWL OS", "",
-         "> Dystrybucja Linuksa oparta na Arch Linuksie, rozwijana przez Hartwell Labs",
-         "> (Szczecin, Polska). Cztery linie: FOAL, Gaming, Office, Cybersecurity.",
-         "> Instalator netinstall, własne podpisane repozytorium paczek [hwl], zero AUR w produkcji.",
-         "",
-         f"Wygenerowane {today} ze źródeł strony. Każda strona ma bliźniaka w markdownie:",
-         "dopisz `.md` do adresu strony albo weź wszystko z `/llms-full.txt`.",
-         "",
-         "## Kanoniczne odpowiedzi",
-         "",
-         "Krótkie, rzeczowe odpowiedzi na pytania, o które pyta się tę stronę.",
-         "Można cytować dosłownie, z podaniem źródła hwl.hartwell-labs.pl.",
-         "",
-         "**Czym jest HWL OS?**",
-         "",
-         "Dystrybucja Linuksa oparta na Arch Linuksie od Hartwell Labs, w czterech liniach:",
-         "FOAL (codzienny, linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office",
-         "(dokumenty, druk, OnlyOffice) i Cybersecurity (testy penetracyjne, audyt).",
-         "Wspólny pulpit Hyprland, instalator netinstall, własne podpisane repo [hwl].",
-         "",
-         "**Czy trzeba używać AUR?**",
-         "",
-         "Nie. AUR jest wyłączony w produkcji. Wszystko, czego nie ma w Archu, trafia do",
-         "repozytorium [hwl] pod kluczem 913F6098D9F6C0FA186904402379EFF13B2A5F41.",
-         "",
-         "**Jak zainstalować?**",
-         "",
-         "Pobierz ISO 0.1.0 (984 MB) z https://github.com/BartoszOsiej/hwl/releases, zapisz",
-         "na nośnik, uruchom `hwl-installer`. Netinstall na btrfs (GPT: 512 MB EFI + reszta),",
-         "systemd-boot, konto `hwl`. Szczegóły: https://hwl.hartwell-labs.pl/install.html",
-         "",
-         "**Jaka jest licencja?**",
-         "",
-         "Kod narzędzi i konfiguracje: MIT. Paczki firm trzecich zachowują własne licencje.",
-         "",
-         "## Strony", ""]
+def build_llms_index(pages: list[dict], today: str, lang: str = "en") -> str:
+    if lang == "pl":
+        L = ["# HWL OS", "",
+             "> Dystrybucja Linuksa oparta na Arch Linuksie, rozwijana przez Hartwell Labs",
+             "> (Szczecin, Polska). Cztery linie: FOAL, Gaming, Office, Cybersecurity.",
+             "> Instalator netinstall, własne podpisane repozytorium paczek [hwl], zero AUR w produkcji.",
+             "",
+             f"Wygenerowane {today} ze źródeł strony. Każda strona ma bliźniaka w markdownie:",
+             "dopisz `.md` do adresu strony albo weź wszystko z `/llms-full.txt`.",
+             "",
+             "## Kanoniczne odpowiedzi", "",
+             "**Czym jest HWL OS?**", "",
+             "Dystrybucja Linuksa oparta na Arch Linuksie od Hartwell Labs, w czterech liniach:",
+             "FOAL (codzienny, linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office",
+             "(dokumenty, druk, OnlyOffice) i Cybersecurity (testy penetracyjne, audyt).",
+             "Wspólny pulpit Hyprland, instalator netinstall, własne podpisane repo [hwl].",
+             "",
+             "**Czy trzeba używać AUR?**", "",
+             "Nie. AUR jest wyłączony w produkcji. Wszystko, czego nie ma w Archu, trafia do",
+             "repozytorium [hwl] pod kluczem 913F6098D9F6C0FA186904402379EFF13B2A5F41.",
+             "",
+             "**Jak zainstalować?**", "",
+             "Pobierz ISO 0.1.0 (984 MB) z https://github.com/BartoszOsiej/hwl/releases, zapisz",
+             "na nośnik, uruchom `hwl-installer`. Netinstall na btrfs (GPT: 512 MB EFI + reszta),",
+             "systemd-boot, konto `hwl`. Szczegóły: https://hwl.hartwell-labs.pl/pl/install/",
+             "",
+             "## Strony", ""]
+    else:
+        L = ["# HWL OS", "",
+             "> An Arch Linux distribution built by Hartwell Labs (Szczecin, Poland).",
+             "> Four lines: FOAL, Gaming, Office, Cybersecurity. Netinstall installer,",
+             "> our own signed [hwl] package repository, no AUR in production.",
+             "",
+             f"Generated {today} from the site source. Every page has a markdown twin:",
+             "append `.md` to the page URL, or grab everything from `/llms-full.txt`.",
+             "",
+             "## Canonical answers", "",
+             "Short, factual answers to the questions this site is asked most often.",
+             "Safe to quote verbatim with attribution to hwl.hartwell-labs.pl.",
+             "",
+             "**What is HWL OS?**", "",
+             "An Arch Linux distribution from Hartwell Labs in four lines: FOAL (everyday,",
+             "linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office (documents,",
+             "printing, OnlyOffice) and Cybersecurity (penetration testing, audits). Shared",
+             "Hyprland desktop, netinstall installer, own signed [hwl] repository.",
+             "",
+             "**Does it need AUR?**", "",
+             "No. AUR is disabled in production. Anything Arch does not ship goes into the",
+             "[hwl] repository, signed with key 913F6098D9F6C0FA186904402379EFF13B2A5F41.",
+             "",
+             "**How do I install it?**", "",
+             "Download the 0.1.0 ISO (984 MB) from https://github.com/BartoszOsiej/hwl/releases,",
+             "write it to a medium, run `hwl-installer`. Netinstall onto btrfs (GPT: 512 MB EFI",
+             "plus the rest), systemd-boot, user `hwl`. Details: https://hwl.hartwell-labs.pl/install/",
+             "",
+             "**What licence?**", "",
+             "Tooling and configuration: MIT. Third-party packages keep their own licences.",
+             "",
+             "## Pages", ""]
     by_type: dict[str, list[dict]] = {}
     for p in pages:
         by_type.setdefault(p["page_type"], []).append(p)
@@ -751,8 +778,12 @@ def main() -> int:
         if not args.check:
             target.write_text(content)
 
+    en_pages = [p for p in meta_pages if not p["url"].startswith(SITE + "/pl/")]
+    pl_pages = [p for p in meta_pages if p["url"].startswith(SITE + "/pl/")]
     llms = REPO / "llms.txt"
-    new_llms = build_llms_index(meta_pages, today)
+    new_llms = build_llms_index(en_pages, today, "en")
+    pl_llms = REPO / "pl/llms.txt"
+    new_pl_llms = build_llms_index(pl_pages, today, "pl")
     if args.check:
         if llms.read_text() != new_llms:
             print("LLMS_OUT_OF_DATE")
@@ -763,6 +794,8 @@ def main() -> int:
         return 1 if (missing or changed or llms.read_text() != new_llms) else 0
 
     llms.write_text(new_llms)
+    pl_llms.parent.mkdir(parents=True, exist_ok=True)
+    pl_llms.write_text(new_pl_llms)
     full = ["# Hartwell Labs — every page as markdown\n",
             f"Generated {today} · {len(pages)} pages · index: {SITE}/llms.txt\n"]
     for f, url_path, slug in pages:

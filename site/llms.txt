@@ -1,63 +1,63 @@
 # HWL OS
 
-> Dystrybucja Linuksa oparta na Arch Linuksie, rozwijana przez Hartwell Labs
-> (Szczecin, Polska). Cztery linie: FOAL, Gaming, Office, Cybersecurity.
-> Instalator netinstall, własne podpisane repozytorium paczek [hwl], zero AUR w produkcji.
+> An Arch Linux distribution built by Hartwell Labs (Szczecin, Poland).
+> Four lines: FOAL, Gaming, Office, Cybersecurity. Netinstall installer,
+> our own signed [hwl] package repository, no AUR in production.
 
-Wygenerowane 2026-12-11 ze źródeł strony. Każda strona ma bliźniaka w markdownie:
-dopisz `.md` do adresu strony albo weź wszystko z `/llms-full.txt`.
+Generated 2026-12-11 from the site source. Every page has a markdown twin:
+append `.md` to the page URL, or grab everything from `/llms-full.txt`.
 
-## Kanoniczne odpowiedzi
+## Canonical answers
 
-Krótkie, rzeczowe odpowiedzi na pytania, o które pyta się tę stronę.
-Można cytować dosłownie, z podaniem źródła hwl.hartwell-labs.pl.
+Short, factual answers to the questions this site is asked most often.
+Safe to quote verbatim with attribution to hwl.hartwell-labs.pl.
 
-**Czym jest HWL OS?**
+**What is HWL OS?**
 
-Dystrybucja Linuksa oparta na Arch Linuksie od Hartwell Labs, w czterech liniach:
-FOAL (codzienny, linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office
-(dokumenty, druk, OnlyOffice) i Cybersecurity (testy penetracyjne, audyt).
-Wspólny pulpit Hyprland, instalator netinstall, własne podpisane repo [hwl].
+An Arch Linux distribution from Hartwell Labs in four lines: FOAL (everyday,
+linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office (documents,
+printing, OnlyOffice) and Cybersecurity (penetration testing, audits). Shared
+Hyprland desktop, netinstall installer, own signed [hwl] repository.
 
-**Czy trzeba używać AUR?**
+**Does it need AUR?**
 
-Nie. AUR jest wyłączony w produkcji. Wszystko, czego nie ma w Archu, trafia do
-repozytorium [hwl] pod kluczem 913F6098D9F6C0FA186904402379EFF13B2A5F41.
+No. AUR is disabled in production. Anything Arch does not ship goes into the
+[hwl] repository, signed with key 913F6098D9F6C0FA186904402379EFF13B2A5F41.
 
-**Jak zainstalować?**
+**How do I install it?**
 
-Pobierz ISO 0.1.0 (984 MB) z https://github.com/BartoszOsiej/hwl/releases, zapisz
-na nośnik, uruchom `hwl-installer`. Netinstall na btrfs (GPT: 512 MB EFI + reszta),
-systemd-boot, konto `hwl`. Szczegóły: https://hwl.hartwell-labs.pl/install.html
+Download the 0.1.0 ISO (984 MB) from https://github.com/BartoszOsiej/hwl/releases,
+write it to a medium, run `hwl-installer`. Netinstall onto btrfs (GPT: 512 MB EFI
+plus the rest), systemd-boot, user `hwl`. Details: https://hwl.hartwell-labs.pl/install/
 
-**Jaka jest licencja?**
+**What licence?**
 
-Kod narzędzi i konfiguracje: MIT. Paczki firm trzecich zachowują własne licencje.
+Tooling and configuration: MIT. Third-party packages keep their own licences.
 
-## Strony
+## Pages
 
 ### Site
 
-- [HWL OS — dystrybucja Arch w czterech liniach](https://hwl.hartwell-labs.pl/): Cztery systemy, jeden podpisany fundament.
+- [HWL OS — an Arch-based distribution in four lines](https://hwl.hartwell-labs.pl/): Four systems, one signed foundation.
   - markdown: `https://hwl.hartwell-labs.pl/index.md`
 
 ### Catalog
 
-- [Linie HWL OS — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines/): Cztery zestawy paczek, jeden wygląd i jedne skróty.
+- [HWL OS lines — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines/): Four package sets, one look and one set of keybindings.
   - markdown: `https://hwl.hartwell-labs.pl/lines.md`
 
 ### Documentation
 
-- [Repozytorium [hwl] — paczki i klucz PGP](https://hwl.hartwell-labs.pl/repo/): Nasze paczki, pod naszym kluczem.
+- [The [hwl] repository — packages and PGP key](https://hwl.hartwell-labs.pl/repo/): Our packages, under our key.
   - markdown: `https://hwl.hartwell-labs.pl/repo.md`
 
 ### Guides
 
-- [Instalacja HWL OS — netinstall w TUI](https://hwl.hartwell-labs.pl/install/): Netinstall w konsoli, bez klikania w ciemno.
+- [Installing HWL OS — netinstall in a TUI](https://hwl.hartwell-labs.pl/install/): Netinstall in a console, not clicking in the dark.
   - markdown: `https://hwl.hartwell-labs.pl/install.md`
 
 ### Reports
 
-- [Status HWL OS 0.1.0 — co działa, co jest w planie](https://hwl.hartwell-labs.pl/status/): Wersja 0.1.0. Wczesna i mówi o tym głośno.
+- [HWL OS 0.1.0 status — what works, what is planned](https://hwl.hartwell-labs.pl/status/): Version 0.1.0. Early, and it says so out loud.
   - markdown: `https://hwl.hartwell-labs.pl/status.md`
 

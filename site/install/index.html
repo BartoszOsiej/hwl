@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>Instalacja HWL OS — netinstall w TUI</title>
-<meta name="description" content="Jak zainstalować HWL OS: pobranie ISO 0.1.0, zapis na nośnik, boot w BIOS/UEFI, instalator netinstall (btrfs, systemd-boot), pierwsze kroki po instalacji i znane ograniczenia." />
+<title>Installing HWL OS — netinstall in a TUI</title>
+<meta name="description" content="How to install HWL OS: download the 0.1.0 ISO, write it to a medium, boot in BIOS/UEFI, run the netinstall installer (btrfs, systemd-boot), first steps after install and known limitations." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/install/" />
+<link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/install/" />
+<link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/install/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="Instalacja HWL OS — netinstall w TUI" />
+<meta property="og:title" content="Installing HWL OS — netinstall in a TUI" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/install/" />
 <meta name="theme-color" content="#0a0e14" />
@@ -29,38 +31,39 @@
       HWL&nbsp;OS
     </a>
     <nav class="main">
-      <a href="/install/" aria-current="page">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <a href="/install/" aria-current="page">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
       <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
     </nav>
+    <a href="/pl/install/" lang="pl" style="margin-right:14px; color:var(--txt-2); font-size:14px;">PL</a>
     <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
   </div>
 </header>
 
 <div class="container hero" style="padding-bottom:36px;">
-  <div class="eyebrow">Instalacja</div>
-  <h1>Netinstall w konsoli, <span class="dim">bez klikania w ciemno.</span></h1>
-  <p class="lede">Instalator pokazuje plan przed wykonaniem. Domyślnie bierze cały dysk:
-     512 MB partycji EFI i resztę jako btrfs z subwolumenami. Nie ma ekranu wyboru języka
-     ani LUKS-a — to jeszcze nie te wydania.</p>
+  <div class="eyebrow">Installation</div>
+  <h1>Netinstall in a console, <span class="dim">not clicking in the dark.</span></h1>
+  <p class="lede">The installer shows you the plan before it runs. By default it takes the
+     whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no
+     language picker and no LUKS yet — those are not these releases.</p>
 </div>
 
-<section id="pobierz">
+<section id="download">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Krok 1</div>
-      <h2>Pobierz ISO</h2>
-      <p>Wydanie 0.1.0, 984 MB. Boot w BIOS i UEFI, konsola live z instalatorem.</p>
+      <div class="kicker">Step 1</div>
+      <h2>Download the ISO</h2>
+      <p>Release 0.1.0, 984 MB. Boots in BIOS and UEFI, live console with the installer.</p>
     </div>
     <div class="cmd">
       <code>curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso</code>
       <button class="cp" data-code="curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso">COPY</button>
     </div>
     <div class="price-notice">
-      <strong>Zapisz nośnik poprawnie.</strong> Zapis przez <code>dd</code> na zły dysk jest
-      nieodwracalny. Sprawdź <code>lsblk</code> dwa razy — partycja, nie dysk z danymi.
+      <strong>Write the medium carefully.</strong> Writing with <code>dd</code> to the wrong
+      disk is irreversible. Check <code>lsblk</code> twice — a partition, not the disk with your data.
     </div>
     <div class="cmd">
       <code>lsblk</code>
@@ -73,13 +76,13 @@
   </div>
 </section>
 
-<section id="instalator">
+<section id="installer">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Krok 2</div>
-      <h2>Uruchom instalator</h2>
-      <p>Po zbootowaniu z nośnika jesteś w konsoli jako root. Instalator odmawia startu
-         bez roota i nie pokaże dysku, na którym stoi aktualnie uruchomiony system.</p>
+      <div class="kicker">Step 2</div>
+      <h2>Run the installer</h2>
+      <p>After booting from the medium you are in a root console. The installer refuses to
+         start without root and never lists the disk your running system lives on.</p>
     </div>
 
     <div class="cmd">
@@ -87,8 +90,8 @@
       <button class="cp" data-code="hwl-installer --list">COPY</button>
     </div>
     <p style="color:var(--txt-2); font-size:15px; margin:8px 0 18px;">
-      Lista pokazuje tylko dyski nadające się na instalację — dysk z rootem i <code>/boot</code>
-      jest ukryty, także gdy root siedzi na LVM lub dm.
+      The list shows only disks suitable for installation — the disk holding root and
+      <code>/boot</code> is hidden, including when root sits on LVM or dm.
     </p>
 
     <div class="cmd">
@@ -96,8 +99,8 @@
       <button class="cp" data-code="hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming">COPY</button>
     </div>
     <p style="color:var(--txt-2); font-size:15px; margin:8px 0 18px;">
-      <code>--dry-run</code> wypisuje 34 kroki i pełne polecenia, nic nie dotykając.
-      Linie: <code>foal</code>, <code>gaming</code>, <code>office</code>, <code>cyber</code>.
+      <code>--dry-run</code> prints all 34 steps and the full commands without touching
+      anything. Lines: <code>foal</code>, <code>gaming</code>, <code>office</code>, <code>cyber</code>.
     </p>
 
     <div class="cmd">
@@ -105,31 +108,31 @@
       <button class="cp" data-code="hwl-installer">COPY</button>
     </div>
     <p style="color:var(--txt-2); font-size:15px; margin:8px 0 18px;">
-      Tryb interaktywny: wybór linii, dysku, hostname i hasła, potem ekran potwierdzenia —
-      instalacja rusza dopiero po wpisaniu pełnej ścieżki dysku.
+      Interactive mode: pick a line, a disk, hostname and password, then a confirmation
+      screen — installation starts only after you type the full disk path.
     </p>
 
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Co robi instalator</th><th>Szczegół</th></tr>
-        <tr><td>Partycjonowanie</td><td>GPT: 512 MB EFI (<code>ef00</code>) + resztę jako btrfs (<code>8304</code>)</td></tr>
+        <tr><th>What the installer does</th><th>Detail</th></tr>
+        <tr><td>Partitioning</td><td>GPT: 512 MB EFI (<code>ef00</code>) plus the rest as btrfs (<code>8304</code>)</td></tr>
         <tr><td>Btrfs</td><td><code>@</code>, <code>@home</code>, <code>@snapshots</code>, <code>@log</code>, <code>@cache</code>, <code>compress=zstd:3,noatime</code></td></tr>
-        <tr><td>Paczki</td><td><code>pacstrap</code> z list linii, wszystko z oficjalnych mirrorów Archa</td></tr>
-        <tr><td>Konfiguracja</td><td>fstab po UUID, strefa czasu, locale, hostname, <code>PRETTY_NAME</code> z nazwą linii</td></tr>
-        <tr><td>Boot</td><td>systemd-boot i wpis <code>hwl.conf</code> z jądrem LTS i mikrokodem</td></tr>
-        <tr><td>Konto</td><td><code>hwl</code> w grupie <code>wheel</code>, sudoers, rice z <code>/etc/skel</code></td></tr>
-        <tr><td>Usługi</td><td>NetworkManager, timesyncd, fstrim, sddm; snapper na <code>@snapshots</code></td></tr>
+        <tr><td>Packages</td><td><code>pacstrap</code> from the line's list, all from official Arch mirrors</td></tr>
+        <tr><td>Configuration</td><td>UUID-based fstab, timezone, locale, hostname, <code>PRETTY_NAME</code> with the line name</td></tr>
+        <tr><td>Boot</td><td>systemd-boot and an <code>hwl.conf</code> entry with the LTS kernel and microcode</td></tr>
+        <tr><td>Account</td><td><code>hwl</code> in group <code>wheel</code>, sudoers, rice from <code>/etc/skel</code></td></tr>
+        <tr><td>Services</td><td>NetworkManager, timesyncd, fstrim, sddm; snapper on <code>@snapshots</code></td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<section id="po">
+<section id="after">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Krok 3</div>
-      <h2>Pierwsze minuty po instalacji</h2>
-      <p>Hasło startowe to nazwa użytkownika. Zmień je od razu, potem dodaj repozytorium.</p>
+      <div class="kicker">Step 3</div>
+      <h2>First minutes after install</h2>
+      <p>The starting password equals the username. Change it immediately, then add the repository.</p>
     </div>
     <div class="cmd">
       <code>passwd</code>
@@ -144,27 +147,27 @@
       <button class="cp" data-code="sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41">COPY</button>
     </div>
     <p style="color:var(--txt-2); font-size:15px; margin:8px 0 18px;">
-      Dalej wpis <code>[hwl]</code> w <code>/etc/pacman.conf</code> — gotowy fragment jest
-      na stronie <a href="/repo/">Repozytorium</a>.
+      Next, the <code>[hwl]</code> entry in <code>/etc/pacman.conf</code> — the ready snippet
+      is on the <a href="/repo/">Repository</a> page.
     </p>
-    <a class="btn btn-secondary" href="/repo/">Dodaj repozytorium [hwl]</a>
+    <a class="btn btn-secondary" href="/repo/">Add the [hwl] repository</a>
   </div>
 </section>
 
-<section id="ograniczenia">
+<section id="limits">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Zanim zainstalujesz</div>
-      <h2>Ograniczenia 0.1.0 — bez owijania</h2>
+      <div class="kicker">Before you install</div>
+      <h2>0.1.0 limitations — no sugar-coating</h2>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Ograniczenie</th><th>Co to znaczy w praktyce</th></tr>
-        <tr><td>Cały dysk</td><td>Brak dual-bootu. Instalator nie dzieli dysku z istniejącym systemem.</td></tr>
-        <tr><td>Bez LUKS</td><td>Szyfrowanie dysku jest w planie, nie w tym wydaniu.</td></tr>
-        <tr><td>Stałe locale</td><td><code>pl_PL.UTF-8</code>, <code>Europe/Warsaw</code>, klawiatura <code>pl</code> — bez ekranu wyboru.</td></tr>
-        <tr><td>Hasło startowe</td><td>Równe nazwie użytkownika. Zmiana to pierwsza czynność po instalacji.</td></tr>
-        <tr><td>Instalacja nietestowana na sprzęcie</td><td>Sprawdzone: <code>--list</code> i <code>--dry-run</code> na realnym dysku, boot ISO w QEMU. Pełna instalacja na dysk nie została jeszcze wykonana.</td></tr>
+        <tr><th>Limitation</th><th>What it means in practice</th></tr>
+        <tr><td>Whole disk</td><td>No dual-boot. The installer does not share a disk with an existing system.</td></tr>
+        <tr><td>No LUKS</td><td>Disk encryption is planned, not in this release.</td></tr>
+        <tr><td>Fixed locale</td><td><code>pl_PL.UTF-8</code>, <code>Europe/Warsaw</code>, keyboard <code>pl</code> — no picker screen.</td></tr>
+        <tr><td>Starting password</td><td>Equal to the username. Changing it is the first thing to do.</td></tr>
+        <tr><td>Install not tested on hardware</td><td>Verified: <code>--list</code> and <code>--dry-run</code> on a real disk, ISO boot in QEMU. A full install to disk has not been performed yet.</td></tr>
       </table>
     </div>
   </div>
@@ -177,39 +180,39 @@
         <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         HWL&nbsp;OS
       </div>
-      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
-         netinstall, własne podpisane repozytorium paczek.</p>
+      <p class="about">An Arch Linux distribution developed at Hartwell Labs. Four lines,
+         netinstall, our own signed package repository.</p>
     </div>
     <div>
-      <h5>Projekt</h5>
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <h5>Project</h5>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
     </div>
     <div>
-      <h5>Zasoby</h5>
+      <h5>Resources</h5>
       <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
-      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
-      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
-      <a href="/hwl-os.gpg">Klucz publiczny</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Releases</a>
+      <a href="/x86_64/hwl.db.tar.gz">Repository database</a>
+      <a href="/hwl-os.gpg">Public key</a>
     </div>
     <div>
-      <h5>Dla maszyn</h5>
+      <h5>For machines</h5>
       <a href="/llms.txt">llms.txt</a>
       <a href="/llms-full.txt">llms-full.txt</a>
       <a href="/index.md">index.md</a>
       <a href="/install.md">install.md</a>
     </div>
     <div>
-      <h5>Firma</h5>
+      <h5>Company</h5>
       <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
-      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="https://wiki.hartwell-labs.pl">Documentation</a>
       <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
     </div>
   </div>
   <div class="container f-fine">
-    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>© 2026 Hartwell Labs. Source is open; ISO and packages are published by Hartwell Labs.</span>
     <span>Szczecin, Poland</span>
   </div>
 </footer>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Status HWL OS 0.1.0 — co działa, co jest w planie</title>
+<meta name="description" content="Rzetelny status HWL OS 0.1.0: co jest zbudowane i sprawdzone, czego nie testowano (instalacja na dysk, loader z firmware, LUKS), oraz kolejność następnych kroków." />
+<link rel="canonical" href="https://hwl.hartwell-labs.pl/pl/status/" />
+<link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/status/" />
+<link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/status/" />
+<link rel="alternate" hreflang="x-default" href="https://hwl.hartwell-labs.pl/status/" />
+<meta property="og:site_name" content="HWL OS" />
+<meta property="og:title" content="Status HWL OS 0.1.0" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://hwl.hartwell-labs.pl/status/" />
+<meta name="theme-color" content="#0a0e14" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+
+<header>
+  <div class="container header-in">
+    <a class="logo" href="/pl/">
+      <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HWL&nbsp;OS
+    </a>
+    <nav class="main">
+      <a href="/pl/install/">Instalacja</a>
+      <a href="/pl/repo/">Repozytorium</a>
+      <a href="/pl/lines/">Linie</a>
+      <a href="/pl/status/" aria-current="page">Status</a>
+      <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
+    </nav>
+    <a href="/status/" lang="en" style="margin-right:14px; color:var(--txt-2); font-size:14px;">EN</a>
+    <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="container hero" style="padding-bottom:36px;">
+  <div class="eyebrow">Status · 11 grudnia 2026</div>
+  <h1>Wersja 0.1.0. <span class="dim">Wczesna i mówi o tym głośno.</span></h1>
+  <p class="lede">Poniżej jest to, co faktycznie zostało uruchomione i sprawdzone —
+     oraz to, czego nikt jeszcze nie testował. Bez „production ready” w opisie.</p>
+</div>
+
+<section id="sprawdzone">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Sprawdzone</div>
+      <h2>Działa i zostało zweryfikowane</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="policy">
+        <tr><th>Element</th><th>Dowód</th></tr>
+        <tr><td>ISO bootuje</td><td>QEMU dochodzi do „Welcome to HWL OS 0.1.0 (LIVE)”, montuje <code>/dev/sr0</code> i squashfs. Wcześniej był realny błąd: brak hooka <code>archiso</code> w initramfs dawał <code>Failed to start Switch Root</code> — naprawiony.</td></tr>
+        <tr><td>Repo podpisane</td><td><code>gpg --verify</code> bazy: <code>Good signature</code>; <code>pacman -Sy</code> z <code>SigLevel = Required DatabaseOptional</code> na świeżym keyringu listuje cztery paczki.</td></tr>
+        <tr><td>Obrazy linii</td><td>Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto <code>hwl</code> uid 1000, sddm, NetworkManager, <code>PRETTY_NAME</code> z nazwą linii.</td></tr>
+        <tr><td>Instalator</td><td>Kompiluje się bez ostrzeżeń; <code>--list</code> na realnym sprzęcie pokazuje tylko dysk bez systemu; <code>--dry-run</code> daje 34 kroki z poprawnymi nazwami partycji dla wszystkich linii.</td></tr>
+        <tr><td>CI</td><td>Workflow buduje paczki w kontenerze Archa i przechodzi na zielono.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="niesprawdzone">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Niesprawdzone</div>
+      <h2>Czego jeszcze nie było</h2>
+      <p>Każda z tych rzeczy wymaga sprzętu albo decyzji, której nie podjęliśmy sami.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="policy">
+        <tr><th>Brak</th><th>Dlaczego</th></tr>
+        <tr><td>Instalacja na dysk</td><td>Wymaga osobnego dysku do skasowania. Instalator sprawdzony tylko w trybie planu.</td></tr>
+        <tr><td>Boot przez loader z firmware</td><td>QEMU bootował przez <code>-kernel</code>; syslinux i systemd-boot nie zostały użyte na realnym firmware.</td></tr>
+        <tr><td>NetworkManager w live</td><td>W QEMU nie było sieci; start usługi czekał do timeoutu.</td></tr>
+        <tr><td>Wygląd TUI i rice'a</td><td>Brak prawdziwego TTY i Waylanda w sesji budowania — nikt tego nie oglądał na ekranie.</td></tr>
+        <tr><td>LUKS i dual-boot</td><td>Nie zaimplementowane.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Plan</div>
+      <h2>Kolejność następnych kroków</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item"><div class="d">teraz</div><div class="w"><b>Instalacja na osobnym dysku</b> <span>— pierwszy pełny przebieg netinstall i boot z systemd-boot na realnym firmware.</span></div></div>
+      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>Przebudowa obrazów linii</b> <span>— z włączoną sekcją <code>[hwl]</code>, żeby Talus i nasze paczki były w systemie od razu.</span></div></div>
+      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>LUKS i dual-boot</b> <span>— opcje instalatora, nie domyślne zachowanie.</span></div></div>
+      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>NVIDIA 580xx i Heroic</b> <span>— paczki do zbudowania i opublikowania w <code>[hwl]</code>.</span></div></div>
+      <div class="tl-item"><div class="d">później</div><div class="w"><b>Wybór języka i klawiatury</b> <span>— na razie stałe <code>pl_PL.UTF-8</code> i <code>Europe/Warsaw</code>.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="zrodla">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Źródła prawdy</div>
+      <h2>Gdzie sprawdzić samemu</h2>
+    </div>
+    <div class="prod-grid">
+      <a class="prod" href="https://github.com/BartoszOsiej/hwl">
+        <div class="row"><h4>Repozytorium</h4><span class="lang">git</span></div>
+        <p>Cztery linie mkosi, instalator, profil archiso, paczki. Historia commitów pokazuje, co i kiedy zostało naprawione.</p>
+      </a>
+      <a class="prod" href="https://github.com/BartoszOsiej/hwl/releases">
+        <div class="row"><h4>Wydania</h4><span class="lang">ISO</span></div>
+        <p>ISO 0.1.0 (984 MB) i OnlyOffice 10.0.0 — jedyne rzeczy rozprowadzane poza repozytorium paczek.</p>
+      </a>
+      <a class="prod" href="/x86_64/hwl.db.tar.gz">
+        <div class="row"><h4>Baza repo</h4><span class="lang">db</span></div>
+        <p>To, co widzi pacman. Podpis obok: <code>hwl.db.tar.gz.sig</code>.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        HWL&nbsp;OS
+      </div>
+      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
+         netinstall, własne podpisane repozytorium paczek.</p>
+    </div>
+    <div>
+      <h5>Projekt</h5>
+      <a href="/pl/install/">Instalacja</a>
+      <a href="/pl/repo/">Repozytorium</a>
+      <a href="/pl/lines/">Linie</a>
+      <a href="/pl/status/">Status</a>
+    </div>
+    <div>
+      <h5>Zasoby</h5>
+      <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
+      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
+      <a href="/hwl-os.gpg">Klucz publiczny</a>
+    </div>
+    <div>
+      <h5>Dla maszyn</h5>
+      <a href="/pl/llms.txt">llms.txt</a>
+      <a href="/pl/llms-full.txt">llms-full.txt</a>
+      <a href="/pl.md">index.md</a>
+      <a href="/pl/install.md">install.md</a>
+    </div>
+    <div>
+      <h5>Firma</h5>
+      <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
+      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
+    </div>
+  </div>
+  <div class="container f-fine">
+    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>Szczecin, Poland</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

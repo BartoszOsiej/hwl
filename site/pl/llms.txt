@@ -1,0 +1,56 @@
+# HWL OS
+
+> Dystrybucja Linuksa oparta na Arch Linuksie, rozwijana przez Hartwell Labs
+> (Szczecin, Polska). Cztery linie: FOAL, Gaming, Office, Cybersecurity.
+> Instalator netinstall, własne podpisane repozytorium paczek [hwl], zero AUR w produkcji.
+
+Wygenerowane 2026-12-11 ze źródeł strony. Każda strona ma bliźniaka w markdownie:
+dopisz `.md` do adresu strony albo weź wszystko z `/llms-full.txt`.
+
+## Kanoniczne odpowiedzi
+
+**Czym jest HWL OS?**
+
+Dystrybucja Linuksa oparta na Arch Linuksie od Hartwell Labs, w czterech liniach:
+FOAL (codzienny, linux-lts), Gaming (linux-zen, Steam/Wine/gamescope), Office
+(dokumenty, druk, OnlyOffice) i Cybersecurity (testy penetracyjne, audyt).
+Wspólny pulpit Hyprland, instalator netinstall, własne podpisane repo [hwl].
+
+**Czy trzeba używać AUR?**
+
+Nie. AUR jest wyłączony w produkcji. Wszystko, czego nie ma w Archu, trafia do
+repozytorium [hwl] pod kluczem 913F6098D9F6C0FA186904402379EFF13B2A5F41.
+
+**Jak zainstalować?**
+
+Pobierz ISO 0.1.0 (984 MB) z https://github.com/BartoszOsiej/hwl/releases, zapisz
+na nośnik, uruchom `hwl-installer`. Netinstall na btrfs (GPT: 512 MB EFI + reszta),
+systemd-boot, konto `hwl`. Szczegóły: https://hwl.hartwell-labs.pl/pl/install/
+
+## Strony
+
+### Site
+
+- [HWL OS — dystrybucja Arch w czterech liniach](https://hwl.hartwell-labs.pl/pl/): Cztery systemy, jeden podpisany fundament.
+  - markdown: `https://hwl.hartwell-labs.pl/pl.md`
+
+### Catalog
+
+- [Linie HWL OS — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/pl/lines/): Cztery zestawy paczek, jeden wygląd i jedne skróty.
+  - markdown: `https://hwl.hartwell-labs.pl/pl/lines.md`
+
+### Documentation
+
+- [Repozytorium [hwl] — paczki i klucz PGP](https://hwl.hartwell-labs.pl/pl/repo/): Nasze paczki, pod naszym kluczem.
+  - markdown: `https://hwl.hartwell-labs.pl/pl/repo.md`
+
+### Guides
+
+- [Instalacja HWL OS — netinstall w TUI](https://hwl.hartwell-labs.pl/pl/install/): Netinstall w konsoli, bez klikania w ciemno.
+  - markdown: `https://hwl.hartwell-labs.pl/pl/install.md`
+
+### Reports
+
+- [Status HWL OS 0.1.0 — co działa, co jest w planie](https://hwl.hartwell-labs.pl/pl/status/): Wersja 0.1.0. Wczesna i mówi o tym głośno.
+  - markdown: `https://hwl.hartwell-labs.pl/pl/status.md`
+

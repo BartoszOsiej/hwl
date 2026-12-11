@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>Linie HWL OS — FOAL, Gaming, Office, Cybersecurity</title>
-<meta name="description" content="Cztery linie HWL OS na wspólnym fundamencie: FOAL (codzienny, LTS), Gaming (zen, Steam, Wine, gamescope), Office (dokumenty, druk, OnlyOffice) i Cybersecurity (ofensywa, audyt, sieć)." />
+<title>HWL OS lines — FOAL, Gaming, Office, Cybersecurity</title>
+<meta name="description" content="Four HWL OS lines on a shared foundation: FOAL (everyday, LTS), Gaming (zen, Steam, Wine, gamescope), Office (documents, printing, OnlyOffice) and Cybersecurity (offensive work, audits, networking)." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/lines/" />
+<link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/lines/" />
+<link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/lines/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="Linie HWL OS — FOAL, Gaming, Office, Cybersecurity" />
+<meta property="og:title" content="HWL OS lines — FOAL, Gaming, Office, Cybersecurity" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/lines/" />
 <meta name="theme-color" content="#0a0e14" />
@@ -29,39 +31,40 @@
       HWL&nbsp;OS
     </a>
     <nav class="main">
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/" aria-current="page">Linie</a>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/" aria-current="page">Lines</a>
       <a href="/status/">Status</a>
       <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
     </nav>
+    <a href="/pl/lines/" lang="pl" style="margin-right:14px; color:var(--txt-2); font-size:14px;">PL</a>
     <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
   </div>
 </header>
 
 <div class="container hero" style="padding-bottom:36px;">
-  <div class="eyebrow">Linie</div>
-  <h1>Cztery zestawy paczek, <span class="dim">jeden wygląd i jedne skróty.</span></h1>
-  <p class="lede">Hyprland, waybar, foot, wofi, sddm, ten sam rice z <code>/etc/skel</code>
-     i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach,
-     nie w tym, gdzie jest SUPER+Enter.</p>
+  <div class="eyebrow">Lines</div>
+  <h1>Four package sets, <span class="dim">one look and one set of keybindings.</span></h1>
+  <p class="lede">Hyprland, waybar, foot, wofi, sddm, the same rice from <code>/etc/skel</code>
+     and the same shortcuts in every line. The difference is the kernel and the tools,
+     not where SUPER+Enter is.</p>
 </div>
 
 <section id="foal">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">01 · codzienny</div>
+      <div class="kicker">01 · everyday</div>
       <h2>FOAL</h2>
-      <p>System na co dzień, projektowany pod 8 GB RAM. Bez Steama i bez biurowego
-         balastu: jądro LTS, Hyprland i narzędzia, do których prowadzą domyślne skróty.</p>
+      <p>A system for daily use, designed around 8 GB of RAM. No Steam and no office
+         ballast: LTS kernel, Hyprland and the tools the default shortcuts point at.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Warstwa</th><th>Zawartość</th></tr>
-        <tr><td>Jądro</td><td><code>linux-lts</code> + nagłówki</td></tr>
-        <tr><td>Pulpit</td><td>hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm</td></tr>
-        <tr><td>Dopieszczenie</td><td>hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome</td></tr>
-        <tr><td>Typografia</td><td>JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct i qt6-wayland dla aplikacji Qt</td></tr>
+        <tr><th>Layer</th><th>Contents</th></tr>
+        <tr><td>Kernel</td><td><code>linux-lts</code> plus headers</td></tr>
+        <tr><td>Desktop</td><td>hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm</td></tr>
+        <tr><td>Polish</td><td>hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome</td></tr>
+        <tr><td>Typography</td><td>JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps</td></tr>
       </table>
     </div>
   </div>
@@ -70,25 +73,25 @@
 <section id="gaming">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">02 · gry</div>
+      <div class="kicker">02 · gaming</div>
       <h2>Gaming</h2>
-      <p>Jądro <code>linux-zen</code> i pełny stos: Steam, Lutris, RetroArch, Wine,
-         gamescope, gamemode, MangoHud. Audio przez PipeWire z niskimi opóźnieniami.</p>
+      <p>The <code>linux-zen</code> kernel and the full stack: Steam, Lutris, RetroArch,
+         Wine, gamescope, gamemode, MangoHud. Audio through low-latency PipeWire.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Warstwa</th><th>Zawartość</th></tr>
-        <tr><td>Jądro</td><td><code>linux-zen</code> (ntsync, niskie opóźnienia)</td></tr>
-        <tr><td>GPU</td><td>Vulkan Intel, intel-media-driver, libva; NVIDIA Maxwell (580xx) jeszcze nie jest w repo</td></tr>
-        <tr><td>Gry</td><td>steam, lutris, retroarch, wine, wine-mono, winetricks</td></tr>
-        <tr><td>Warstwa wydajności</td><td>gamemode, mangohud, gamescope</td></tr>
-        <tr><td>Pulpit</td><td>Hyprland domyślnie; <code>plasma-meta</code> jako opcja dla HDR i VRR</td></tr>
+        <tr><th>Layer</th><th>Contents</th></tr>
+        <tr><td>Kernel</td><td><code>linux-zen</code> (ntsync, low latency)</td></tr>
+        <tr><td>GPU</td><td>Vulkan Intel, intel-media-driver, libva; NVIDIA Maxwell (580xx) is not in the repo yet</td></tr>
+        <tr><td>Games</td><td>steam, lutris, retroarch, wine, wine-mono, winetricks</td></tr>
+        <tr><td>Performance layer</td><td>gamemode, mangohud, gamescope</td></tr>
+        <tr><td>Desktop</td><td>Hyprland by default; <code>plasma-meta</code> as an option for HDR and VRR</td></tr>
       </table>
     </div>
     <div class="price-notice">
-      <strong>Uczciwie:</strong> sterowniki NVIDIA 580xx nie są częścią Archa — muszą
-      powstać jako nasza paczka. Do pierwszego bootu wystarcza iGPU Intela; offload
-      Optimusa jest w planie.
+      <strong>Honestly:</strong> NVIDIA 580xx drivers are not part of Arch — they have to
+      be built as our package. The Intel iGPU is enough for the first boot; Optimus
+      offload is planned.
     </div>
   </div>
 </section>
@@ -96,20 +99,20 @@
 <section id="office">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">03 · biuro</div>
+      <div class="kicker">03 · office</div>
       <h2>Office</h2>
-      <p>Dokumenty, druk, skan, poczta, zdalne pulpity. Fonty o metrykach Worda, żeby
-         pliki z Windowsa nie rozjeżdżały się przy otwieraniu.</p>
+      <p>Documents, printing, scanning, mail, remote desktops. Word-metric fonts so files
+         from Windows do not fall apart when opened.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Warstwa</th><th>Zawartość</th></tr>
-        <tr><td>Dokumenty</td><td>libreoffice-fresh jako baza zgodności; OnlyOffice jako nasza paczka <code>onlyoffice-bin</code></td></tr>
-        <tr><td>PDF i OCR</td><td>papers, okular, tesseract (+ polski), ghostscript</td></tr>
-        <tr><td>Fonty</td><td>ttf-liberation, ttf-carlito, ttf-caladea — metryki Arial, Calibri, Cambria</td></tr>
-        <tr><td>Druk i skan</td><td>cups, cups-pdf, hplip, sane, sane-airscan, simple-scan</td></tr>
-        <tr><td>Praca zdalna</td><td>thunderbird, nextcloud-client, remmina, keepassxc</td></tr>
-        <tr><td>Grafika</td><td>gimp, inkscape</td></tr>
+        <tr><th>Layer</th><th>Contents</th></tr>
+        <tr><td>Documents</td><td>libreoffice-fresh as the compatibility base; OnlyOffice as our <code>onlyoffice-bin</code> package</td></tr>
+        <tr><td>PDF and OCR</td><td>papers, okular, tesseract (with Polish), ghostscript</td></tr>
+        <tr><td>Fonts</td><td>ttf-liberation, ttf-carlito, ttf-caladea — Arial, Calibri, Cambria metrics</td></tr>
+        <tr><td>Print and scan</td><td>cups, cups-pdf, hplip, sane, sane-airscan, simple-scan</td></tr>
+        <tr><td>Remote work</td><td>thunderbird, nextcloud-client, remmina, keepassxc</td></tr>
+        <tr><td>Graphics</td><td>gimp, inkscape</td></tr>
       </table>
     </div>
   </div>
@@ -118,37 +121,37 @@
 <section id="cyber">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">04 · bezpieczeństwo</div>
+      <div class="kicker">04 · security</div>
       <h2>Cybersecurity</h2>
-      <p>Środowisko do testów penetracyjnych i audytu: rozpoznanie, podsłuch, łamanie
-         haseł, inżynieria odwrotna, anonimizacja i higiena systemu.</p>
+      <p>An environment for penetration tests and audits: reconnaissance, sniffing,
+         password cracking, reverse engineering, anonymisation and system hygiene.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Obszar</th><th>Narzędzia</th></tr>
-        <tr><td>Rozpoznanie</td><td>nmap, rustscan, nikto, gobuster</td></tr>
-        <tr><td>Sieć</td><td>wireshark-qt, tcpdump, bettercap, mitmproxy, kismet, aircrack-ng, reaver</td></tr>
-        <tr><td>Hasła</td><td>hashcat, john, hydra</td></tr>
-        <tr><td>Web i exploity</td><td>sqlmap, exploitdb, metasploit, zaproxy</td></tr>
+        <tr><th>Area</th><th>Tools</th></tr>
+        <tr><td>Reconnaissance</td><td>nmap, rustscan, nikto, gobuster</td></tr>
+        <tr><td>Networking</td><td>wireshark-qt, tcpdump, bettercap, mitmproxy, kismet, aircrack-ng, reaver</td></tr>
+        <tr><td>Passwords</td><td>hashcat, john, hydra</td></tr>
+        <tr><td>Web and exploits</td><td>sqlmap, exploitdb, metasploit, zaproxy</td></tr>
         <tr><td>Reverse engineering</td><td>radare2, binwalk, ghidra</td></tr>
-        <tr><td>Anonimizacja</td><td>tor, torsocks, proxychains-ng, macchanger</td></tr>
-        <tr><td>Higiena</td><td>keepassxc, lynis</td></tr>
+        <tr><td>Anonymisation</td><td>tor, torsocks, proxychains-ng, macchanger</td></tr>
+        <tr><td>Hygiene</td><td>keepassxc, lynis</td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<section id="wspolne">
+<section id="shared">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Wspólne</div>
-      <h2>Co jest identyczne w każdej linii</h2>
+      <div class="kicker">Shared</div>
+      <h2>What is identical in every line</h2>
     </div>
     <div class="prod-grid">
-      <div class="prod"><div class="row"><h4>Rice</h4></div><p>Konfiguracje Hyprlanda, waybara, foota, wofi, hyprlocka i hypridle w <code>/etc/skel</code> — nowe konto dostaje je od razu.</p></div>
-      <div class="prod"><div class="row"><h4>Skróty</h4></div><p>Każdy skrót ma zainstalowane narzędzie: bez grim/slurp zrzut ekranu nie działa, bez cliphist nie ma historii schowka.</p></div>
-      <div class="prod"><div class="row"><h4>Instalator</h4></div><p>Ten sam <code>hwl-installer</code>, ta sama struktura btrfs i systemd-boot. Różni się tylko lista paczek.</p></div>
-      <div class="prod"><div class="row"><h4>Repozytorium</h4></div><p>Wszystkie linie czerpią z Archa plus <code>[hwl]</code> — żadna nie potrzebuje AUR.</p></div>
+      <div class="prod"><div class="row"><h4>Rice</h4></div><p>Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in <code>/etc/skel</code> — a new account gets them immediately.</p></div>
+      <div class="prod"><div class="row"><h4>Shortcuts</h4></div><p>Every shortcut has its tool installed: without grim/slurp screenshots fail, without cliphist there is no clipboard history.</p></div>
+      <div class="prod"><div class="row"><h4>Installer</h4></div><p>The same <code>hwl-installer</code>, the same btrfs layout and systemd-boot. Only the package list differs.</p></div>
+      <div class="prod"><div class="row"><h4>Repository</h4></div><p>All lines pull from Arch plus <code>[hwl]</code> — none of them needs AUR.</p></div>
     </div>
   </div>
 </section>
@@ -160,39 +163,39 @@
         <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         HWL&nbsp;OS
       </div>
-      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
-         netinstall, własne podpisane repozytorium paczek.</p>
+      <p class="about">An Arch Linux distribution developed at Hartwell Labs. Four lines,
+         netinstall, our own signed package repository.</p>
     </div>
     <div>
-      <h5>Projekt</h5>
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <h5>Project</h5>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
     </div>
     <div>
-      <h5>Zasoby</h5>
+      <h5>Resources</h5>
       <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
-      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
-      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
-      <a href="/hwl-os.gpg">Klucz publiczny</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Releases</a>
+      <a href="/x86_64/hwl.db.tar.gz">Repository database</a>
+      <a href="/hwl-os.gpg">Public key</a>
     </div>
     <div>
-      <h5>Dla maszyn</h5>
+      <h5>For machines</h5>
       <a href="/llms.txt">llms.txt</a>
       <a href="/llms-full.txt">llms-full.txt</a>
       <a href="/index.md">index.md</a>
       <a href="/install.md">install.md</a>
     </div>
     <div>
-      <h5>Firma</h5>
+      <h5>Company</h5>
       <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
-      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="https://wiki.hartwell-labs.pl">Documentation</a>
       <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
     </div>
   </div>
   <div class="container f-fine">
-    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>© 2026 Hartwell Labs. Source is open; ISO and packages are published by Hartwell Labs.</span>
     <span>Szczecin, Poland</span>
   </div>
 </footer>

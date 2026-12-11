@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>HWL OS — dystrybucja Arch w czterech liniach</title>
-<meta name="description" content="HWL OS to oparta na Arch Linuksie dystrybucja Hartwell Labs w czterech liniach: FOAL, Gaming, Office i Cybersecurity. Instalator netinstall, własne podpisane repozytorium paczek, zero AUR w produkcji." />
+<title>HWL OS — an Arch-based distribution in four lines</title>
+<meta name="description" content="HWL OS is Hartwell Labs' Arch Linux distribution in four lines: FOAL, Gaming, Office and Cybersecurity. Netinstall installer, our own signed package repository, no AUR in production." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/" />
+<link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/" />
+<link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/" />
+<link rel="alternate" hreflang="x-default" href="https://hwl.hartwell-labs.pl/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="HWL OS — dystrybucja Arch w czterech liniach" />
-<meta property="og:description" content="FOAL, Gaming, Office, Cybersecurity. Netinstall, własne podpisane repo [hwl], zero AUR w produkcji." />
+<meta property="og:title" content="HWL OS — an Arch-based distribution in four lines" />
+<meta property="og:description" content="FOAL, Gaming, Office, Cybersecurity. Netinstall, our own signed [hwl] repository, no AUR in production." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/" />
-<meta property="og:locale" content="pl_PL" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="pl_PL" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#0a0e14" />
 
@@ -39,97 +43,99 @@
       HWL&nbsp;OS
     </a>
     <nav class="main">
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
       <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
     </nav>
+    <a href="/pl/" lang="pl" style="margin-right:14px; color:var(--txt-2); font-size:14px;">PL</a>
     <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
   </div>
 </header>
 
 <div class="container hero">
-  <div class="eyebrow">Arch Linux · cztery linie · netinstall</div>
-  <h1>Cztery systemy, <span class="dim">jeden podpisany fundament.</span></h1>
+  <div class="eyebrow">Arch Linux · four lines · netinstall</div>
+  <h1>Four systems, <span class="dim">one signed foundation.</span></h1>
   <p class="lede">
-    HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs.
-    Hyprland jest domyślnym pulpitem, instalator prowadzi przez netinstall w TUI,
-    a wszystko, czego nie ma w Archu, trafia do własnego, podpisanego repozytorium
-    <code>[hwl]</code>. Zero AUR w produkcji.
+    HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the default
+    desktop, the installer walks you through a netinstall in a TUI, and everything Arch
+    does not ship lands in our own signed <code>[hwl]</code> repository. No AUR in production.
   </p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso">Pobierz ISO 0.1.0</a>
-    <a class="btn btn-secondary" href="/install/">Jak zainstalować</a>
+    <a class="btn btn-primary" href="https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso">Download ISO 0.1.0</a>
+    <a class="btn btn-secondary" href="/install/">How to install</a>
   </div>
 </div>
 
 <div class="stats">
   <div class="container stats-in">
-    <div class="stat"><div class="n">4</div><div class="l">linie: FOAL, Gaming, Office, Cyber</div></div>
-    <div class="stat"><div class="n">984 MB</div><div class="l">ISO netinstall, BIOS + UEFI</div></div>
-    <div class="stat"><div class="n">34</div><div class="l">kroki instalatora, z podglądem</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">paczki z AUR w produkcji</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">lines: FOAL, Gaming, Office, Cyber</div></div>
+    <div class="stat"><div class="n">984 MB</div><div class="l">netinstall ISO, BIOS + UEFI</div></div>
+    <div class="stat"><div class="n">34</div><div class="l">installer steps, previewed first</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">AUR packages in production</div></div>
   </div>
 </div>
 
-<section id="linie">
+<section id="lines">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Linie</div>
-      <h2>Ten sam fundament, inny zestaw narzędzi.</h2>
-      <p>Każda linia to inny zestaw paczek na wspólnym jądrze konfiguracji: Hyprland, waybar,
-         foot, wofi, sddm, ten sam rice i te same skróty. Różni się to, co ma robić.</p>
+      <div class="kicker">Lines</div>
+      <h2>Same foundation, different toolset.</h2>
+      <p>Every line is a different package set on a shared configuration core: Hyprland,
+         waybar, foot, wofi, sddm, the same rice and the same keybindings. What differs
+         is what the system is for.</p>
     </div>
     <div class="prod-grid">
-      <a class="prod" href="/lines.html#foal">
+      <a class="prod" href="/lines/#foal">
         <div class="row"><h4>FOAL</h4><span class="lang">linux-lts</span></div>
-        <p>Codzienny system na 8 GB RAM. Hyprland, bez balastu gamingowego i biurowego.
-           Jądro LTS, bo stabilność jest tu funkcją, nie opcją.</p>
+        <p>An everyday system for 8 GB of RAM. Hyprland, without gaming or office ballast.
+           LTS kernel, because stability here is a feature, not an option.</p>
       </a>
-      <a class="prod" href="/lines.html#gaming">
+      <a class="prod" href="/lines/#gaming">
         <div class="row"><h4>Gaming</h4><span class="lang">linux-zen</span></div>
-        <p>Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud, PipeWire niskich
-           opóźnień. KDE Plasma jako alternatywa dla HDR i VRR.</p>
+        <p>Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud, low-latency
+           PipeWire. KDE Plasma as the alternative for HDR and VRR.</p>
       </a>
-      <a class="prod" href="/lines.html#office">
+      <a class="prod" href="/lines/#office">
         <div class="row"><h4>Office</h4><span class="lang">linux-lts</span></div>
-        <p>Dokumenty i druk: LibreOffice jako baza zgodności, OnlyOffice jako nasza paczka,
-           fonty o metrykach Worda, CUPS, OCR, Thunderbird, Nextcloud, RDP.</p>
+        <p>Documents and printing: LibreOffice as the compatibility base, OnlyOffice as our
+           own package, Word-metric fonts, CUPS, OCR, Thunderbird, Nextcloud, RDP.</p>
       </a>
-      <a class="prod" href="/lines.html#cyber">
+      <a class="prod" href="/lines/#cyber">
         <div class="row"><h4>Cybersecurity</h4><span class="lang">linux-lts</span></div>
-        <p>Nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor i torsocks,
-           KeePassXC, lynis. Środowisko do pracy ofensywnej i audytu.</p>
+        <p>Nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor and torsocks,
+           KeePassXC, lynis. A working environment for offensive work and audits.</p>
       </a>
     </div>
   </div>
 </section>
 
-<section id="jak">
+<section id="how">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Jak to działa</div>
-      <h2>Netinstall, nie obraz dysku.</h2>
-      <p>ISO waży 984 MB, bo nie wozi systemu w środku — wozi instalator i jądro.
-         System powstaje na dysku z paczek Archa plus naszego repozytorium.</p>
+      <div class="kicker">How it works</div>
+      <h2>Netinstall, not a disk image.</h2>
+      <p>The ISO is 984 MB because it does not carry a system inside — it carries an
+         installer and a kernel. The system is built on your disk from Arch packages
+         plus our repository.</p>
     </div>
     <div class="prod-grid">
       <div class="prod">
-        <div class="row"><h4>1. Boot z ISO</h4></div>
-        <p>BIOS i UEFI, jądro z mikrokodem, konsola live. Bez GUI — 984 MB to nie miejsce
-           na drugi pulpit, który i tak zaraz zniknie.</p>
+        <div class="row"><h4>1. Boot the ISO</h4></div>
+        <p>BIOS and UEFI, kernel with microcode, live console. No GUI — 984 MB is not the
+           place for a second desktop that disappears in a minute anyway.</p>
       </div>
       <div class="prod">
-        <div class="row"><h4>2. Instalator TUI</h4></div>
-        <p>GPT: 512 MB EFI + btrfs z subwolumenami <code>@</code>, <code>@home</code>,
-           <code>@snapshots</code>. Pacstrap, fstab po UUID, systemd-boot, konto
-           <code>hwl</code>, usługi. Wszystko widać przed wykonaniem.</p>
+        <div class="row"><h4>2. TUI installer</h4></div>
+        <p>GPT: 512 MB EFI plus btrfs with <code>@</code>, <code>@home</code>,
+           <code>@snapshots</code> subvolumes. Pacstrap, UUID-based fstab, systemd-boot,
+           user <code>hwl</code>, services. You see every step before it runs.</p>
       </div>
       <div class="prod">
-        <div class="row"><h4>3. Repozytorium [hwl]</h4></div>
-        <p>Po instalacji dochodzą nasze paczki: klucz, mirrorlist, instalator, Talus.
-           Baza repo jest podpisana kluczem <code>913F 6098</code>.</p>
+        <div class="row"><h4>3. The [hwl] repository</h4></div>
+        <p>Our packages come on top: keyring, mirrorlist, installer, Talus. The repository
+           database is signed with key <code>913F 6098</code>.</p>
       </div>
     </div>
   </div>
@@ -138,10 +144,10 @@
 <section id="repo">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Repozytorium</div>
-      <h2>Własne paczki, podpisana baza, zero zaufania na słowo.</h2>
-      <p>Repozytorium <code>[hwl]</code> zawiera wyłącznie to, czego nie ma w Archu.
-         Reszta idzie z oficjalnych mirrorów — inaczej Pages przekroczyłby limit.</p>
+      <div class="kicker">Repository</div>
+      <h2>Our packages, a signed database, no trust on faith.</h2>
+      <p>The <code>[hwl]</code> repository holds only what Arch does not ship. Everything
+         else comes from the official mirrors — otherwise Pages would blow its limits.</p>
     </div>
     <div class="cmd">
       <code>sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41</code>
@@ -151,28 +157,28 @@
       <code>Server = https://hwl.hartwell-labs.pl/$arch</code>
       <button class="cp" data-code="Server = https://hwl.hartwell-labs.pl/$arch">COPY</button>
     </div>
-    <a class="btn btn-secondary" href="/repo/" style="margin-top:16px;">Pełna instrukcja i lista paczek</a>
+    <a class="btn btn-secondary" href="/repo/" style="margin-top:16px;">Full instructions and package list</a>
   </div>
 </section>
 
-<section id="stan">
+<section id="state">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Stan</div>
-      <h2>Co jest sprawdzone, a co nie.</h2>
-      <p>Wolimy to powiedzieć wprost, niż udawać, że 0.1.0 jest gotowe na wszystko.</p>
+      <div class="kicker">State</div>
+      <h2>What is verified, and what is not.</h2>
+      <p>We would rather say it plainly than pretend 0.1.0 is ready for everything.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Element</th><th>Stan</th><th>Jak sprawdzone</th></tr>
-        <tr><td>Boot ISO</td><td><span class="badge ok">DZIAŁA</span></td><td>QEMU do „Welcome to HWL OS 0.1.0 (LIVE)”, montowanie <code>/dev/sr0</code> i squashfs</td></tr>
-        <tr><td>Podpis repo</td><td><span class="badge ok">DZIAŁA</span></td><td><code>pacman -Sy</code> z <code>SigLevel = Required DatabaseOptional</code> na czystym keyringu</td></tr>
-        <tr><td>Obrazy linii</td><td><span class="badge ok">ZBUDOWANE</span></td><td>FOAL i Office zamontowane: konto <code>hwl</code>, sddm, NetworkManager, <code>PRETTY_NAME</code></td></tr>
-        <tr><td>Instalacja na dysk</td><td><span class="badge warn">NIETESTOWANE</span></td><td>Instalator sprawdzony w <code>--dry-run</code>; realna instalacja wymaga osobnego dysku</td></tr>
-        <tr><td>Loader z firmware</td><td><span class="badge warn">NIETESTOWANE</span></td><td>QEMU bootował przez <code>-kernel</code>; syslinux/systemd-boot nie były użyte</td></tr>
+        <tr><th>Component</th><th>State</th><th>How it was checked</th></tr>
+        <tr><td>ISO boot</td><td><span class="badge ok">WORKS</span></td><td>QEMU up to “Welcome to HWL OS 0.1.0 (LIVE)”, mounting <code>/dev/sr0</code> and squashfs</td></tr>
+        <tr><td>Repository signature</td><td><span class="badge ok">WORKS</span></td><td><code>pacman -Sy</code> with <code>SigLevel = Required DatabaseOptional</code> on a clean keyring</td></tr>
+        <tr><td>Line images</td><td><span class="badge ok">BUILT</span></td><td>FOAL and Office mounted and checked: user <code>hwl</code>, sddm, NetworkManager, <code>PRETTY_NAME</code></td></tr>
+        <tr><td>Install to disk</td><td><span class="badge warn">UNTESTED</span></td><td>Installer verified in <code>--dry-run</code>; a real install needs a spare disk</td></tr>
+        <tr><td>Boot via firmware loader</td><td><span class="badge warn">UNTESTED</span></td><td>QEMU booted with <code>-kernel</code>; syslinux/systemd-boot were not exercised</td></tr>
       </table>
     </div>
-    <a class="btn btn-secondary" href="/status/" style="margin-top:16px;">Pełny status i plan</a>
+    <a class="btn btn-secondary" href="/status/" style="margin-top:16px;">Full status and roadmap</a>
   </div>
 </section>
 
@@ -180,12 +186,12 @@
   <div class="container" style="padding-bottom:80px;">
     <div class="prod" style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between; padding:30px 34px;">
       <div>
-        <h4 style="font-size:20px; letter-spacing:-.02em;">Kod jest otwarty, ISO jest publiczne.</h4>
-        <p style="margin-top:6px; color:var(--txt-2); font-size:15px;">Źródła czterech linii, instalatora i profilu ISO leżą na GitHubie. Zgłoszenia i błędy — tam.</p>
+        <h4 style="font-size:20px; letter-spacing:-.02em;">The code is open, the ISO is public.</h4>
+        <p style="margin-top:6px; color:var(--txt-2); font-size:15px;">Sources for all four lines, the installer and the ISO profile live on GitHub. Issues and bug reports go there.</p>
       </div>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="https://github.com/BartoszOsiej/hwl">Źródła</a>
-        <a class="btn btn-secondary" href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
+        <a class="btn btn-primary" href="https://github.com/BartoszOsiej/hwl">Source</a>
+        <a class="btn btn-secondary" href="https://github.com/BartoszOsiej/hwl/releases">Releases</a>
       </div>
     </div>
   </div>
@@ -198,39 +204,39 @@
         <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         HWL&nbsp;OS
       </div>
-      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
-         netinstall, własne podpisane repozytorium paczek.</p>
+      <p class="about">An Arch Linux distribution developed at Hartwell Labs. Four lines,
+         netinstall, our own signed package repository.</p>
     </div>
     <div>
-      <h5>Projekt</h5>
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <h5>Project</h5>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
     </div>
     <div>
-      <h5>Zasoby</h5>
+      <h5>Resources</h5>
       <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
-      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
-      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
-      <a href="/hwl-os.gpg">Klucz publiczny</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Releases</a>
+      <a href="/x86_64/hwl.db.tar.gz">Repository database</a>
+      <a href="/hwl-os.gpg">Public key</a>
     </div>
     <div>
-      <h5>Dla maszyn</h5>
+      <h5>For machines</h5>
       <a href="/llms.txt">llms.txt</a>
       <a href="/llms-full.txt">llms-full.txt</a>
       <a href="/index.md">index.md</a>
       <a href="/install.md">install.md</a>
     </div>
     <div>
-      <h5>Firma</h5>
+      <h5>Company</h5>
       <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
-      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="https://wiki.hartwell-labs.pl">Documentation</a>
       <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
     </div>
   </div>
   <div class="container f-fine">
-    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>© 2026 Hartwell Labs. Source is open; ISO and packages are published by Hartwell Labs.</span>
     <span>Szczecin, Poland</span>
   </div>
 </footer>

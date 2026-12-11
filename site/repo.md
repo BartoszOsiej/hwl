@@ -1,17 +1,17 @@
 ---
-title: "Repozytorium [hwl] — paczki i klucz PGP"
+title: "The [hwl] repository — packages and PGP key"
 url: https://hwl.hartwell-labs.pl/repo/
 canonical: https://hwl.hartwell-labs.pl/repo/
-lang: pl
+lang: en
 page_type: documentation
-description: "Jak dodać podpisane repozytorium [hwl] do Arch Linuksa: klucz PGP 913F6098, wpis w pacman.conf, lista paczek, OnlyOffice z wydania GitHub i weryfikacja podpisu bazy."
+description: "How to add the signed [hwl] repository to Arch Linux: PGP key 913F6098, pacman.conf entry, package list, OnlyOffice from the GitHub release and manual signature verification."
 source_html: https://hwl.hartwell-labs.pl/repo/
 markdown_twin: https://hwl.hartwell-labs.pl/repo.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# Repozytorium [hwl] — paczki i klucz PGP
+# The [hwl] repository — packages and PGP key
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -20,17 +20,17 @@ generator: tools/build-ai-pages.py
 
 ## Page content
 
-*Repozytorium*
+*Repository*
 
-# Nasze paczki, pod naszym kluczem.
+# Our packages, under our key.
 
-Repozytorium [hwl] zawiera tylko to, czego nie ma w Archu. Baza jest podpisana kluczem 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, a weryfikacja podpisu jest wymagana — nie opcjonalna.
+The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required — not optional.
 
-## Dodanie repozytorium
+## Adding the repository
 
-*Konfiguracja*
+*Setup*
 
-Trzy polecenia i jeden wpis w konfiguracji. Klucz trzeba lokalnie podpisać, inaczej pacman odrzuci bazę — i dobrze.
+Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database — and rightly so.
 
 ```console
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
@@ -48,42 +48,42 @@ sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 sudo pacman -Sy
 ```
 
-## Cztery paczki w repozytorium
+## Four packages in the repository
 
-*Zawartość*
+*Contents*
 
-Świadomie mało. Każda paczka tutaj to coś, czego Arch nie daje, a linie HWL OS potrzebują.
+Deliberately few. Every package here is something Arch does not provide and the HWL OS lines need.
 
-| Paczka | Wersja | Do czego |
+| Package | Version | Purpose |
 |---|---|---|
-| hwl-keyring | 2026.12.10 | Klucz PGP repozytorium w /usr/share/pacman/keyrings |
-| hwl-mirrorlist | 1-1 | Mirrory Archa + konwencja konfiguracji HWL |
-| hwl-installer | 0.1.0 | Instalator netinstall w Rust (ratatui), 34 kroki |
-| talus-monitor | 0.8.6 | Monitor systemu Talus |
+| hwl-keyring | 2026.12.10 | Repository PGP key in /usr/share/pacman/keyrings |
+| hwl-mirrorlist | 1-1 | Arch mirrors plus the HWL configuration convention |
+| hwl-installer | 0.1.0 | Netinstall installer in Rust (ratatui), 34 steps |
+| talus-monitor | 0.8.6 | Talus system monitor |
 
-## OnlyOffice poza repozytorium
+## OnlyOffice outside the repository
 
-*Wyjątek*
+*Exception*
 
-Paczka onlyoffice-bin waży 368 MB i przekracza limit 100 MB na pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja jednym poleceniem, bez kompilowania i bez AUR.
+The onlyoffice-bin package is 368 MB, over the 100 MB per-file limit of a git repository. It ships as a release asset instead — one command, no compiling and no AUR.
 
 ```console
 sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst
 ```
 
-Dlaczego nie AUR.
- OnlyOffice nie jest w repo Archa. AUR w systemie
-      produkcyjnym jest wyłączony, więc pakiet budujemy z oficjalnego 
+Why not AUR.
+ OnlyOffice is not in the Arch repositories. AUR is
+      disabled on production systems, so we build the package from the official
+      
 .deb
-
-      i podpisujemy sami.
+ and sign it ourselves.
     
 
-## Jak sprawdzić, że to naprawdę my
+## How to check it is really us
 
-*Zaufanie*
+*Trust*
 
-Baza i podpis leżą obok siebie; podpis pochodzi z klucza w hwl-keyring. Możesz sprawdzić to ręcznie, bez pacmana.
+The database and its signature sit next to each other; the signature comes from the key in hwl-keyring. You can verify it by hand, without pacman.
 
 ```console
 curl -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz.sig
@@ -93,21 +93,21 @@ curl -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz -O https://hwl.hartwel
 gpg --verify hwl.db.tar.gz.sig hwl.db.tar.gz
 ```
 
-Oczekiwany wynik: Good signature from "HWL OS Repository Signing <dev@hartwell-labs.pl>".
+Expected result: Good signature from "HWL OS Repository Signing <dev@hartwell-labs.pl>".
 
-Klucz publiczny w formie armor: /hwl-os.gpg.
+Armored public key: /hwl-os.gpg.
 
-## Build w CI, publikacja pod kluczem
+## Built in CI, published under the key
 
-*Jak to jest utrzymywane*
+*How it is maintained*
 
-Workflow repo.yml buduje paczki z PKGBUILD w kontenerze Archa przy każdym pushu zmieniającym hwl-pkgs/. Publikacja na gh-pages jest warunkowa i klonuje gałąź, żeby nie skasować strony ani CNAME.
+The repo.yml workflow builds packages from the PKGBUILDs in an Arch container on every push that touches hwl-pkgs/. Publishing to gh-pages is conditional and clones the branch, so it never wipes the site or the CNAME.
 
-| Etap | Zachowanie |
+| Stage | Behaviour |
 |---|---|
-| Build | Zawsze. Artefakt z paczkami do pobrania z runu. |
-| Podpisanie | Tylko z sekretem HWL_REPO_GPG_PASS — klucz ma hasło. |
-| Publikacja | Klonek gh-pages, dopisanie paczek, repo-add --sign, push. |
+| Build | Always. Packages are attached to the run as an artifact. |
+| Signing | Only with the HWL_REPO_GPG_PASS secret — the key has a passphrase. |
+| Publish | Clone gh-pages, add packages, repo-add --sign, push. |
 
 ---
 ## Visual specification
@@ -151,27 +151,27 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/repo/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
-   - Eyebrow (kicker, `--txt-3`, wersaliki): _Repozytorium_
-   - H1: _Nasze paczki, pod naszym kluczem._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Repozytorium [hwl] zawiera tylko to, czego nie ma w Archu. Baza jest podpisana kluczem 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, a weryfikacja podpisu _
-3. **Sekcja `#dodaj`** — *Dodanie repozytorium*
-   - Kicker: _Konfiguracja_ (11–12px, wersaliki, `--txt-3`)
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Repository_
+   - H1: _Our packages, under our key._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verifi_
+3. **Sekcja `#add`** — *Adding the repository*
+   - Kicker: _Setup_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-4. **Sekcja `#paczki`** — *Cztery paczki w repozytorium*
-   - Kicker: _Zawartość_ (11–12px, wersaliki, `--txt-3`)
+4. **Sekcja `#packages`** — *Four packages in the repository*
+   - Kicker: _Contents_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
-5. **Sekcja `#onlyoffice`** — *OnlyOffice poza repozytorium*
-   - Kicker: _Wyjątek_ (11–12px, wersaliki, `--txt-3`)
+5. **Sekcja `#onlyoffice`** — *OnlyOffice outside the repository*
+   - Kicker: _Exception_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-6. **Sekcja `#weryfikacja`** — *Jak sprawdzić, że to naprawdę my*
-   - Kicker: _Zaufanie_ (11–12px, wersaliki, `--txt-3`)
+6. **Sekcja `#verify`** — *How to check it is really us*
+   - Kicker: _Trust_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 2 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-7. **Sekcja `#ci`** — *Build w CI, publikacja pod kluczem*
-   - Kicker: _Jak to jest utrzymywane_ (11–12px, wersaliki, `--txt-3`)
+7. **Sekcja `#ci`** — *Built in CI, published under the key*
+   - Kicker: _How it is maintained_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
-8. **Footer** — tło `--bg-subtle`, kolumny: Projekt, Zasoby, Dla maszyn, Firma (15 linków), na dobie fine-print z licencją i krajem.
+8. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 

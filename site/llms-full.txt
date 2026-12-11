@@ -1,17 +1,585 @@
 # Hartwell Labs — every page as markdown
-Generated 2026-12-11 · 5 pages · index: https://hwl.hartwell-labs.pl/llms.txt
+Generated 2026-12-11 · 10 pages · index: https://hwl.hartwell-labs.pl/llms.txt
+
+
+---
+---
+title: "HWL OS — an Arch-based distribution in four lines"
+url: https://hwl.hartwell-labs.pl/
+canonical: https://hwl.hartwell-labs.pl/
+lang: en
+page_type: landing
+description: "HWL OS is Hartwell Labs' Arch Linux distribution in four lines: FOAL, Gaming, Office and Cybersecurity. Netinstall installer, our own signed package repository, no AUR in production."
+source_html: https://hwl.hartwell-labs.pl/
+markdown_twin: https://hwl.hartwell-labs.pl/index.md
+last_generated: 2026-12-11
+generator: tools/build-ai-pages.py
+---
+
+# HWL OS — an Arch-based distribution in four lines
+
+> Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
+> Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
+
+---
+
+## Page content
+
+*Arch Linux · four lines · netinstall*
+
+# Four systems, one signed foundation.
+
+HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the default desktop, the installer walks you through a netinstall in a TUI, and everything Arch does not ship lands in our own signed [hwl] repository. No AUR in production.
+
+[Download ISO 0.1.0](https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso) → [How to install](https://hwl.hartwell-labs.pl/install/)
+
+| Value | Label |
+|---|---|
+| **4** | lines: FOAL, Gaming, Office, Cyber |
+| **984 MB** | netinstall ISO, BIOS + UEFI |
+| **34** | installer steps, previewed first |
+| **0** | AUR packages in production |
+
+## Same foundation, different toolset.
+
+*Lines*
+
+Every line is a different package set on a shared configuration core: Hyprland, waybar, foot, wofi, sddm, the same rice and the same keybindings. What differs is what the system is for.
+
+## Netinstall, not a disk image.
+
+*How it works*
+
+The ISO is 984 MB because it does not carry a system inside — it carries an installer and a kernel. The system is built on your disk from Arch packages plus our repository.
+
+#### 1. Boot the ISO
+
+BIOS and UEFI, kernel with microcode, live console. No GUI — 984 MB is not the place for a second desktop that disappears in a minute anyway.
+
+#### 2. TUI installer
+
+GPT: 512 MB EFI plus btrfs with @, @home, @snapshots subvolumes. Pacstrap, UUID-based fstab, systemd-boot, user hwl, services. You see every step before it runs.
+
+#### 3. The [hwl] repository
+
+Our packages come on top: keyring, mirrorlist, installer, Talus. The repository database is signed with key 913F 6098.
+
+## Our packages, a signed database, no trust on faith.
+
+*Repository*
+
+The [hwl] repository holds only what Arch does not ship. Everything else comes from the official mirrors — otherwise Pages would blow its limits.
+
+```console
+sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
+```
+
+```console
+Server = https://hwl.hartwell-labs.pl/$arch
+```
+
+## What is verified, and what is not.
+
+*State*
+
+We would rather say it plainly than pretend 0.1.0 is ready for everything.
+
+| Component | State | How it was checked |
+|---|---|---|
+| ISO boot | WORKS | QEMU up to “Welcome to HWL OS 0.1.0 (LIVE)”, mounting /dev/sr0 and squashfs |
+| Repository signature | WORKS | pacman -Sy with SigLevel = Required DatabaseOptional on a clean keyring |
+| Line images | BUILT | FOAL and Office mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME |
+| Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk |
+| Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux/systemd-boot were not exercised |
+
+#### The code is open, the ISO is public.
+
+Sources for all four lines, the installer and the ISO profile live on GitHub. Issues and bug reports go there.
+
+---
+## Visual specification
+
+> Everything below is derived from the live `assets/site.css` and the page DOM. If you regenerate this file (or restyle the site) it stays in sync.
+
+### 1. Palette (CSS custom properties, `assets/site.css` → `:root`)
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#ffffff` | tło strony |
+| `--bg-subtle` | `#f8fafc` | tło pasków (stats, footer, kod inline) |
+| `--border` | `#e2e8f0` | obramowania 1px |
+| `--border-strong` | `#cbd5e1` | obramowania wzmocnione |
+| `--txt` | `#0f172a` | tekst główny |
+| `--txt-2` | `#475569` | tekst drugorzędny (nav, opisy) |
+| `--txt-3` | `#64748b` | tekst trzeciorzędny (kicker, stopka) |
+| `--accent` | `#4f46e5` | akcent / CTA / hover |
+| `--accent-hover` | `#4338ca` | akcent po najechaniu |
+| `--accent-soft` | `#eef2ff` | tło akcentowe (blockquote) |
+| `--green` | `#059669` | stan OK / pozytywny |
+| `--green-soft` | `#ecfdf5` | tło stanu OK |
+| `--red` | `#dc2626` | błąd / zagrożenie |
+| `--red-soft` | `#fef2f2` | tło błędu |
+| `--amber` | `#d97706` | ostrzeżenie |
+| `--amber-soft` | `#fffbeb` | tło ostrzeżenia |
+
+Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stronie deklaruje `#0a0e14` (ciemny) i jest niespójne z faktycznym, jasnym CSS-em — przy renderowaniu miej na uwadze, że jasny to stan poprawny.
+
+### 2. Typography and layout
+
+- Body: **Inter** (400/500/600/700), 16px, `line-height: 1.65`, kolor `--txt`.
+- Kod inline i bloki: **JetBrains Mono** (400/600).
+- Oba kroje z Google Fonts, z `preconnect` do `fonts.googleapis.com` i `fonts.gstatic.com`.
+- `.container`: `max-width: 1100px`, wycentrowany, padding 24px po bokach.
+- Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
+- Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
+- Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+
+### 3. Page structure (in document order)
+
+1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Arch Linux · four lines · netinstall_
+   - H1: _Four systems, one signed foundation._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the default desktop, the installer walks you through a netinstall in a TUI, and everyth_
+   - przycisk główny: **Download ISO 0.1.0** → `https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso`
+   - przycisk drugorzędny: **How to install** → `https://hwl.hartwell-labs.pl/install/`
+3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
+   - **4** — lines: FOAL, Gaming, Office, Cyber
+   - **984 MB** — netinstall ISO, BIOS + UEFI
+   - **34** — installer steps, previewed first
+   - **0** — AUR packages in production
+4. **Sekcja `#lines`** — *Same foundation, different toolset.*
+   - Kicker: _Lines_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: tekst (5 akapitów)
+5. **Sekcja `#how`** — *Netinstall, not a disk image.*
+   - Kicker: _How it works_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 3 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
+6. **Sekcja `#repo`** — *Our packages, a signed database, no trust on faith.*
+   - Kicker: _Repository_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 2 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+7. **Sekcja `#state`** — *What is verified, and what is not.*
+   - Kicker: _State_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+8. **Sekcja `#cta`** — *(bez nagłówka)*
+   - Zawartość: 1 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
+9. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
+
+### 4. Interactive elements
+
+- 2 przycisków **COPY** (`assets/site.js` → `navigator.clipboard.writeText`, tekst zmienia się na *COPIED* na 1400 ms). Każdy trzyma komendę w atrybucie `data-code`.
+- 6 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
+- Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
+- `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.
+
+### 5. Metadata for AI consumers
+
+- `<title>`, `<meta name="description">`, `<link rel="canonical">` — patrz frontmatter.
+- Na stronie jest JSON-LD (`application/ld+json`) z typem `Organization` / `WebSite` / `SoftwareApplication`.
+- Strona jest dostępna również jako ten plik `.md` oraz w `/llms-full.txt`.
+
+
+
+---
+---
+title: "Installing HWL OS — netinstall in a TUI"
+url: https://hwl.hartwell-labs.pl/install/
+canonical: https://hwl.hartwell-labs.pl/install/
+lang: en
+page_type: guide
+description: "How to install HWL OS: download the 0.1.0 ISO, write it to a medium, boot in BIOS/UEFI, run the netinstall installer (btrfs, systemd-boot), first steps after install and known limitations."
+source_html: https://hwl.hartwell-labs.pl/install/
+markdown_twin: https://hwl.hartwell-labs.pl/install.md
+last_generated: 2026-12-11
+generator: tools/build-ai-pages.py
+---
+
+# Installing HWL OS — netinstall in a TUI
+
+> Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
+> Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
+
+---
+
+## Page content
+
+*Installation*
+
+# Netinstall in a console, not clicking in the dark.
+
+The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet — those are not these releases.
+
+## Download the ISO
+
+*Step 1*
+
+Release 0.1.0, 984 MB. Boots in BIOS and UEFI, live console with the installer.
+
+```console
+curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
+```
+
+Write the medium carefully.
+ Writing with 
+dd
+ to the wrong
+      disk is irreversible. Check 
+lsblk
+ twice — a partition, not the disk with your data.
+    
+
+```console
+lsblk
+```
+
+```console
+sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+```
+
+## Run the installer
+
+*Step 2*
+
+After booting from the medium you are in a root console. The installer refuses to start without root and never lists the disk your running system lives on.
+
+```console
+hwl-installer --list
+```
+
+The list shows only disks suitable for installation — the disk holding root and /boot is hidden, including when root sits on LVM or dm.
+
+```console
+hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
+```
+
+--dry-run prints all 34 steps and the full commands without touching anything. Lines: foal, gaming, office, cyber.
+
+```console
+hwl-installer
+```
+
+Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen — installation starts only after you type the full disk path.
+
+| What the installer does | Detail |
+|---|---|
+| Partitioning | GPT: 512 MB EFI (ef00) plus the rest as btrfs (8304) |
+| Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
+| Packages | pacstrap from the line's list, all from official Arch mirrors |
+| Configuration | UUID-based fstab, timezone, locale, hostname, PRETTY_NAME with the line name |
+| Boot | systemd-boot and an hwl.conf entry with the LTS kernel and microcode |
+| Account | hwl in group wheel, sudoers, rice from /etc/skel |
+| Services | NetworkManager, timesyncd, fstrim, sddm; snapper on @snapshots |
+
+## First minutes after install
+
+*Step 3*
+
+The starting password equals the username. Change it immediately, then add the repository.
+
+```console
+passwd
+```
+
+```console
+sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
+```
+
+```console
+sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
+```
+
+Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Repository page.
+
+## 0.1.0 limitations — no sugar-coating
+
+*Before you install*
+
+| Limitation | What it means in practice |
+|---|---|
+| Whole disk | No dual-boot. The installer does not share a disk with an existing system. |
+| No LUKS | Disk encryption is planned, not in this release. |
+| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl — no picker screen. |
+| Starting password | Equal to the username. Changing it is the first thing to do. |
+| Install not tested on hardware | Verified: --list and --dry-run on a real disk, ISO boot in QEMU. A full install to disk has not been performed yet. |
+
+---
+## Visual specification
+
+> Everything below is derived from the live `assets/site.css` and the page DOM. If you regenerate this file (or restyle the site) it stays in sync.
+
+### 1. Palette (CSS custom properties, `assets/site.css` → `:root`)
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#ffffff` | tło strony |
+| `--bg-subtle` | `#f8fafc` | tło pasków (stats, footer, kod inline) |
+| `--border` | `#e2e8f0` | obramowania 1px |
+| `--border-strong` | `#cbd5e1` | obramowania wzmocnione |
+| `--txt` | `#0f172a` | tekst główny |
+| `--txt-2` | `#475569` | tekst drugorzędny (nav, opisy) |
+| `--txt-3` | `#64748b` | tekst trzeciorzędny (kicker, stopka) |
+| `--accent` | `#4f46e5` | akcent / CTA / hover |
+| `--accent-hover` | `#4338ca` | akcent po najechaniu |
+| `--accent-soft` | `#eef2ff` | tło akcentowe (blockquote) |
+| `--green` | `#059669` | stan OK / pozytywny |
+| `--green-soft` | `#ecfdf5` | tło stanu OK |
+| `--red` | `#dc2626` | błąd / zagrożenie |
+| `--red-soft` | `#fef2f2` | tło błędu |
+| `--amber` | `#d97706` | ostrzeżenie |
+| `--amber-soft` | `#fffbeb` | tło ostrzeżenia |
+
+Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stronie deklaruje `#0a0e14` (ciemny) i jest niespójne z faktycznym, jasnym CSS-em — przy renderowaniu miej na uwadze, że jasny to stan poprawny.
+
+### 2. Typography and layout
+
+- Body: **Inter** (400/500/600/700), 16px, `line-height: 1.65`, kolor `--txt`.
+- Kod inline i bloki: **JetBrains Mono** (400/600).
+- Oba kroje z Google Fonts, z `preconnect` do `fonts.googleapis.com` i `fonts.gstatic.com`.
+- `.container`: `max-width: 1100px`, wycentrowany, padding 24px po bokach.
+- Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
+- Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
+- Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+
+### 3. Page structure (in document order)
+
+1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/install/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Installation_
+   - H1: _Netinstall in a console, not clicking in the dark._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no lan_
+3. **Sekcja `#download`** — *Download the ISO*
+   - Kicker: _Step 1_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+4. **Sekcja `#installer`** — *Run the installer*
+   - Kicker: _Step 2_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka); 1 tabel
+5. **Sekcja `#after`** — *First minutes after install*
+   - Kicker: _Step 3_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+6. **Sekcja `#limits`** — *0.1.0 limitations — no sugar-coating*
+   - Kicker: _Before you install_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel
+7. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
+
+### 4. Interactive elements
+
+- 9 przycisków **COPY** (`assets/site.js` → `navigator.clipboard.writeText`, tekst zmienia się na *COPIED* na 1400 ms). Każdy trzyma komendę w atrybucie `data-code`.
+- 3 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
+- Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
+- `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.
+
+### 5. Metadata for AI consumers
+
+- `<title>`, `<meta name="description">`, `<link rel="canonical">` — patrz frontmatter.
+- Na stronie jest JSON-LD (`application/ld+json`) z typem `Organization` / `WebSite` / `SoftwareApplication`.
+- Strona jest dostępna również jako ten plik `.md` oraz w `/llms-full.txt`.
+
+
+
+---
+---
+title: "HWL OS lines — FOAL, Gaming, Office, Cybersecurity"
+url: https://hwl.hartwell-labs.pl/lines/
+canonical: https://hwl.hartwell-labs.pl/lines/
+lang: en
+page_type: catalog
+description: "Four HWL OS lines on a shared foundation: FOAL (everyday, LTS), Gaming (zen, Steam, Wine, gamescope), Office (documents, printing, OnlyOffice) and Cybersecurity (offensive work, audits, networking)."
+source_html: https://hwl.hartwell-labs.pl/lines/
+markdown_twin: https://hwl.hartwell-labs.pl/lines.md
+last_generated: 2026-12-11
+generator: tools/build-ai-pages.py
+---
+
+# HWL OS lines — FOAL, Gaming, Office, Cybersecurity
+
+> Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
+> Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
+
+---
+
+## Page content
+
+*Lines*
+
+# Four package sets, one look and one set of keybindings.
+
+Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
+
+## FOAL
+
+*01 · everyday*
+
+A system for daily use, designed around 8 GB of RAM. No Steam and no office ballast: LTS kernel, Hyprland and the tools the default shortcuts point at.
+
+| Layer | Contents |
+|---|---|
+| Kernel | linux-lts plus headers |
+| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
+| Polish | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
+| Typography | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps |
+
+## Gaming
+
+*02 · gaming*
+
+The linux-zen kernel and the full stack: Steam, Lutris, RetroArch, Wine, gamescope, gamemode, MangoHud. Audio through low-latency PipeWire.
+
+| Layer | Contents |
+|---|---|
+| Kernel | linux-zen (ntsync, low latency) |
+| GPU | Vulkan Intel, intel-media-driver, libva; NVIDIA Maxwell (580xx) is not in the repo yet |
+| Games | steam, lutris, retroarch, wine, wine-mono, winetricks |
+| Performance layer | gamemode, mangohud, gamescope |
+| Desktop | Hyprland by default; plasma-meta as an option for HDR and VRR |
+
+Honestly:
+ NVIDIA 580xx drivers are not part of Arch — they have to
+      be built as our package. The Intel iGPU is enough for the first boot; Optimus
+      offload is planned.
+    
+
+## Office
+
+*03 · office*
+
+Documents, printing, scanning, mail, remote desktops. Word-metric fonts so files from Windows do not fall apart when opened.
+
+| Layer | Contents |
+|---|---|
+| Documents | libreoffice-fresh as the compatibility base; OnlyOffice as our onlyoffice-bin package |
+| PDF and OCR | papers, okular, tesseract (with Polish), ghostscript |
+| Fonts | ttf-liberation, ttf-carlito, ttf-caladea — Arial, Calibri, Cambria metrics |
+| Print and scan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
+| Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
+| Graphics | gimp, inkscape |
+
+## Cybersecurity
+
+*04 · security*
+
+An environment for penetration tests and audits: reconnaissance, sniffing, password cracking, reverse engineering, anonymisation and system hygiene.
+
+| Area | Tools |
+|---|---|
+| Reconnaissance | nmap, rustscan, nikto, gobuster |
+| Networking | wireshark-qt, tcpdump, bettercap, mitmproxy, kismet, aircrack-ng, reaver |
+| Passwords | hashcat, john, hydra |
+| Web and exploits | sqlmap, exploitdb, metasploit, zaproxy |
+| Reverse engineering | radare2, binwalk, ghidra |
+| Anonymisation | tor, torsocks, proxychains-ng, macchanger |
+| Hygiene | keepassxc, lynis |
+
+## What is identical in every line
+
+*Shared*
+
+#### Rice
+
+Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel — a new account gets them immediately.
+
+#### Shortcuts
+
+Every shortcut has its tool installed: without grim/slurp screenshots fail, without cliphist there is no clipboard history.
+
+#### Installer
+
+The same hwl-installer, the same btrfs layout and systemd-boot. Only the package list differs.
+
+#### Repository
+
+All lines pull from Arch plus [hwl] — none of them needs AUR.
+
+---
+## Visual specification
+
+> Everything below is derived from the live `assets/site.css` and the page DOM. If you regenerate this file (or restyle the site) it stays in sync.
+
+### 1. Palette (CSS custom properties, `assets/site.css` → `:root`)
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#ffffff` | tło strony |
+| `--bg-subtle` | `#f8fafc` | tło pasków (stats, footer, kod inline) |
+| `--border` | `#e2e8f0` | obramowania 1px |
+| `--border-strong` | `#cbd5e1` | obramowania wzmocnione |
+| `--txt` | `#0f172a` | tekst główny |
+| `--txt-2` | `#475569` | tekst drugorzędny (nav, opisy) |
+| `--txt-3` | `#64748b` | tekst trzeciorzędny (kicker, stopka) |
+| `--accent` | `#4f46e5` | akcent / CTA / hover |
+| `--accent-hover` | `#4338ca` | akcent po najechaniu |
+| `--accent-soft` | `#eef2ff` | tło akcentowe (blockquote) |
+| `--green` | `#059669` | stan OK / pozytywny |
+| `--green-soft` | `#ecfdf5` | tło stanu OK |
+| `--red` | `#dc2626` | błąd / zagrożenie |
+| `--red-soft` | `#fef2f2` | tło błędu |
+| `--amber` | `#d97706` | ostrzeżenie |
+| `--amber-soft` | `#fffbeb` | tło ostrzeżenia |
+
+Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stronie deklaruje `#0a0e14` (ciemny) i jest niespójne z faktycznym, jasnym CSS-em — przy renderowaniu miej na uwadze, że jasny to stan poprawny.
+
+### 2. Typography and layout
+
+- Body: **Inter** (400/500/600/700), 16px, `line-height: 1.65`, kolor `--txt`.
+- Kod inline i bloki: **JetBrains Mono** (400/600).
+- Oba kroje z Google Fonts, z `preconnect` do `fonts.googleapis.com` i `fonts.gstatic.com`.
+- `.container`: `max-width: 1100px`, wycentrowany, padding 24px po bokach.
+- Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
+- Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
+- Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+
+### 3. Page structure (in document order)
+
+1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/lines/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Lines_
+   - H1: _Four package sets, one look and one set of keybindings._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUP_
+3. **Sekcja `#foal`** — *FOAL*
+   - Kicker: _01 · everyday_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+4. **Sekcja `#gaming`** — *Gaming*
+   - Kicker: _02 · gaming_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+5. **Sekcja `#office`** — *Office*
+   - Kicker: _03 · office_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+6. **Sekcja `#cyber`** — *Cybersecurity*
+   - Kicker: _04 · security_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+7. **Sekcja `#shared`** — *What is identical in every line*
+   - Kicker: _Shared_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 4 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
+8. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
+
+### 4. Interactive elements
+
+- 3 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
+- Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
+- `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.
+
+### 5. Metadata for AI consumers
+
+- `<title>`, `<meta name="description">`, `<link rel="canonical">` — patrz frontmatter.
+- Na stronie jest JSON-LD (`application/ld+json`) z typem `Organization` / `WebSite` / `SoftwareApplication`.
+- Strona jest dostępna również jako ten plik `.md` oraz w `/llms-full.txt`.
+
 
 
 ---
 ---
 title: "HWL OS — dystrybucja Arch w czterech liniach"
-url: https://hwl.hartwell-labs.pl/
-canonical: https://hwl.hartwell-labs.pl/
+url: https://hwl.hartwell-labs.pl/pl/
+canonical: https://hwl.hartwell-labs.pl/pl/
 lang: pl
 page_type: landing
 description: "HWL OS to oparta na Arch Linuksie dystrybucja Hartwell Labs w czterech liniach: FOAL, Gaming, Office i Cybersecurity. Instalator netinstall, własne podpisane repozytorium paczek, zero AUR w produkcji."
-source_html: https://hwl.hartwell-labs.pl/
-markdown_twin: https://hwl.hartwell-labs.pl/index.md
+source_html: https://hwl.hartwell-labs.pl/pl/
+markdown_twin: https://hwl.hartwell-labs.pl/pl.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
@@ -31,7 +599,7 @@ generator: tools/build-ai-pages.py
 
 HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyprland jest domyślnym pulpitem, instalator prowadzi przez netinstall w TUI, a wszystko, czego nie ma w Archu, trafia do własnego, podpisanego repozytorium [hwl]. Zero AUR w produkcji.
 
-[Pobierz ISO 0.1.0](https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso) → [Jak zainstalować](https://hwl.hartwell-labs.pl/install/)
+[Pobierz ISO 0.1.0](https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso) → [Jak zainstalować](https://hwl.hartwell-labs.pl/pl/install/)
 
 | Value | Label |
 |---|---|
@@ -138,13 +706,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `EN` → `https://hwl.hartwell-labs.pl/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Arch Linux · cztery linie · netinstall_
    - H1: _Cztery systemy, jeden podpisany fundament._ (krój 44–68px, `letter-spacing: -.02em`)
    - Lede (`--txt-2`, ~19px): _HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyprland jest domyślnym pulpitem, instalator prowadzi przez netinstall w TUI, a wsz_
    - przycisk główny: **Pobierz ISO 0.1.0** → `https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso`
-   - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/install/`
+   - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — linie: FOAL, Gaming, Office, Cyber
    - **984 MB** — ISO netinstall, BIOS + UEFI
@@ -184,13 +752,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ---
 ---
 title: "Instalacja HWL OS — netinstall w TUI"
-url: https://hwl.hartwell-labs.pl/install/
-canonical: https://hwl.hartwell-labs.pl/install/
+url: https://hwl.hartwell-labs.pl/pl/install/
+canonical: https://hwl.hartwell-labs.pl/pl/install/
 lang: pl
 page_type: guide
 description: "Jak zainstalować HWL OS: pobranie ISO 0.1.0, zapis na nośnik, boot w BIOS/UEFI, instalator netinstall (btrfs, systemd-boot), pierwsze kroki po instalacji i znane ograniczenia."
-source_html: https://hwl.hartwell-labs.pl/install/
-markdown_twin: https://hwl.hartwell-labs.pl/install.md
+source_html: https://hwl.hartwell-labs.pl/pl/install/
+markdown_twin: https://hwl.hartwell-labs.pl/pl/install.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
@@ -345,7 +913,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `EN` → `https://hwl.hartwell-labs.pl/install/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Instalacja_
    - H1: _Netinstall w konsoli, bez klikania w ciemno._ (krój 44–68px, `letter-spacing: -.02em`)
@@ -382,13 +950,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ---
 ---
 title: "Linie HWL OS — FOAL, Gaming, Office, Cybersecurity"
-url: https://hwl.hartwell-labs.pl/lines/
-canonical: https://hwl.hartwell-labs.pl/lines/
+url: https://hwl.hartwell-labs.pl/pl/lines/
+canonical: https://hwl.hartwell-labs.pl/pl/lines/
 lang: pl
 page_type: catalog
 description: "Cztery linie HWL OS na wspólnym fundamencie: FOAL (codzienny, LTS), Gaming (zen, Steam, Wine, gamescope), Office (dokumenty, druk, OnlyOffice) i Cybersecurity (ofensywa, audyt, sieć)."
-source_html: https://hwl.hartwell-labs.pl/lines/
-markdown_twin: https://hwl.hartwell-labs.pl/lines.md
+source_html: https://hwl.hartwell-labs.pl/pl/lines/
+markdown_twin: https://hwl.hartwell-labs.pl/pl/lines.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
@@ -534,7 +1102,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `EN` → `https://hwl.hartwell-labs.pl/lines/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Linie_
    - H1: _Cztery zestawy paczek, jeden wygląd i jedne skróty._ (krój 44–68px, `letter-spacing: -.02em`)
@@ -573,13 +1141,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ---
 ---
 title: "Repozytorium [hwl] — paczki i klucz PGP"
-url: https://hwl.hartwell-labs.pl/repo/
-canonical: https://hwl.hartwell-labs.pl/repo/
+url: https://hwl.hartwell-labs.pl/pl/repo/
+canonical: https://hwl.hartwell-labs.pl/pl/repo/
 lang: pl
 page_type: documentation
 description: "Jak dodać podpisane repozytorium [hwl] do Arch Linuksa: klucz PGP 913F6098, wpis w pacman.conf, lista paczek, OnlyOffice z wydania GitHub i weryfikacja podpisu bazy."
-source_html: https://hwl.hartwell-labs.pl/repo/
-markdown_twin: https://hwl.hartwell-labs.pl/repo.md
+source_html: https://hwl.hartwell-labs.pl/pl/repo/
+markdown_twin: https://hwl.hartwell-labs.pl/pl/repo.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
@@ -724,7 +1292,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `EN` → `https://hwl.hartwell-labs.pl/repo/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Repozytorium_
    - H1: _Nasze paczki, pod naszym kluczem._ (krój 44–68px, `letter-spacing: -.02em`)
@@ -764,13 +1332,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ---
 ---
 title: "Status HWL OS 0.1.0 — co działa, co jest w planie"
-url: https://hwl.hartwell-labs.pl/status/
-canonical: https://hwl.hartwell-labs.pl/status/
+url: https://hwl.hartwell-labs.pl/pl/status/
+canonical: https://hwl.hartwell-labs.pl/pl/status/
 lang: pl
 page_type: report
 description: "Rzetelny status HWL OS 0.1.0: co jest zbudowane i sprawdzone, czego nie testowano (instalacja na dysk, loader z firmware, LUKS), oraz kolejność następnych kroków."
-source_html: https://hwl.hartwell-labs.pl/status/
-markdown_twin: https://hwl.hartwell-labs.pl/status.md
+source_html: https://hwl.hartwell-labs.pl/pl/status/
+markdown_twin: https://hwl.hartwell-labs.pl/pl/status.md
 last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
@@ -890,7 +1458,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/pl/`, `Instalacja` → `https://hwl.hartwell-labs.pl/pl/install/`, `Repozytorium` → `https://hwl.hartwell-labs.pl/pl/repo/`, `Linie` → `https://hwl.hartwell-labs.pl/pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `EN` → `https://hwl.hartwell-labs.pl/status/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Status · 11 grudnia 2026_
    - H1: _Wersja 0.1.0. Wczesna i mówi o tym głośno._ (krój 44–68px, `letter-spacing: -.02em`)
@@ -907,6 +1475,358 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - Kicker: _Źródła prawdy_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: tekst (3 akapitów)
 7. **Footer** — tło `--bg-subtle`, kolumny: Projekt, Zasoby, Dla maszyn, Firma (15 linków), na dobie fine-print z licencją i krajem.
+
+### 4. Interactive elements
+
+- 5 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
+- Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
+- `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.
+
+### 5. Metadata for AI consumers
+
+- `<title>`, `<meta name="description">`, `<link rel="canonical">` — patrz frontmatter.
+- Na stronie jest JSON-LD (`application/ld+json`) z typem `Organization` / `WebSite` / `SoftwareApplication`.
+- Strona jest dostępna również jako ten plik `.md` oraz w `/llms-full.txt`.
+
+
+
+---
+---
+title: "The [hwl] repository — packages and PGP key"
+url: https://hwl.hartwell-labs.pl/repo/
+canonical: https://hwl.hartwell-labs.pl/repo/
+lang: en
+page_type: documentation
+description: "How to add the signed [hwl] repository to Arch Linux: PGP key 913F6098, pacman.conf entry, package list, OnlyOffice from the GitHub release and manual signature verification."
+source_html: https://hwl.hartwell-labs.pl/repo/
+markdown_twin: https://hwl.hartwell-labs.pl/repo.md
+last_generated: 2026-12-11
+generator: tools/build-ai-pages.py
+---
+
+# The [hwl] repository — packages and PGP key
+
+> Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
+> Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
+
+---
+
+## Page content
+
+*Repository*
+
+# Our packages, under our key.
+
+The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required — not optional.
+
+## Adding the repository
+
+*Setup*
+
+Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database — and rightly so.
+
+```console
+sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
+```
+
+```console
+sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
+```
+
+```
+# /etc/pacman.conf [hwl] SigLevel = Required DatabaseOptional Server = https://hwl.hartwell-labs.pl/$arch
+```
+
+```console
+sudo pacman -Sy
+```
+
+## Four packages in the repository
+
+*Contents*
+
+Deliberately few. Every package here is something Arch does not provide and the HWL OS lines need.
+
+| Package | Version | Purpose |
+|---|---|---|
+| hwl-keyring | 2026.12.10 | Repository PGP key in /usr/share/pacman/keyrings |
+| hwl-mirrorlist | 1-1 | Arch mirrors plus the HWL configuration convention |
+| hwl-installer | 0.1.0 | Netinstall installer in Rust (ratatui), 34 steps |
+| talus-monitor | 0.8.6 | Talus system monitor |
+
+## OnlyOffice outside the repository
+
+*Exception*
+
+The onlyoffice-bin package is 368 MB, over the 100 MB per-file limit of a git repository. It ships as a release asset instead — one command, no compiling and no AUR.
+
+```console
+sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst
+```
+
+Why not AUR.
+ OnlyOffice is not in the Arch repositories. AUR is
+      disabled on production systems, so we build the package from the official
+      
+.deb
+ and sign it ourselves.
+    
+
+## How to check it is really us
+
+*Trust*
+
+The database and its signature sit next to each other; the signature comes from the key in hwl-keyring. You can verify it by hand, without pacman.
+
+```console
+curl -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz -O https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz.sig
+```
+
+```console
+gpg --verify hwl.db.tar.gz.sig hwl.db.tar.gz
+```
+
+Expected result: Good signature from "HWL OS Repository Signing <dev@hartwell-labs.pl>".
+
+Armored public key: /hwl-os.gpg.
+
+## Built in CI, published under the key
+
+*How it is maintained*
+
+The repo.yml workflow builds packages from the PKGBUILDs in an Arch container on every push that touches hwl-pkgs/. Publishing to gh-pages is conditional and clones the branch, so it never wipes the site or the CNAME.
+
+| Stage | Behaviour |
+|---|---|
+| Build | Always. Packages are attached to the run as an artifact. |
+| Signing | Only with the HWL_REPO_GPG_PASS secret — the key has a passphrase. |
+| Publish | Clone gh-pages, add packages, repo-add --sign, push. |
+
+---
+## Visual specification
+
+> Everything below is derived from the live `assets/site.css` and the page DOM. If you regenerate this file (or restyle the site) it stays in sync.
+
+### 1. Palette (CSS custom properties, `assets/site.css` → `:root`)
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#ffffff` | tło strony |
+| `--bg-subtle` | `#f8fafc` | tło pasków (stats, footer, kod inline) |
+| `--border` | `#e2e8f0` | obramowania 1px |
+| `--border-strong` | `#cbd5e1` | obramowania wzmocnione |
+| `--txt` | `#0f172a` | tekst główny |
+| `--txt-2` | `#475569` | tekst drugorzędny (nav, opisy) |
+| `--txt-3` | `#64748b` | tekst trzeciorzędny (kicker, stopka) |
+| `--accent` | `#4f46e5` | akcent / CTA / hover |
+| `--accent-hover` | `#4338ca` | akcent po najechaniu |
+| `--accent-soft` | `#eef2ff` | tło akcentowe (blockquote) |
+| `--green` | `#059669` | stan OK / pozytywny |
+| `--green-soft` | `#ecfdf5` | tło stanu OK |
+| `--red` | `#dc2626` | błąd / zagrożenie |
+| `--red-soft` | `#fef2f2` | tło błędu |
+| `--amber` | `#d97706` | ostrzeżenie |
+| `--amber-soft` | `#fffbeb` | tło ostrzeżenia |
+
+Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stronie deklaruje `#0a0e14` (ciemny) i jest niespójne z faktycznym, jasnym CSS-em — przy renderowaniu miej na uwadze, że jasny to stan poprawny.
+
+### 2. Typography and layout
+
+- Body: **Inter** (400/500/600/700), 16px, `line-height: 1.65`, kolor `--txt`.
+- Kod inline i bloki: **JetBrains Mono** (400/600).
+- Oba kroje z Google Fonts, z `preconnect` do `fonts.googleapis.com` i `fonts.gstatic.com`.
+- `.container`: `max-width: 1100px`, wycentrowany, padding 24px po bokach.
+- Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
+- Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
+- Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+
+### 3. Page structure (in document order)
+
+1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/repo/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Repository_
+   - H1: _Our packages, under our key._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verifi_
+3. **Sekcja `#add`** — *Adding the repository*
+   - Kicker: _Setup_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+4. **Sekcja `#packages`** — *Four packages in the repository*
+   - Kicker: _Contents_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+5. **Sekcja `#onlyoffice`** — *OnlyOffice outside the repository*
+   - Kicker: _Exception_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+6. **Sekcja `#verify`** — *How to check it is really us*
+   - Kicker: _Trust_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 2 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
+7. **Sekcja `#ci`** — *Built in CI, published under the key*
+   - Kicker: _How it is maintained_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+8. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
+
+### 4. Interactive elements
+
+- 6 przycisków **COPY** (`assets/site.js` → `navigator.clipboard.writeText`, tekst zmienia się na *COPIED* na 1400 ms). Każdy trzyma komendę w atrybucie `data-code`.
+- 3 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
+- Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
+- `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.
+
+### 5. Metadata for AI consumers
+
+- `<title>`, `<meta name="description">`, `<link rel="canonical">` — patrz frontmatter.
+- Na stronie jest JSON-LD (`application/ld+json`) z typem `Organization` / `WebSite` / `SoftwareApplication`.
+- Strona jest dostępna również jako ten plik `.md` oraz w `/llms-full.txt`.
+
+
+
+---
+---
+title: "HWL OS 0.1.0 status — what works, what is planned"
+url: https://hwl.hartwell-labs.pl/status/
+canonical: https://hwl.hartwell-labs.pl/status/
+lang: en
+page_type: report
+description: "An honest status of HWL OS 0.1.0: what is built and verified, what has not been tested (install to disk, firmware loader, LUKS) and the order of the next steps."
+source_html: https://hwl.hartwell-labs.pl/status/
+markdown_twin: https://hwl.hartwell-labs.pl/status.md
+last_generated: 2026-12-11
+generator: tools/build-ai-pages.py
+---
+
+# HWL OS 0.1.0 status — what works, what is planned
+
+> Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
+> Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
+
+---
+
+## Page content
+
+*Status · 11 December 2026*
+
+# Version 0.1.0. Early, and it says so out loud.
+
+Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description.
+
+## Works and has been checked
+
+*Verified*
+
+| Component | Evidence |
+|---|---|
+| ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root — fixed. |
+| Repository signed | gpg --verify of the database: Good signature; pacman -Sy with SigLevel = Required DatabaseOptional on a fresh keyring lists four packages. |
+| Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, sddm, NetworkManager, PRETTY_NAME with the line name. |
+| Installer | Compiles without warnings; --list on real hardware shows only the disk without a system; --dry-run produces 34 steps with correct partition names for every line. |
+| CI | The workflow builds packages in an Arch container and passes green. |
+
+## What has not happened yet
+
+*Untested*
+
+Each of these needs hardware or a decision we did not make on our own.
+
+| Missing | Why |
+|---|---|
+| Install to disk | Requires a spare disk to wipe. The installer was only verified in plan mode. |
+| Boot via firmware loader | QEMU booted with -kernel; syslinux and systemd-boot were not used on real firmware. |
+| NetworkManager in live | There was no network in QEMU; the service start waited for a timeout. |
+| TUI and rice appearance | No real TTY or Wayland in the build session — nobody has seen it on a screen. |
+| LUKS and dual-boot | Not implemented. |
+
+## Order of the next steps
+
+*Plan*
+
+now
+Install to a separate disk
+— the first full netinstall run and a systemd-boot boot on real firmware.
+next
+Rebuild the line images
+— with the 
+[hwl]
+ section enabled, so Talus and our packages are there from the start.
+next
+LUKS and dual-boot
+— installer options, not default behaviour.
+next
+NVIDIA 580xx and Heroic
+— packages to build and publish in 
+[hwl]
+.
+later
+Language and keyboard selection
+— currently fixed to 
+pl_PL.UTF-8
+ and 
+Europe/Warsaw
+.
+
+## Where to check for yourself
+
+*Sources of truth*
+
+---
+## Visual specification
+
+> Everything below is derived from the live `assets/site.css` and the page DOM. If you regenerate this file (or restyle the site) it stays in sync.
+
+### 1. Palette (CSS custom properties, `assets/site.css` → `:root`)
+
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#ffffff` | tło strony |
+| `--bg-subtle` | `#f8fafc` | tło pasków (stats, footer, kod inline) |
+| `--border` | `#e2e8f0` | obramowania 1px |
+| `--border-strong` | `#cbd5e1` | obramowania wzmocnione |
+| `--txt` | `#0f172a` | tekst główny |
+| `--txt-2` | `#475569` | tekst drugorzędny (nav, opisy) |
+| `--txt-3` | `#64748b` | tekst trzeciorzędny (kicker, stopka) |
+| `--accent` | `#4f46e5` | akcent / CTA / hover |
+| `--accent-hover` | `#4338ca` | akcent po najechaniu |
+| `--accent-soft` | `#eef2ff` | tło akcentowe (blockquote) |
+| `--green` | `#059669` | stan OK / pozytywny |
+| `--green-soft` | `#ecfdf5` | tło stanu OK |
+| `--red` | `#dc2626` | błąd / zagrożenie |
+| `--red-soft` | `#fef2f2` | tło błędu |
+| `--amber` | `#d97706` | ostrzeżenie |
+| `--amber-soft` | `#fffbeb` | tło ostrzeżenia |
+
+Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stronie deklaruje `#0a0e14` (ciemny) i jest niespójne z faktycznym, jasnym CSS-em — przy renderowaniu miej na uwadze, że jasny to stan poprawny.
+
+### 2. Typography and layout
+
+- Body: **Inter** (400/500/600/700), 16px, `line-height: 1.65`, kolor `--txt`.
+- Kod inline i bloki: **JetBrains Mono** (400/600).
+- Oba kroje z Google Fonts, z `preconnect` do `fonts.googleapis.com` i `fonts.gstatic.com`.
+- `.container`: `max-width: 1100px`, wycentrowany, padding 24px po bokach.
+- Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
+- Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
+- Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+
+### 3. Page structure (in document order)
+
+1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
+   - Elementy: `HWL OS` → `https://hwl.hartwell-labs.pl/`, `Install` → `https://hwl.hartwell-labs.pl/install/`, `Repository` → `https://hwl.hartwell-labs.pl/repo/`, `Lines` → `https://hwl.hartwell-labs.pl/lines/`, `Status` → `https://hwl.hartwell-labs.pl/status/`, `Hartwell Labs ↗` → `https://hartwell-labs.pl`, `PL` → `https://hwl.hartwell-labs.pl/pl/status/`, `GitHub ↗` → `https://github.com/BartoszOsiej/hwl`
+2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
+   - Eyebrow (kicker, `--txt-3`, wersaliki): _Status · 11 December 2026_
+   - H1: _Version 0.1.0. Early, and it says so out loud._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description._
+3. **Sekcja `#verified`** — *Works and has been checked*
+   - Kicker: _Verified_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel
+4. **Sekcja `#untested`** — *What has not happened yet*
+   - Kicker: _Untested_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: 1 tabel; tekst (1 akapitów)
+5. **Sekcja `#plan`** — *Order of the next steps*
+   - Kicker: _Plan_ (11–12px, wersaliki, `--txt-3`)
+6. **Sekcja `#sources`** — *Where to check for yourself*
+   - Kicker: _Sources of truth_ (11–12px, wersaliki, `--txt-3`)
+   - Zawartość: tekst (3 akapitów)
+7. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 

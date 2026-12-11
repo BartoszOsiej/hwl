@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>Status HWL OS 0.1.0 — co działa, co jest w planie</title>
-<meta name="description" content="Rzetelny status HWL OS 0.1.0: co jest zbudowane i sprawdzone, czego nie testowano (instalacja na dysk, loader z firmware, LUKS), oraz kolejność następnych kroków." />
+<title>HWL OS 0.1.0 status — what works, what is planned</title>
+<meta name="description" content="An honest status of HWL OS 0.1.0: what is built and verified, what has not been tested (install to disk, firmware loader, LUKS) and the order of the next steps." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/status/" />
+<link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/status/" />
+<link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/status/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="Status HWL OS 0.1.0" />
+<meta property="og:title" content="HWL OS 0.1.0 status" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/status/" />
 <meta name="theme-color" content="#0a0e14" />
@@ -29,57 +31,58 @@
       HWL&nbsp;OS
     </a>
     <nav class="main">
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/" aria-current="page">Status</a>
       <a href="https://hartwell-labs.pl">Hartwell Labs ↗</a>
     </nav>
+    <a href="/pl/status/" lang="pl" style="margin-right:14px; color:var(--txt-2); font-size:14px;">PL</a>
     <a class="header-cta" href="https://github.com/BartoszOsiej/hwl">GitHub ↗</a>
   </div>
 </header>
 
 <div class="container hero" style="padding-bottom:36px;">
-  <div class="eyebrow">Status · 11 grudnia 2026</div>
-  <h1>Wersja 0.1.0. <span class="dim">Wczesna i mówi o tym głośno.</span></h1>
-  <p class="lede">Poniżej jest to, co faktycznie zostało uruchomione i sprawdzone —
-     oraz to, czego nikt jeszcze nie testował. Bez „production ready” w opisie.</p>
+  <div class="eyebrow">Status · 11 December 2026</div>
+  <h1>Version 0.1.0. <span class="dim">Early, and it says so out loud.</span></h1>
+  <p class="lede">Below is what has actually been run and verified — and what nobody has
+     tested yet. No “production ready” in the description.</p>
 </div>
 
-<section id="sprawdzone">
+<section id="verified">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Sprawdzone</div>
-      <h2>Działa i zostało zweryfikowane</h2>
+      <div class="kicker">Verified</div>
+      <h2>Works and has been checked</h2>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Element</th><th>Dowód</th></tr>
-        <tr><td>ISO bootuje</td><td>QEMU dochodzi do „Welcome to HWL OS 0.1.0 (LIVE)”, montuje <code>/dev/sr0</code> i squashfs. Wcześniej był realny błąd: brak hooka <code>archiso</code> w initramfs dawał <code>Failed to start Switch Root</code> — naprawiony.</td></tr>
-        <tr><td>Repo podpisane</td><td><code>gpg --verify</code> bazy: <code>Good signature</code>; <code>pacman -Sy</code> z <code>SigLevel = Required DatabaseOptional</code> na świeżym keyringu listuje cztery paczki.</td></tr>
-        <tr><td>Obrazy linii</td><td>Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto <code>hwl</code> uid 1000, sddm, NetworkManager, <code>PRETTY_NAME</code> z nazwą linii.</td></tr>
-        <tr><td>Instalator</td><td>Kompiluje się bez ostrzeżeń; <code>--list</code> na realnym sprzęcie pokazuje tylko dysk bez systemu; <code>--dry-run</code> daje 34 kroki z poprawnymi nazwami partycji dla wszystkich linii.</td></tr>
-        <tr><td>CI</td><td>Workflow buduje paczki w kontenerze Archa i przechodzi na zielono.</td></tr>
+        <tr><th>Component</th><th>Evidence</th></tr>
+        <tr><td>ISO boots</td><td>QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts <code>/dev/sr0</code> and squashfs. There was a real bug before: a missing <code>archiso</code> hook in the initramfs caused <code>Failed to start Switch Root</code> — fixed.</td></tr>
+        <tr><td>Repository signed</td><td><code>gpg --verify</code> of the database: <code>Good signature</code>; <code>pacman -Sy</code> with <code>SigLevel = Required DatabaseOptional</code> on a fresh keyring lists four packages.</td></tr>
+        <tr><td>Line images</td><td>Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user <code>hwl</code> uid 1000, sddm, NetworkManager, <code>PRETTY_NAME</code> with the line name.</td></tr>
+        <tr><td>Installer</td><td>Compiles without warnings; <code>--list</code> on real hardware shows only the disk without a system; <code>--dry-run</code> produces 34 steps with correct partition names for every line.</td></tr>
+        <tr><td>CI</td><td>The workflow builds packages in an Arch container and passes green.</td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<section id="niesprawdzone">
+<section id="untested">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Niesprawdzone</div>
-      <h2>Czego jeszcze nie było</h2>
-      <p>Każda z tych rzeczy wymaga sprzętu albo decyzji, której nie podjęliśmy sami.</p>
+      <div class="kicker">Untested</div>
+      <h2>What has not happened yet</h2>
+      <p>Each of these needs hardware or a decision we did not make on our own.</p>
     </div>
     <div class="table-wrap">
       <table class="policy">
-        <tr><th>Brak</th><th>Dlaczego</th></tr>
-        <tr><td>Instalacja na dysk</td><td>Wymaga osobnego dysku do skasowania. Instalator sprawdzony tylko w trybie planu.</td></tr>
-        <tr><td>Boot przez loader z firmware</td><td>QEMU bootował przez <code>-kernel</code>; syslinux i systemd-boot nie zostały użyte na realnym firmware.</td></tr>
-        <tr><td>NetworkManager w live</td><td>W QEMU nie było sieci; start usługi czekał do timeoutu.</td></tr>
-        <tr><td>Wygląd TUI i rice'a</td><td>Brak prawdziwego TTY i Waylanda w sesji budowania — nikt tego nie oglądał na ekranie.</td></tr>
-        <tr><td>LUKS i dual-boot</td><td>Nie zaimplementowane.</td></tr>
+        <tr><th>Missing</th><th>Why</th></tr>
+        <tr><td>Install to disk</td><td>Requires a spare disk to wipe. The installer was only verified in plan mode.</td></tr>
+        <tr><td>Boot via firmware loader</td><td>QEMU booted with <code>-kernel</code>; syslinux and systemd-boot were not used on real firmware.</td></tr>
+        <tr><td>NetworkManager in live</td><td>There was no network in QEMU; the service start waited for a timeout.</td></tr>
+        <tr><td>TUI and rice appearance</td><td>No real TTY or Wayland in the build session — nobody has seen it on a screen.</td></tr>
+        <tr><td>LUKS and dual-boot</td><td>Not implemented.</td></tr>
       </table>
     </div>
   </div>
@@ -89,36 +92,36 @@
   <div class="container">
     <div class="section-head">
       <div class="kicker">Plan</div>
-      <h2>Kolejność następnych kroków</h2>
+      <h2>Order of the next steps</h2>
     </div>
     <div class="tl">
-      <div class="tl-item"><div class="d">teraz</div><div class="w"><b>Instalacja na osobnym dysku</b> <span>— pierwszy pełny przebieg netinstall i boot z systemd-boot na realnym firmware.</span></div></div>
-      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>Przebudowa obrazów linii</b> <span>— z włączoną sekcją <code>[hwl]</code>, żeby Talus i nasze paczki były w systemie od razu.</span></div></div>
-      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>LUKS i dual-boot</b> <span>— opcje instalatora, nie domyślne zachowanie.</span></div></div>
-      <div class="tl-item"><div class="d">dalej</div><div class="w"><b>NVIDIA 580xx i Heroic</b> <span>— paczki do zbudowania i opublikowania w <code>[hwl]</code>.</span></div></div>
-      <div class="tl-item"><div class="d">później</div><div class="w"><b>Wybór języka i klawiatury</b> <span>— na razie stałe <code>pl_PL.UTF-8</code> i <code>Europe/Warsaw</code>.</span></div></div>
+      <div class="tl-item"><div class="d">now</div><div class="w"><b>Install to a separate disk</b> <span>— the first full netinstall run and a systemd-boot boot on real firmware.</span></div></div>
+      <div class="tl-item"><div class="d">next</div><div class="w"><b>Rebuild the line images</b> <span>— with the <code>[hwl]</code> section enabled, so Talus and our packages are there from the start.</span></div></div>
+      <div class="tl-item"><div class="d">next</div><div class="w"><b>LUKS and dual-boot</b> <span>— installer options, not default behaviour.</span></div></div>
+      <div class="tl-item"><div class="d">next</div><div class="w"><b>NVIDIA 580xx and Heroic</b> <span>— packages to build and publish in <code>[hwl]</code>.</span></div></div>
+      <div class="tl-item"><div class="d">later</div><div class="w"><b>Language and keyboard selection</b> <span>— currently fixed to <code>pl_PL.UTF-8</code> and <code>Europe/Warsaw</code>.</span></div></div>
     </div>
   </div>
 </section>
 
-<section id="zrodla">
+<section id="sources">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Źródła prawdy</div>
-      <h2>Gdzie sprawdzić samemu</h2>
+      <div class="kicker">Sources of truth</div>
+      <h2>Where to check for yourself</h2>
     </div>
     <div class="prod-grid">
       <a class="prod" href="https://github.com/BartoszOsiej/hwl">
-        <div class="row"><h4>Repozytorium</h4><span class="lang">git</span></div>
-        <p>Cztery linie mkosi, instalator, profil archiso, paczki. Historia commitów pokazuje, co i kiedy zostało naprawione.</p>
+        <div class="row"><h4>Repository</h4><span class="lang">git</span></div>
+        <p>Four mkosi lines, the installer, the archiso profile, the packages. The commit history shows what was fixed and when.</p>
       </a>
       <a class="prod" href="https://github.com/BartoszOsiej/hwl/releases">
-        <div class="row"><h4>Wydania</h4><span class="lang">ISO</span></div>
-        <p>ISO 0.1.0 (984 MB) i OnlyOffice 10.0.0 — jedyne rzeczy rozprowadzane poza repozytorium paczek.</p>
+        <div class="row"><h4>Releases</h4><span class="lang">ISO</span></div>
+        <p>ISO 0.1.0 (984 MB) and OnlyOffice 10.0.0 — the only things distributed outside the package repository.</p>
       </a>
       <a class="prod" href="/x86_64/hwl.db.tar.gz">
-        <div class="row"><h4>Baza repo</h4><span class="lang">db</span></div>
-        <p>To, co widzi pacman. Podpis obok: <code>hwl.db.tar.gz.sig</code>.</p>
+        <div class="row"><h4>Repository database</h4><span class="lang">db</span></div>
+        <p>What pacman sees. The signature sits next to it: <code>hwl.db.tar.gz.sig</code>.</p>
       </a>
     </div>
   </div>
@@ -131,39 +134,39 @@
         <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         HWL&nbsp;OS
       </div>
-      <p class="about">Dystrybucja Arch Linuksa rozwijana w Hartwell Labs. Cztery linie,
-         netinstall, własne podpisane repozytorium paczek.</p>
+      <p class="about">An Arch Linux distribution developed at Hartwell Labs. Four lines,
+         netinstall, our own signed package repository.</p>
     </div>
     <div>
-      <h5>Projekt</h5>
-      <a href="/install/">Instalacja</a>
-      <a href="/repo/">Repozytorium</a>
-      <a href="/lines/">Linie</a>
+      <h5>Project</h5>
+      <a href="/install/">Install</a>
+      <a href="/repo/">Repository</a>
+      <a href="/lines/">Lines</a>
       <a href="/status/">Status</a>
     </div>
     <div>
-      <h5>Zasoby</h5>
+      <h5>Resources</h5>
       <a href="https://github.com/BartoszOsiej/hwl">GitHub</a>
-      <a href="https://github.com/BartoszOsiej/hwl/releases">Wydania</a>
-      <a href="/x86_64/hwl.db.tar.gz">Baza repo</a>
-      <a href="/hwl-os.gpg">Klucz publiczny</a>
+      <a href="https://github.com/BartoszOsiej/hwl/releases">Releases</a>
+      <a href="/x86_64/hwl.db.tar.gz">Repository database</a>
+      <a href="/hwl-os.gpg">Public key</a>
     </div>
     <div>
-      <h5>Dla maszyn</h5>
+      <h5>For machines</h5>
       <a href="/llms.txt">llms.txt</a>
       <a href="/llms-full.txt">llms-full.txt</a>
       <a href="/index.md">index.md</a>
       <a href="/install.md">install.md</a>
     </div>
     <div>
-      <h5>Firma</h5>
+      <h5>Company</h5>
       <a href="https://hartwell-labs.pl">hartwell-labs.pl</a>
-      <a href="https://hartwell-labs.pl/security">Bezpieczeństwo</a>
+      <a href="https://wiki.hartwell-labs.pl">Documentation</a>
       <a href="mailto:dev@hartwell-labs.pl">dev@hartwell-labs.pl</a>
     </div>
   </div>
   <div class="container f-fine">
-    <span>© 2026 Hartwell Labs. Kod otwarty; ISO i paczki wydawane przez Hartwell Labs.</span>
+    <span>© 2026 Hartwell Labs. Source is open; ISO and packages are published by Hartwell Labs.</span>
     <span>Szczecin, Poland</span>
   </div>
 </footer>
