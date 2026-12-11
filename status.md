@@ -1,5 +1,5 @@
 ---
-title: "HWL OS 0.1.0 status — what works, what is planned"
+title: "HWL OS 0.1.0 status: what works, what is planned"
 url: https://hwl.hartwell-labs.pl/status/
 canonical: https://hwl.hartwell-labs.pl/status/
 lang: en
@@ -11,7 +11,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS 0.1.0 status — what works, what is planned
+# HWL OS 0.1.0 status: what works, what is planned
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -24,7 +24,7 @@ generator: tools/build-ai-pages.py
 
 # Version 0.1.0. Early, and it says so out loud.
 
-Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description.
+Below is what has actually been run and verified, and what nobody has tested yet. No production-ready claims in the description.
 
 ## Works and has been checked
 
@@ -32,7 +32,7 @@ Below is what has actually been run and verified — and what nobody has tested 
 
 | Component | Evidence |
 |---|---|
-| ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root — fixed. |
+| ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root; now fixed. |
 | Repository signed | gpg --verify of the database: Good signature; pacman -Sy with SigLevel = Required DatabaseOptional on a fresh keyring lists four packages. |
 | Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, sddm, NetworkManager, PRETTY_NAME with the line name. |
 | Installer | Compiles without warnings; --list on real hardware shows only the disk without a system; --dry-run produces 34 steps with correct partition names for every line. |
@@ -47,9 +47,9 @@ Each of these needs hardware or a decision we did not make on our own.
 | Missing | Why |
 |---|---|
 | Install to disk | Requires a spare disk to wipe. The installer was only verified in plan mode. |
-| Boot via firmware loader | QEMU booted with -kernel; syslinux and systemd-boot were not used on real firmware. |
+| Boot via firmware loader | QEMU booted with -kernel; syslinux and systemd-boot were not tested on real firmware. |
 | NetworkManager in live | There was no network in QEMU; the service start waited for a timeout. |
-| TUI and rice appearance | No real TTY or Wayland in the build session — nobody has seen it on a screen. |
+| TUI and rice appearance | No real TTY or Wayland in the build session, so nobody has seen it on a screen. |
 | LUKS and dual-boot | Not implemented. |
 
 ## Order of the next steps
@@ -130,7 +130,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Status · 11 December 2026_
    - H1: _Version 0.1.0. Early, and it says so out loud._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description._
+   - Lede (`--txt-2`, ~19px): _Below is what has actually been run and verified, and what nobody has tested yet. No production-ready claims in the description._
 3. **Sekcja `#verified`** — *Works and has been checked*
    - Kicker: _Verified_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel

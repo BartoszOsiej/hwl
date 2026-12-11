@@ -38,26 +38,26 @@ Tooling and configuration: MIT. Third-party packages keep their own licences.
 
 ### Site
 
-- [HWL OS — an Arch-based distribution in four lines](https://hwl.hartwell-labs.pl/): Four systems, one signed foundation.
+- [HWL OS: an Arch-based distribution in four lines](https://hwl.hartwell-labs.pl/): Four systems, one signed foundation.
   - markdown: `https://hwl.hartwell-labs.pl/index.md`
 
 ### Catalog
 
-- [HWL OS lines — FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines/): Four package sets, one look and one set of keybindings.
+- [HWL OS lines: FOAL, Gaming, Office, Cybersecurity](https://hwl.hartwell-labs.pl/lines/): Four package sets, one look and one set of keybindings.
   - markdown: `https://hwl.hartwell-labs.pl/lines.md`
 
 ### Documentation
 
-- [The [hwl] repository — packages and PGP key](https://hwl.hartwell-labs.pl/repo/): Our packages, under our key.
+- [The [hwl] repository: packages and PGP key](https://hwl.hartwell-labs.pl/repo/): Our packages, under our key.
   - markdown: `https://hwl.hartwell-labs.pl/repo.md`
 
 ### Guides
 
-- [Installing HWL OS — netinstall in a TUI](https://hwl.hartwell-labs.pl/install/): Netinstall in a console, not clicking in the dark.
+- [Installing HWL OS: netinstall in a TUI](https://hwl.hartwell-labs.pl/install/): Netinstall in a console, not clicking in the dark.
   - markdown: `https://hwl.hartwell-labs.pl/install.md`
 
 ### Reports
 
-- [HWL OS 0.1.0 status — what works, what is planned](https://hwl.hartwell-labs.pl/status/): Version 0.1.0. Early, and it says so out loud.
+- [HWL OS 0.1.0 status: what works, what is planned](https://hwl.hartwell-labs.pl/status/): Version 0.1.0. Early, and it says so out loud.
   - markdown: `https://hwl.hartwell-labs.pl/status.md`
 

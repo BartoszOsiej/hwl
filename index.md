@@ -1,5 +1,5 @@
 ---
-title: "HWL OS — an Arch-based distribution in four lines"
+title: "HWL OS: an Arch-based distribution in four lines"
 url: https://hwl.hartwell-labs.pl/
 canonical: https://hwl.hartwell-labs.pl/
 lang: en
@@ -11,7 +11,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS — an Arch-based distribution in four lines
+# HWL OS: an Arch-based distribution in four lines
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -31,7 +31,7 @@ HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the def
 | Value | Label |
 |---|---|
 | **4** | lines: FOAL, Gaming, Office, Cyber |
-| **984 MB** | netinstall ISO, BIOS + UEFI |
+| **984 MiB** | netinstall ISO, BIOS + UEFI |
 | **34** | installer steps, previewed first |
 | **0** | AUR packages in production |
 
@@ -45,15 +45,15 @@ Every line is a different package set on a shared configuration core: Hyprland, 
 
 *How it works*
 
-The ISO is 984 MB because it does not carry a system inside — it carries an installer and a kernel. The system is built on your disk from Arch packages plus our repository.
+The ISO is 984 MiB because it does not carry a system inside; it carries an installer and a kernel. The system is built on your disk from Arch packages plus our repository.
 
 #### 1. Boot the ISO
 
-BIOS and UEFI, kernel with microcode, live console. No GUI — 984 MB is not the place for a second desktop that disappears in a minute anyway.
+BIOS and UEFI, kernel with microcode, live console. No GUI: 984 MiB leaves no room for a second desktop that disappears in a minute anyway.
 
 #### 2. TUI installer
 
-GPT: 512 MB EFI plus btrfs with @, @home, @snapshots subvolumes. Pacstrap, UUID-based fstab, systemd-boot, user hwl, services. You see every step before it runs.
+GPT: 512 MiB EFI plus btrfs with @, @home, @snapshots subvolumes. Pacstrap, UUID-based fstab, systemd-boot, user hwl, services. You see every step before it runs.
 
 #### 3. The [hwl] repository
 
@@ -63,7 +63,7 @@ Our packages come on top: keyring, mirrorlist, installer, Talus. The repository 
 
 *Repository*
 
-The [hwl] repository holds only what Arch does not ship. Everything else comes from the official mirrors — otherwise Pages would blow its limits.
+The [hwl] repository holds only what Arch does not ship. Everything else comes from the official mirrors; otherwise Pages would exceed its limits.
 
 ```console
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
@@ -81,11 +81,11 @@ We would rather say it plainly than pretend 0.1.0 is ready for everything.
 
 | Component | State | How it was checked |
 |---|---|---|
-| ISO boot | WORKS | QEMU up to “Welcome to HWL OS 0.1.0 (LIVE)”, mounting /dev/sr0 and squashfs |
+| ISO boot | WORKS | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and the squashfs image. |
 | Repository signature | WORKS | pacman -Sy with SigLevel = Required DatabaseOptional on a clean keyring |
-| Line images | BUILT | FOAL and Office mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME |
-| Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk |
-| Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux/systemd-boot were not exercised |
+| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME. |
+| Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk. |
+| Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux and systemd-boot were not tested. |
 
 #### The code is open, the ISO is public.
 
@@ -142,7 +142,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - przycisk drugorzędny: **How to install** → `https://hwl.hartwell-labs.pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — lines: FOAL, Gaming, Office, Cyber
-   - **984 MB** — netinstall ISO, BIOS + UEFI
+   - **984 MiB** — netinstall ISO, BIOS + UEFI
    - **34** — installer steps, previewed first
    - **0** — AUR packages in production
 4. **Sekcja `#lines`** — *Same foundation, different toolset.*

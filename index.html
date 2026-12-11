@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-<title>HWL OS — an Arch-based distribution in four lines</title>
+<title>HWL OS: an Arch-based distribution in four lines</title>
 <meta name="description" content="HWL OS is Hartwell Labs' Arch Linux distribution in four lines: FOAL, Gaming, Office and Cybersecurity. Netinstall installer, our own signed package repository, no AUR in production." />
 <link rel="canonical" href="https://hwl.hartwell-labs.pl/" />
 <link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/" />
 <link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/" />
 <link rel="alternate" hreflang="x-default" href="https://hwl.hartwell-labs.pl/" />
 <meta property="og:site_name" content="HWL OS" />
-<meta property="og:title" content="HWL OS — an Arch-based distribution in four lines" />
+<meta property="og:title" content="HWL OS: an Arch-based distribution in four lines" />
 <meta property="og:description" content="FOAL, Gaming, Office, Cybersecurity. Netinstall, our own signed [hwl] repository, no AUR in production." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hwl.hartwell-labs.pl/" />
@@ -71,7 +71,7 @@
 <div class="stats">
   <div class="container stats-in">
     <div class="stat"><div class="n">4</div><div class="l">lines: FOAL, Gaming, Office, Cyber</div></div>
-    <div class="stat"><div class="n">984 MB</div><div class="l">netinstall ISO, BIOS + UEFI</div></div>
+    <div class="stat"><div class="n">984 MiB</div><div class="l">netinstall ISO, BIOS + UEFI</div></div>
     <div class="stat"><div class="n">34</div><div class="l">installer steps, previewed first</div></div>
     <div class="stat"><div class="n">0</div><div class="l">AUR packages in production</div></div>
   </div>
@@ -89,7 +89,7 @@
     <div class="prod-grid">
       <a class="prod" href="/lines/#foal">
         <div class="row"><h4>FOAL</h4><span class="lang">linux-lts</span></div>
-        <p>An everyday system for 8 GB of RAM. Hyprland, without gaming or office ballast.
+        <p>An everyday system for 8 GB of RAM. Hyprland, without gaming or office bloat.
            LTS kernel, because stability here is a feature, not an option.</p>
       </a>
       <a class="prod" href="/lines/#gaming">
@@ -116,19 +116,19 @@
     <div class="section-head">
       <div class="kicker">How it works</div>
       <h2>Netinstall, not a disk image.</h2>
-      <p>The ISO is 984 MB because it does not carry a system inside — it carries an
+      <p>The ISO is 984 MiB because it does not carry a system inside; it carries an
          installer and a kernel. The system is built on your disk from Arch packages
          plus our repository.</p>
     </div>
     <div class="prod-grid">
       <div class="prod">
         <div class="row"><h4>1. Boot the ISO</h4></div>
-        <p>BIOS and UEFI, kernel with microcode, live console. No GUI — 984 MB is not the
-           place for a second desktop that disappears in a minute anyway.</p>
+        <p>BIOS and UEFI, kernel with microcode, live console. No GUI: 984 MiB leaves no room
+           for a second desktop that disappears in a minute anyway.</p>
       </div>
       <div class="prod">
         <div class="row"><h4>2. TUI installer</h4></div>
-        <p>GPT: 512 MB EFI plus btrfs with <code>@</code>, <code>@home</code>,
+        <p>GPT: 512 MiB EFI plus btrfs with <code>@</code>, <code>@home</code>,
            <code>@snapshots</code> subvolumes. Pacstrap, UUID-based fstab, systemd-boot,
            user <code>hwl</code>, services. You see every step before it runs.</p>
       </div>
@@ -147,7 +147,7 @@
       <div class="kicker">Repository</div>
       <h2>Our packages, a signed database, no trust on faith.</h2>
       <p>The <code>[hwl]</code> repository holds only what Arch does not ship. Everything
-         else comes from the official mirrors — otherwise Pages would blow its limits.</p>
+         else comes from the official mirrors; otherwise Pages would exceed its limits.</p>
     </div>
     <div class="cmd">
       <code>sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41</code>
@@ -171,11 +171,11 @@
     <div class="table-wrap">
       <table class="policy">
         <tr><th>Component</th><th>State</th><th>How it was checked</th></tr>
-        <tr><td>ISO boot</td><td><span class="badge ok">WORKS</span></td><td>QEMU up to “Welcome to HWL OS 0.1.0 (LIVE)”, mounting <code>/dev/sr0</code> and squashfs</td></tr>
+        <tr><td>ISO boot</td><td><span class="badge ok">WORKS</span></td><td>QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts <code>/dev/sr0</code> and the squashfs image.</td></tr>
         <tr><td>Repository signature</td><td><span class="badge ok">WORKS</span></td><td><code>pacman -Sy</code> with <code>SigLevel = Required DatabaseOptional</code> on a clean keyring</td></tr>
-        <tr><td>Line images</td><td><span class="badge ok">BUILT</span></td><td>FOAL and Office mounted and checked: user <code>hwl</code>, sddm, NetworkManager, <code>PRETTY_NAME</code></td></tr>
-        <tr><td>Install to disk</td><td><span class="badge warn">UNTESTED</span></td><td>Installer verified in <code>--dry-run</code>; a real install needs a spare disk</td></tr>
-        <tr><td>Boot via firmware loader</td><td><span class="badge warn">UNTESTED</span></td><td>QEMU booted with <code>-kernel</code>; syslinux/systemd-boot were not exercised</td></tr>
+        <tr><td>Line images</td><td><span class="badge ok">BUILT</span></td><td>FOAL and Office were mounted and checked: user <code>hwl</code>, sddm, NetworkManager, <code>PRETTY_NAME</code>.</td></tr>
+        <tr><td>Install to disk</td><td><span class="badge warn">UNTESTED</span></td><td>Installer verified in <code>--dry-run</code>; a real install needs a spare disk.</td></tr>
+        <tr><td>Boot via firmware loader</td><td><span class="badge warn">UNTESTED</span></td><td>QEMU booted with <code>-kernel</code>; syslinux and systemd-boot were not tested.</td></tr>
       </table>
     </div>
     <a class="btn btn-secondary" href="/status/" style="margin-top:16px;">Full status and roadmap</a>

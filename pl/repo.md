@@ -65,7 +65,7 @@ sudo pacman -Sy
 
 *Wyjątek*
 
-Paczka onlyoffice-bin waży 368 MB i przekracza limit 100 MB na pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja jednym poleceniem, bez kompilowania i bez AUR.
+Paczka onlyoffice-bin waży 368 MiB i przekracza limit 100 MiB na pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja jednym poleceniem, bez kompilowania i bez AUR.
 
 ```console
 sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst

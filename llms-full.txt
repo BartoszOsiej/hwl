@@ -4,7 +4,7 @@ Generated 2026-12-11 · 10 pages · index: https://hwl.hartwell-labs.pl/llms.txt
 
 ---
 ---
-title: "HWL OS — an Arch-based distribution in four lines"
+title: "HWL OS: an Arch-based distribution in four lines"
 url: https://hwl.hartwell-labs.pl/
 canonical: https://hwl.hartwell-labs.pl/
 lang: en
@@ -16,7 +16,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS — an Arch-based distribution in four lines
+# HWL OS: an Arch-based distribution in four lines
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -36,7 +36,7 @@ HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the def
 | Value | Label |
 |---|---|
 | **4** | lines: FOAL, Gaming, Office, Cyber |
-| **984 MB** | netinstall ISO, BIOS + UEFI |
+| **984 MiB** | netinstall ISO, BIOS + UEFI |
 | **34** | installer steps, previewed first |
 | **0** | AUR packages in production |
 
@@ -50,15 +50,15 @@ Every line is a different package set on a shared configuration core: Hyprland, 
 
 *How it works*
 
-The ISO is 984 MB because it does not carry a system inside — it carries an installer and a kernel. The system is built on your disk from Arch packages plus our repository.
+The ISO is 984 MiB because it does not carry a system inside; it carries an installer and a kernel. The system is built on your disk from Arch packages plus our repository.
 
 #### 1. Boot the ISO
 
-BIOS and UEFI, kernel with microcode, live console. No GUI — 984 MB is not the place for a second desktop that disappears in a minute anyway.
+BIOS and UEFI, kernel with microcode, live console. No GUI: 984 MiB leaves no room for a second desktop that disappears in a minute anyway.
 
 #### 2. TUI installer
 
-GPT: 512 MB EFI plus btrfs with @, @home, @snapshots subvolumes. Pacstrap, UUID-based fstab, systemd-boot, user hwl, services. You see every step before it runs.
+GPT: 512 MiB EFI plus btrfs with @, @home, @snapshots subvolumes. Pacstrap, UUID-based fstab, systemd-boot, user hwl, services. You see every step before it runs.
 
 #### 3. The [hwl] repository
 
@@ -68,7 +68,7 @@ Our packages come on top: keyring, mirrorlist, installer, Talus. The repository 
 
 *Repository*
 
-The [hwl] repository holds only what Arch does not ship. Everything else comes from the official mirrors — otherwise Pages would blow its limits.
+The [hwl] repository holds only what Arch does not ship. Everything else comes from the official mirrors; otherwise Pages would exceed its limits.
 
 ```console
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
@@ -86,11 +86,11 @@ We would rather say it plainly than pretend 0.1.0 is ready for everything.
 
 | Component | State | How it was checked |
 |---|---|---|
-| ISO boot | WORKS | QEMU up to “Welcome to HWL OS 0.1.0 (LIVE)”, mounting /dev/sr0 and squashfs |
+| ISO boot | WORKS | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and the squashfs image. |
 | Repository signature | WORKS | pacman -Sy with SigLevel = Required DatabaseOptional on a clean keyring |
-| Line images | BUILT | FOAL and Office mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME |
-| Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk |
-| Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux/systemd-boot were not exercised |
+| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME. |
+| Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk. |
+| Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux and systemd-boot were not tested. |
 
 #### The code is open, the ISO is public.
 
@@ -147,7 +147,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - przycisk drugorzędny: **How to install** → `https://hwl.hartwell-labs.pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — lines: FOAL, Gaming, Office, Cyber
-   - **984 MB** — netinstall ISO, BIOS + UEFI
+   - **984 MiB** — netinstall ISO, BIOS + UEFI
    - **34** — installer steps, previewed first
    - **0** — AUR packages in production
 4. **Sekcja `#lines`** — *Same foundation, different toolset.*
@@ -183,7 +183,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 
 ---
 ---
-title: "Installing HWL OS — netinstall in a TUI"
+title: "Installing HWL OS: netinstall in a TUI"
 url: https://hwl.hartwell-labs.pl/install/
 canonical: https://hwl.hartwell-labs.pl/install/
 lang: en
@@ -195,7 +195,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# Installing HWL OS — netinstall in a TUI
+# Installing HWL OS: netinstall in a TUI
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -208,13 +208,13 @@ generator: tools/build-ai-pages.py
 
 # Netinstall in a console, not clicking in the dark.
 
-The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet — those are not these releases.
+The installer shows you the plan before it runs. By default it takes the whole disk: 512 MiB EFI partition and the rest as btrfs with subvolumes. There is no language picker and no LUKS yet; those are not part of this release.
 
 ## Download the ISO
 
 *Step 1*
 
-Release 0.1.0, 984 MB. Boots in BIOS and UEFI, live console with the installer.
+Release 0.1.0, 984 MiB. Boots in BIOS and UEFI, live console with the installer.
 
 ```console
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -226,7 +226,7 @@ dd
  to the wrong
       disk is irreversible. Check 
 lsblk
- twice — a partition, not the disk with your data.
+ twice: a partition, not the disk with your data.
     
 
 ```console
@@ -247,7 +247,7 @@ After booting from the medium you are in a root console. The installer refuses t
 hwl-installer --list
 ```
 
-The list shows only disks suitable for installation — the disk holding root and /boot is hidden, including when root sits on LVM or dm.
+The list shows only disks suitable for installation; the disk holding root and /boot is hidden, including when root sits on LVM or dm.
 
 ```console
 hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
@@ -259,11 +259,11 @@ hwl-installer --dry-run -v --disk /dev/nvme0n1 --line gaming
 hwl-installer
 ```
 
-Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen — installation starts only after you type the full disk path.
+Interactive mode: pick a line, a disk, hostname and password, then a confirmation screen, and installation starts only after you type the full disk path.
 
 | What the installer does | Detail |
 |---|---|
-| Partitioning | GPT: 512 MB EFI (ef00) plus the rest as btrfs (8304) |
+| Partitioning | GPT: 512 MiB EFI (ef00) plus the rest as btrfs (8304) |
 | Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
 | Packages | pacstrap from the line's list, all from official Arch mirrors |
 | Configuration | UUID-based fstab, timezone, locale, hostname, PRETTY_NAME with the line name |
@@ -289,9 +289,9 @@ sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
 sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 ```
 
-Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Repository page.
+Next, the [hwl] entry in /etc/pacman.conf; the ready snippet is on the Repository page.
 
-## 0.1.0 limitations — no sugar-coating
+## 0.1.0 limitations, without sugar-coating
 
 *Before you install*
 
@@ -299,7 +299,7 @@ Next, the [hwl] entry in /etc/pacman.conf — the ready snippet is on the Reposi
 |---|---|
 | Whole disk | No dual-boot. The installer does not share a disk with an existing system. |
 | No LUKS | Disk encryption is planned, not in this release. |
-| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl — no picker screen. |
+| Fixed locale | pl_PL.UTF-8, Europe/Warsaw, keyboard pl, with no picker screen. |
 | Starting password | Equal to the username. Changing it is the first thing to do. |
 | Install not tested on hardware | Verified: --list and --dry-run on a real disk, ISO boot in QEMU. A full install to disk has not been performed yet. |
 
@@ -349,7 +349,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Installation_
    - H1: _Netinstall in a console, not clicking in the dark._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MB EFI partition and the rest as btrfs with subvolumes. There is no lan_
+   - Lede (`--txt-2`, ~19px): _The installer shows you the plan before it runs. By default it takes the whole disk: 512 MiB EFI partition and the rest as btrfs with subvolumes. There is no la_
 3. **Sekcja `#download`** — *Download the ISO*
    - Kicker: _Step 1_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
@@ -359,7 +359,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 5. **Sekcja `#after`** — *First minutes after install*
    - Kicker: _Step 3_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 3 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
-6. **Sekcja `#limits`** — *0.1.0 limitations — no sugar-coating*
+6. **Sekcja `#limits`** — *0.1.0 limitations, without sugar-coating*
    - Kicker: _Before you install_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel
 7. **Footer** — tło `--bg-subtle`, kolumny: Project, Resources, For machines, Company (15 linków), na dobie fine-print z licencją i krajem.
@@ -381,7 +381,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 
 ---
 ---
-title: "HWL OS lines — FOAL, Gaming, Office, Cybersecurity"
+title: "HWL OS lines: FOAL, Gaming, Office, Cybersecurity"
 url: https://hwl.hartwell-labs.pl/lines/
 canonical: https://hwl.hartwell-labs.pl/lines/
 lang: en
@@ -393,7 +393,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS lines — FOAL, Gaming, Office, Cybersecurity
+# HWL OS lines: FOAL, Gaming, Office, Cybersecurity
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -412,7 +412,7 @@ Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same sh
 
 *01 · everyday*
 
-A system for daily use, designed around 8 GB of RAM. No Steam and no office ballast: LTS kernel, Hyprland and the tools the default shortcuts point at.
+A system for daily use, designed around 8 GB of RAM. No Steam and no office bloat: LTS kernel, Hyprland and the tools the default shortcuts point at.
 
 | Layer | Contents |
 |---|---|
@@ -436,7 +436,7 @@ The linux-zen kernel and the full stack: Steam, Lutris, RetroArch, Wine, gamesco
 | Desktop | Hyprland by default; plasma-meta as an option for HDR and VRR |
 
 Honestly:
- NVIDIA 580xx drivers are not part of Arch — they have to
+ NVIDIA 580xx drivers are not part of Arch, so they have to
       be built as our package. The Intel iGPU is enough for the first boot; Optimus
       offload is planned.
     
@@ -451,7 +451,7 @@ Documents, printing, scanning, mail, remote desktops. Word-metric fonts so files
 |---|---|
 | Documents | libreoffice-fresh as the compatibility base; OnlyOffice as our onlyoffice-bin package |
 | PDF and OCR | papers, okular, tesseract (with Polish), ghostscript |
-| Fonts | ttf-liberation, ttf-carlito, ttf-caladea — Arial, Calibri, Cambria metrics |
+| Fonts | ttf-liberation, ttf-carlito, ttf-caladea (Arial, Calibri, Cambria metrics) |
 | Print and scan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
 | Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
 | Graphics | gimp, inkscape |
@@ -478,7 +478,7 @@ An environment for penetration tests and audits: reconnaissance, sniffing, passw
 
 #### Rice
 
-Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel — a new account gets them immediately.
+Hyprland, waybar, foot, wofi, hyprlock and hypridle configs in /etc/skel, so a new account gets them immediately.
 
 #### Shortcuts
 
@@ -490,7 +490,7 @@ The same hwl-installer, the same btrfs layout and systemd-boot. Only the package
 
 #### Repository
 
-All lines pull from Arch plus [hwl] — none of them needs AUR.
+All lines pull from Arch plus [hwl]; none of them needs AUR.
 
 ---
 ## Visual specification
@@ -604,7 +604,7 @@ HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyp
 | Value | Label |
 |---|---|
 | **4** | linie: FOAL, Gaming, Office, Cyber |
-| **984 MB** | ISO netinstall, BIOS + UEFI |
+| **984 MiB** | ISO netinstall, BIOS + UEFI |
 | **34** | kroki instalatora, z podglądem |
 | **0** | paczki z AUR w produkcji |
 
@@ -618,15 +618,15 @@ Każda linia to inny zestaw paczek na wspólnym jądrze konfiguracji: Hyprland, 
 
 *Jak to działa*
 
-ISO waży 984 MB, bo nie wozi systemu w środku — wozi instalator i jądro. System powstaje na dysku z paczek Archa plus naszego repozytorium.
+ISO waży 984 MiB, bo nie wozi systemu w środku — wozi instalator i jądro. System powstaje na dysku z paczek Archa plus naszego repozytorium.
 
 #### 1. Boot z ISO
 
-BIOS i UEFI, jądro z mikrokodem, konsola live. Bez GUI — 984 MB to nie miejsce na drugi pulpit, który i tak zaraz zniknie.
+BIOS i UEFI, jądro z mikrokodem, konsola live. Bez GUI — 984 MiB to nie miejsce na drugi pulpit, który i tak zaraz zniknie.
 
 #### 2. Instalator TUI
 
-GPT: 512 MB EFI + btrfs z subwolumenami @, @home, @snapshots. Pacstrap, fstab po UUID, systemd-boot, konto hwl, usługi. Wszystko widać przed wykonaniem.
+GPT: 512 MiB EFI + btrfs z subwolumenami @, @home, @snapshots. Pacstrap, fstab po UUID, systemd-boot, konto hwl, usługi. Wszystko widać przed wykonaniem.
 
 #### 3. Repozytorium [hwl]
 
@@ -715,7 +715,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - przycisk drugorzędny: **Jak zainstalować** → `https://hwl.hartwell-labs.pl/pl/install/`
 3. **Pasek statystyk** — pełna szerokość, tło `--bg-subtle`, linie `--border` góra/dół, 4 kafelków. Każdy kafelek: duża liczba (`.n`, akcent/tekst) + podpis (`.l`, `--txt-3`).
    - **4** — linie: FOAL, Gaming, Office, Cyber
-   - **984 MB** — ISO netinstall, BIOS + UEFI
+   - **984 MiB** — ISO netinstall, BIOS + UEFI
    - **34** — kroki instalatora, z podglądem
    - **0** — paczki z AUR w produkcji
 4. **Sekcja `#linie`** — *Ten sam fundament, inny zestaw narzędzi.*
@@ -782,7 +782,7 @@ Instalator pokazuje plan przed wykonaniem. Domyślnie bierze cały dysk: 512 MB 
 
 *Krok 1*
 
-Wydanie 0.1.0, 984 MB. Boot w BIOS i UEFI, konsola live z instalatorem.
+Wydanie 0.1.0, 984 MiB. Boot w BIOS i UEFI, konsola live z instalatorem.
 
 ```console
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -831,7 +831,7 @@ Tryb interaktywny: wybór linii, dysku, hostname i hasła, potem ekran potwierdz
 
 | Co robi instalator | Szczegół |
 |---|---|
-| Partycjonowanie | GPT: 512 MB EFI (ef00) + resztę jako btrfs (8304) |
+| Partycjonowanie | GPT: 512 MiB EFI (ef00) + resztę jako btrfs (8304) |
 | Btrfs | @, @home, @snapshots, @log, @cache, compress=zstd:3,noatime |
 | Paczki | pacstrap z list linii, wszystko z oficjalnych mirrorów Archa |
 | Konfiguracja | fstab po UUID, strefa czasu, locale, hostname, PRETTY_NAME z nazwą linii |
@@ -1206,7 +1206,7 @@ sudo pacman -Sy
 
 *Wyjątek*
 
-Paczka onlyoffice-bin waży 368 MB i przekracza limit 100 MB na pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja jednym poleceniem, bez kompilowania i bez AUR.
+Paczka onlyoffice-bin waży 368 MiB i przekracza limit 100 MiB na pojedynczy plik w repozytorium git. Leży więc jako asset wydania — instalacja jednym poleceniem, bez kompilowania i bez AUR.
 
 ```console
 sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst
@@ -1492,7 +1492,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 
 ---
 ---
-title: "The [hwl] repository — packages and PGP key"
+title: "The [hwl] repository: packages and PGP key"
 url: https://hwl.hartwell-labs.pl/repo/
 canonical: https://hwl.hartwell-labs.pl/repo/
 lang: en
@@ -1504,7 +1504,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# The [hwl] repository — packages and PGP key
+# The [hwl] repository: packages and PGP key
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -1517,13 +1517,13 @@ generator: tools/build-ai-pages.py
 
 # Our packages, under our key.
 
-The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required — not optional.
+The [hwl] repository holds only what Arch does not ship. Its database is signed with key 913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41, and signature verification is required, not optional.
 
 ## Adding the repository
 
 *Setup*
 
-Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database — and rightly so.
+Three commands and one config entry. The key has to be locally signed, otherwise pacman rejects the database, as it should.
 
 ```console
 sudo pacman-key --recv-keys 913F6098D9F6C0FA186904402379EFF13B2A5F41
@@ -1558,7 +1558,7 @@ Deliberately few. Every package here is something Arch does not provide and the 
 
 *Exception*
 
-The onlyoffice-bin package is 368 MB, over the 100 MB per-file limit of a git repository. It ships as a release asset instead — one command, no compiling and no AUR.
+The onlyoffice-bin package is 368 MiB, over the 100 MiB per-file limit of a git repository. It ships as a release asset instead: one command, no compiling and no AUR.
 
 ```console
 sudo pacman -U https://github.com/BartoszOsiej/hwl/releases/latest/download/onlyoffice-bin-10.0.0-169-x86_64.pkg.tar.zst
@@ -1599,7 +1599,7 @@ The repo.yml workflow builds packages from the PKGBUILDs in an Arch container on
 | Stage | Behaviour |
 |---|---|
 | Build | Always. Packages are attached to the run as an artifact. |
-| Signing | Only with the HWL_REPO_GPG_PASS secret — the key has a passphrase. |
+| Signing | Only with the HWL_REPO_GPG_PASS secret, because the key has a passphrase. |
 | Publish | Clone gh-pages, add packages, repo-add --sign, push. |
 
 ---
@@ -1683,7 +1683,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 
 ---
 ---
-title: "HWL OS 0.1.0 status — what works, what is planned"
+title: "HWL OS 0.1.0 status: what works, what is planned"
 url: https://hwl.hartwell-labs.pl/status/
 canonical: https://hwl.hartwell-labs.pl/status/
 lang: en
@@ -1695,7 +1695,7 @@ last_generated: 2026-12-11
 generator: tools/build-ai-pages.py
 ---
 
-# HWL OS 0.1.0 status — what works, what is planned
+# HWL OS 0.1.0 status: what works, what is planned
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -1708,7 +1708,7 @@ generator: tools/build-ai-pages.py
 
 # Version 0.1.0. Early, and it says so out loud.
 
-Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description.
+Below is what has actually been run and verified, and what nobody has tested yet. No production-ready claims in the description.
 
 ## Works and has been checked
 
@@ -1716,7 +1716,7 @@ Below is what has actually been run and verified — and what nobody has tested 
 
 | Component | Evidence |
 |---|---|
-| ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root — fixed. |
+| ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root; now fixed. |
 | Repository signed | gpg --verify of the database: Good signature; pacman -Sy with SigLevel = Required DatabaseOptional on a fresh keyring lists four packages. |
 | Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, sddm, NetworkManager, PRETTY_NAME with the line name. |
 | Installer | Compiles without warnings; --list on real hardware shows only the disk without a system; --dry-run produces 34 steps with correct partition names for every line. |
@@ -1731,9 +1731,9 @@ Each of these needs hardware or a decision we did not make on our own.
 | Missing | Why |
 |---|---|
 | Install to disk | Requires a spare disk to wipe. The installer was only verified in plan mode. |
-| Boot via firmware loader | QEMU booted with -kernel; syslinux and systemd-boot were not used on real firmware. |
+| Boot via firmware loader | QEMU booted with -kernel; syslinux and systemd-boot were not tested on real firmware. |
 | NetworkManager in live | There was no network in QEMU; the service start waited for a timeout. |
-| TUI and rice appearance | No real TTY or Wayland in the build session — nobody has seen it on a screen. |
+| TUI and rice appearance | No real TTY or Wayland in the build session, so nobody has seen it on a screen. |
 | LUKS and dual-boot | Not implemented. |
 
 ## Order of the next steps
@@ -1814,7 +1814,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Status · 11 December 2026_
    - H1: _Version 0.1.0. Early, and it says so out loud._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Below is what has actually been run and verified — and what nobody has tested yet. No “production ready” in the description._
+   - Lede (`--txt-2`, ~19px): _Below is what has actually been run and verified, and what nobody has tested yet. No production-ready claims in the description._
 3. **Sekcja `#verified`** — *Works and has been checked*
    - Kicker: _Verified_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel
