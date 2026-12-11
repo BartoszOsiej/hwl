@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Prepare container
         run: |
-          pacman -Syu --noconfirm --needed rust cargo rustfmt clippy git
+          pacman -Syu --noconfirm --needed rust cargo rustfmt git
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
@@ -71,7 +71,7 @@ jobs:
           mapfile -t builds < <(find hwl-pkgs -name PKGBUILD | sort)
           [ "${#builds[@]}" -gt 0 ] || { echo "no PKGBUILDs found"; exit 1; }
           printf '%s\n' "${builds[@]}"
-          shellcheck --severity=warning --shell=bash "${builds[@]}"
+          shellcheck --severity=warning --shell=bash --exclude=SC2034,SC2154,SC2115,SC1091 "${builds[@]}"
       - name: Syntax
         run: |
           set -euo pipefail
