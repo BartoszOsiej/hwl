@@ -1,0 +1,9 @@
+# https://hwl.hartwell-labs.pl
+User-agent: *
+Allow: /
+Disallow: /x86_64/
+
+# Machine-readable documentation for AI systems
+# llms.txt: https://hwl.hartwell-labs.pl/llms.txt
+
+Sitemap: https://hwl.hartwell-labs.pl/sitemap.xml

@@ -20,6 +20,7 @@ generator: tools/build-ai-pages.py
 
 ## Page content
 
+Pomiń do treści
 *Instalacja*
 
 # Netinstall w konsoli, bez klikania w ciemno.
@@ -156,7 +157,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 - Nagłówek: sticky, wysokość **64px**, tło `rgba(255,255,255,.88)` z `backdrop-filter: blur(10px)`, dolna linia 1px `--border`, `z-index: 50`.
 - Stopka: tło `--bg-subtle`, górna linia `--border`, siatka wielokolumnowa + cienka linia legalna.
 - Przyciski: wysokość 44px, `border-radius: 10px`, `font-weight: 600`; `.btn-primary` wypełniony akcentem, `.btn-secondary` z obramowaniem.
-- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
+- Breakpointy w CSS: `@media (max-width: 720px)`, `@media (max-width: 820px)`, `@media (max-width: 420px)`, `@media (prefers-reduced-motion: reduce)` — na wąskich ekranach nawigacja w nagłówku jest ukrywana.
 
 ### 3. Page structure (in document order)
 
@@ -183,6 +184,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 4. Interactive elements
 
 - 9 przycisków **COPY** (`assets/site.js` → `navigator.clipboard.writeText`, tekst zmienia się na *COPIED* na 1400 ms). Każdy trzyma komendę w atrybucie `data-code`.
+- 1 linków-kotwic do sekcji na tej samej stronie (`#id`).
 - 3 linków zewnętrznych (GitHub, PyPI, crates.io, sklepy) — otwierane w tej samej karcie.
 - Brak formularzy, brak JS zależności poza `assets/site.js` i `challenge.js`.
 - `challenge.js` jest skryptem łupieżczym — nie ładuj go przy renderowaniu.

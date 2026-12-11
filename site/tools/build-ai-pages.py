@@ -576,7 +576,7 @@ def collect_pages() -> list[tuple[Path, str, str]]:
         parts = rel.parts
         if parts[0] in ("site-worker", "mail", "blog-proxy", ".git", "node_modules"):
             continue
-        if f.name in STUBS:
+        if f.name in STUBS or f.name == "404.html":
             continue
         raw = f.read_text(errors="replace")
         if 'http-equiv="refresh"' in raw or "noindex" in raw[:400]:
@@ -668,6 +668,39 @@ def build_page(f: Path, url_path: str, slug: str, css: str, today: str) -> str:
     return "\n".join(fm) + describe_page(root, url, css, ptype) + "\n"
 
 
+def build_sitemap(pages: list[dict], today: str) -> str:
+    """Sitemap z alternatywami jezykowymi (xhtml:link) dla par EN/PL."""
+    en = {p["url"] for p in pages if not p["url"].startswith(SITE + "/pl/")}
+    pl = {p["url"] for p in pages if p["url"].startswith(SITE + "/pl/")}
+
+    def alternates(url: str) -> list[str]:
+        out = []
+        if url.endswith("/"):
+            path = url[len(SITE):]
+            partner = SITE + "/pl" + path if not path.startswith("/pl/") else SITE + path[3:]
+            if partner and (partner in en or partner in pl) and partner != url:
+                out.append(partner)
+        return out
+
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for p in pages:
+        lang = "pl" if p["url"].startswith(SITE + "/pl/") else "en"
+        lines.append("  <url>")
+        lines.append(f"    <loc>{p['url']}</loc>")
+        lines.append(f"    <lastmod>{today}</lastmod>")
+        lines.append("    <changefreq>monthly</changefreq>")
+        lines.append("    <priority>1.0</priority>" if p["url"] in (SITE + "/", SITE + "/pl/")
+                     else "    <priority>0.8</priority>")
+        for alt in alternates(p["url"]):
+            alt_lang = "pl" if alt.startswith(SITE + "/pl/") else "en"
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt}"/>')
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
 def build_llms_index(pages: list[dict], today: str, lang: str = "en") -> str:
     if lang == "pl":
         L = ["# HWL OS", "",
@@ -747,6 +780,11 @@ def build_llms_index(pages: list[dict], today: str, lang: str = "en") -> str:
     return "\n".join(L) + "\n"
 
 
+def undated(text: str) -> str:
+    """Porownania w --check ignoruja date generowania (inaczej CI czerwienieje co dzien)."""
+    return re.sub(r"\b\d{4}-\d{2}-\d{2}\b", "<date>", text)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="tylko sprawdź, czy .md są aktualne")
@@ -773,7 +811,7 @@ def main() -> int:
                            "page_type": page_type_for(url_path)[0], "summary": summary})
         if not target.exists():
             missing.append(slug)
-        elif target.read_text() != content:
+        elif undated(target.read_text()) != undated(content):
             changed.append(slug)
         if not args.check:
             target.write_text(content)
@@ -785,23 +823,37 @@ def main() -> int:
     pl_llms = REPO / "pl/llms.txt"
     new_pl_llms = build_llms_index(pl_pages, today, "pl")
     if args.check:
-        if llms.read_text() != new_llms:
+        stale_llms = (undated(llms.read_text()) != undated(new_llms)
+                      or undated(pl_llms.read_text()) != undated(new_pl_llms))
+        if stale_llms:
             print("LLMS_OUT_OF_DATE")
+        if undated((REPO / "sitemap.xml").read_text()) != undated(build_sitemap(meta_pages, today)):
+            print("SITEMAP_OUT_OF_DATE")
+            stale_llms = True
         for s in missing:
             print(f"MISSING {s}")
         for s in changed:
             print(f"STALE {s}")
-        return 1 if (missing or changed or llms.read_text() != new_llms) else 0
+        return 1 if (missing or changed or stale_llms) else 0
 
     llms.write_text(new_llms)
     pl_llms.parent.mkdir(parents=True, exist_ok=True)
     pl_llms.write_text(new_pl_llms)
-    full = ["# Hartwell Labs — every page as markdown\n",
-            f"Generated {today} · {len(pages)} pages · index: {SITE}/llms.txt\n"]
-    for f, url_path, slug in pages:
-        full.append("\n\n---\n")
-        full.append((REPO / slug).read_text())
-    (REPO / "llms-full.txt").write_text("".join(full))
+    (REPO / "sitemap.xml").write_text(build_sitemap(meta_pages, today))
+
+    def full_text(entries: list[dict], lang: str) -> str:
+        head = ("# Hartwell Labs — every page as markdown\n" if lang == "en"
+                else "# Hartwell Labs — wszystkie strony jako markdown\n")
+        out = [head,
+               f"Generated {today} · {len(entries)} pages · index: {SITE}/{'llms.txt' if lang == 'en' else 'pl/llms.txt'}\n"]
+        for e in entries:
+            md = REPO / e["md_url"].replace(SITE + "/", "")
+            out.append("\n\n---\n")
+            out.append(md.read_text())
+        return "".join(out)
+
+    (REPO / "llms-full.txt").write_text(full_text(en_pages, "en"))
+    (REPO / "pl/llms-full.txt").write_text(full_text(pl_pages, "pl"))
     print(f"OK: {len(pages)} stron, {len(missing)} nowych, {len(changed)} zaktualizowanych")
     for s in missing:
         print(f"  + {s}")

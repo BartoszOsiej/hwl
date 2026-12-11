@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/install/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/install/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/lines/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/lines/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/pl/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/pl/install/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/install/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/pl/lines/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/lines/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/pl/repo/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/repo/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/pl/status/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hwl.hartwell-labs.pl/status/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/repo/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/repo/"/>
+  </url>
+  <url>
+    <loc>https://hwl.hartwell-labs.pl/status/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://hwl.hartwell-labs.pl/pl/status/"/>
+  </url>
+</urlset>

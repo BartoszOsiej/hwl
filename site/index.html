@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>HWL OS: an Arch-based distribution in four lines</title>
@@ -21,17 +22,20 @@
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#0a0e14" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/Inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/Inter-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="manifest" href="/assets/site.webmanifest" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hwl.hartwell-labs.pl/#org","name":"HWL OS","alternateName":"Hartwell Labs Operating System","url":"https://hwl.hartwell-labs.pl/","logo":"https://hwl.hartwell-labs.pl/assets/icon-512.png","email":"dev@hartwell-labs.pl","parentOrganization":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl"},"sameAs":["https://github.com/BartoszOsiej/hwl","https://wiki.hartwell-labs.pl/projects/hwl-os/"]},{"@type":"WebSite","@id":"https://hwl.hartwell-labs.pl/#website","url":"https://hwl.hartwell-labs.pl/","name":"HWL OS","inLanguage":["en","pl"],"publisher":{"@id":"https://hwl.hartwell-labs.pl/#org"}},{"@type":"SoftwareApplication","@id":"https://hwl.hartwell-labs.pl/#software","name":"HWL OS","applicationCategory":"OperatingSystem","operatingSystem":"Linux","softwareVersion":"0.1.0","license":"https://opensource.org/licenses/MIT","downloadUrl":"https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso","description":"Arch Linux distribution in four lines (FOAL, Gaming, Office, Cybersecurity) with a netinstall installer and a signed package repository.","publisher":{"@id":"https://hwl.hartwell-labs.pl/#org"}}]}</script>
 <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header>
   <div class="container header-in">
@@ -54,7 +58,7 @@
   </div>
 </header>
 
-<div class="container hero">
+<div class="container hero" id="main">
   <div class="eyebrow">Arch Linux · four lines · netinstall</div>
   <h1>Four systems, <span class="dim">one signed foundation.</span></h1>
   <p class="lede">
