@@ -19,7 +19,8 @@ sha256sums=('6c27d3e042a853be544ff1c8474c7f7482627e4bea594a14fb34b32d6181f992')
 
 build() {
     cd "$srcdir/hwl-installer"
-    cargo build --release --offline
+    # Bez --offline: tarball nie zawiera vendor/, a build w CI ma dostęp do crates.io.
+    cargo build --release
 }
 
 package() {
