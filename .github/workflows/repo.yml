@@ -58,29 +58,44 @@ jobs:
             done
           '
 
-      - name: Create signed repo database
+      - name: Build package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hwl-pkgs
+          path: hwl-pkgs/*/*.pkg.tar.zst
+
+      - name: Publish signed repo (opcjonalnie)
         env:
           HWL_REPO_GPG_KEY_ID: ${{ secrets.HWL_REPO_GPG_KEY_ID }}
+          HWL_REPO_GPG_PASS: ${{ secrets.HWL_REPO_GPG_PASS }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          mkdir -p staging/x86_64
+          # Klucz repozytorium ma haslo, wiec bez sekretu z haslem podpisanie
+          # jest niemozliwe. Wtedy tylko budujemy (publikacja idzie lokalnie).
+          if [ -z "${HWL_REPO_GPG_PASS:-}" ]; then
+            echo "::notice::Brak sekretu HWL_REPO_GPG_PASS — pomijam publikacje repo."
+            exit 0
+          fi
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Klonujemy gh-pages, zeby NIE skasowac strony, CNAME i klucza publicznego.
+          git clone -q --depth 1 --branch gh-pages "$REMOTE" repo-out
+          mkdir -p repo-out/x86_64
           # onlyoffice-bin (368 MB) przekracza limit 100 MB na plik w repo git —
           # wydajemy go jako asset Release'a, nie przez gh-pages.
           find hwl-pkgs -name '*.pkg.tar.zst' \
             ! -name '*-debug-*' ! -name 'onlyoffice-*' \
-            -exec cp {} staging/x86_64/ \;
-          cd staging/x86_64
+            -exec cp {} repo-out/x86_64/ \;
+          cd repo-out/x86_64
           for p in *.pkg.tar.zst; do
-            gpg --batch --yes --pinentry-mode loopback --passphrase '' \
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$HWL_REPO_GPG_PASS" \
               --detach-sign -u "$HWL_REPO_GPG_KEY_ID" "$p"
           done
           repo-add --sign --key "$HWL_REPO_GPG_KEY_ID" hwl.db.tar.gz *.pkg.tar.zst
           ls -lh
-
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: staging
-          keep_files: true
+          cd ..
+          git config user.name "HWL CI"
+          git config user.email "dev@hartwell-labs.pl"
+          git add -A
+          git commit -q -m "CI: repo [hwl] $(date -u +%Y-%m-%dT%H:%MZ)" || echo "brak zmian"
+          git push -q origin gh-pages
