@@ -16,6 +16,10 @@ All notable changes to HWL OS are documented here. The format follows
 - `sudo` refused every command for `hwl`: the account was in `wheel` but no
   `/etc/sudoers.d` entry existed.
 
+- Session isolation for the HWL user units: `waybar`, `hyprpaper`, `mako` and
+  `hypridle` carry `ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland`, because
+  under Plasma they started anyway and drew the HWL bar over the KDE desktop
+  (`XDG_CURRENT_DESKTOP=KDE` confirmed in a VM).
 ### Added
 - Hyprland configuration ported to `hyprland.lua`: since Hyprland 0.57 the legacy
   `hyprland.conf` is ignored, so 0.1.0 images would start with a generated default
