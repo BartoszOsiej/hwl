@@ -35,6 +35,12 @@ if ! grep -q '^hwl:' "$ROOT/etc/passwd"; then
     chroot "$ROOT" useradd -m -G wheel -s /bin/bash -c "HWL User" hwl
 fi
 
+# sudo dla grupy wheel: bez tego konto hwl jest w wheel, ale sudo twierdzi
+# "hwl is not in the sudoers file" (wykryte w VM)
+mkdir -p "$ROOT/etc/sudoers.d"
+printf '%%wheel ALL=(ALL:ALL) ALL\n' > "$ROOT/etc/sudoers.d/10-wheel"
+chmod 0440 "$ROOT/etc/sudoers.d/10-wheel"
+
 # Hasło startowe. WYMAGANE do zmiany po pierwszym zalogowaniu (patrz README).
 echo 'hwl:hwl' | chroot "$ROOT" chpasswd
 

@@ -11,7 +11,7 @@
     "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "battery", "custom/lock"],
 
     "custom/hwl": {
-        "format": "  HWL",
+        "format": "  HWL",
         "tooltip": false,
         "on-click": "wofi --show drun --prompt Szukaj"
     },
@@ -37,19 +37,19 @@
     },
 
     "clock": {
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%a, %d %B %Y}",
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%a, %d %B %Y}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
 
     "pulseaudio": {
         "format": "{icon}  {volume}%",
-        "format-muted": "  wyciszone",
+        "format-muted": "  wyciszone",
         "format-icons": {
             "headphone": "",
             "hands-free": "",
             "headset": "",
-            "default": ["", "", ""]
+            "default": ["", ""]
         },
         "on-click": "pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -57,9 +57,9 @@
     },
 
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "  {ipaddr}",
-        "format-disconnected": "  offline",
+        "format-wifi": "  {essid}",
+        "format-ethernet": "  {ipaddr}",
+        "format-disconnected": "  offline",
         "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
         "tooltip-format-ethernet": "{ipaddr}/{cidr}",
         "tooltip-format-disconnected": "brak połączenia",
@@ -67,13 +67,13 @@
     },
 
     "cpu": {
-        "format": "  {usage}%",
+        "format": "  {usage}%",
         "interval": 5,
         "tooltip-format": "obciążenie: {usage}%"
     },
 
     "memory": {
-        "format": "  {used:0.1f}G",
+        "format": "  {used:0.1f}G",
         "interval": 10,
         "tooltip-format": "RAM: {used} / {total} GB"
     },
@@ -81,15 +81,15 @@
     "battery": {
         "states": {"warning": 25, "critical": 10},
         "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
-        "format-icons": ["", "", "", "", ""],
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""],
         "tooltip-format": "pozostało: {time}",
         "interval": 30
     },
 
     "custom/lock": {
-        "format": "",
+        "format": "",
         "tooltip": false,
         "on-click": "hyprlock"
     },

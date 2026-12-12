@@ -20,16 +20,23 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 hl.on("hyprland.start", function()
+  -- kazda komenda z guardem: zdarzenie start potrafi przyjsc dwa razy i wtedy
+  -- waybar/hyprpaper startowaly po dwa razy (dwa paski na zrzucie z VM)
+  local once = function(process, command)
+    return "pgrep -x " .. process .. " >/dev/null 2>&1 || " .. command
+  end
   hl.exec_cmd("dbus-update-activation-environment --systemd --all")
   hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-  hl.exec_cmd("waybar")
-  hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("mako")
-  hl.exec_cmd("hypridle")
-  hl.exec_cmd("wl-clip-persist --clipboard both")
-  hl.exec_cmd("wl-paste --type text --watch cliphist store")
-  hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+  -- waybar/hyprpaper/hypridle/mako maja wlasne user service'y z pakietow
+  -- (waybar.service, hyprpaper.service, hypridle.service, mako.service), ktore
+  -- startuja razem z sesja. Dodatkowy start z Lua dawal dwie instancje kazdego
+  -- (w VM: dwa paski waybar, pid 393/437) — guard pgrep tego nie lapie, bo
+  -- obie pary startuja w tym samym momencie. Tutaj startujemy tylko to,
+  -- czego nie ma jako usluga systemd.
+  hl.exec_cmd(once("wl-clip-persist", "wl-clip-persist --clipboard both"))
+  hl.exec_cmd("pgrep -f 'wl-paste --type text' >/dev/null 2>&1 || wl-paste --type text --watch cliphist store")
+  hl.exec_cmd("pgrep -f 'wl-paste --type image' >/dev/null 2>&1 || wl-paste --type image --watch cliphist store")
+  hl.exec_cmd("pgrep -f polkit-gnome-authentication-agent-1 >/dev/null 2>&1 || /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 end)
 
 hl.config({
