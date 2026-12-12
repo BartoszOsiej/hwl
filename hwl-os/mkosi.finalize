@@ -77,11 +77,28 @@ echo "HWL: repo [hwl] — klucz i paczki domyslne"
 KEYRING_GPG="$ROOT/etc/pacman.d/gnupg"
 KEY_FILE="$ROOT/usr/share/pacman/keyrings/hwl-os.gpg"
 HWL_KEY_FP="913F6098D9F6C0FA186904402379EFF13B2A5F41"
-if [ -f "$KEY_FILE" ] && [ -d "$KEYRING_GPG" ]; then
-    pacman-key --gpgdir "$KEYRING_GPG" --add "$KEY_FILE" >/dev/null
-    pacman-key --gpgdir "$KEYRING_GPG" --lsign-key "$HWL_KEY_FP" >/dev/null
-else
-    echo "HWL: brak pliku klucza lub keyringu w obrazie" >&2
+if [ ! -f "$KEY_FILE" ]; then
+    echo "HWL: brak klucza repo w drzewie obrazu ($KEY_FILE)" >&2
+    exit 1
+fi
+# Obraz nie ma zainicjalizowanego keyringu pacmana: mkosi weryfikuje paczki
+# wlasnym keyringiem, a /etc/pacman.d/gnupg w $(BUILDROOT) nie istnieje.
+# Bez --populate archlinux zainstalowany system nie moglby weryfikowac
+# paczek Archa, wiec zakladamy OBA klucze, nie tylko nasz.
+if [ ! -d "$KEYRING_GPG" ] || [ -z "$(ls -A "$KEYRING_GPG" 2>/dev/null)" ]; then
+    mkdir -p "$KEYRING_GPG"
+    chmod 0700 "$KEYRING_GPG"
+    pacman-key --gpgdir "$KEYRING_GPG" --init >/dev/null
+    pacman-key --gpgdir "$KEYRING_GPG" --populate archlinux >/dev/null
+fi
+pacman-key --gpgdir "$KEYRING_GPG" --add "$KEY_FILE" >/dev/null
+pacman-key --gpgdir "$KEYRING_GPG" --lsign-key "$HWL_KEY_FP" >/dev/null
+# Dowod, ze oba klucze sa w obrazie — inaczej build ma pasc tutaj, a nie
+# dopiero przy pierwszym `pacman -S` uzytkownika.
+pacman-key --gpgdir "$KEYRING_GPG" --list-keys "$HWL_KEY_FP" >/dev/null
+count=$(pacman-key --gpgdir "$KEYRING_GPG" --list-keys 2>/dev/null | grep -c '^pub')
+if [ "$count" -lt 2 ]; then
+    echo "HWL: keyring obrazu ma $count klucz(y) — brakuje kluczy Archa" >&2
     exit 1
 fi
 

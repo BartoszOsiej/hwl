@@ -133,6 +133,12 @@ publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
     (`python` w bazie), klucz repo w drzewie obrazu, `mkosi.finalize` importuje klucz do
     keyringu pacmana i instaluje paczkę z repo (`HWL_SKIP_REPO_PKGS=1` pomija ten krok).
     Obrazy **nie są jeszcze przebudowane**, więc w żadnym istniejącym `.raw` Externuma nie ma.
+    Pierwszy build FOAL (2026-12-12, wieczór) wywalił się na tym kroku: w obrazie nie ma
+    `/etc/pacman.d/gnupg` (mkosi weryfikuje paczki własnym keyringiem). Finalize zakłada teraz
+    keyring od zera — `pacman-key --init`, `--populate archlinux`, potem nasz klucz — i sprawdza,
+    że są w nim oba (test: 184 klucze, `pacman -S externum` w osobnym rootfs przechodzi).
+    **Uwaga:** nieudany `mkosi -f` usunął stary `hwl-os-foal_0.1.0.raw.zst`; jedyny artefakt
+    FOAL to `/var/tmp/foal.raw` z ręcznymi zmianami w chroot — nie kasować.
 12. Kontrakty linii w `check-rice.py`: jądro, pakiety wymagane, pakiety zabronione i `ImageId`
     per linia + wspólny fundament (`python`, Hyprland, greetd, waybar, wofi, mako).
     Kontrakt złapał, że Gaming nie miał **żadnej przeglądarki** — dodany `firefox`.
