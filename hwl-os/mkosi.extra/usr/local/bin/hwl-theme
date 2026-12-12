@@ -73,8 +73,8 @@ cmd_list() {
     for d in "$THEMES_DIR"/*/; do
         [ -r "$d/theme.conf" ] || continue
         slug=$(basename "$d")
-        name=$(sed -n 's/^NAME="\{0,1\}\(.*\)"\{0,1\}$/\1/p' "$d/theme.conf")
-        desc=$(sed -n 's/^DESC="\{0,1\}\(.*\)"\{0,1\}$/\1/p' "$d/theme.conf")
+        name=$(sed -n 's/^NAME="\?\([^"]*\)"\?$/\1/p' "$d/theme.conf")
+        desc=$(sed -n 's/^DESC="\?\([^"]*\)"\?$/\1/p' "$d/theme.conf")
         if [ "$slug" = "$cur" ]; then mark='*'; else mark=' '; fi
         printf '%s %-10s %-18s %s\n' "$mark" "$slug" "$name" "$desc"
     done
