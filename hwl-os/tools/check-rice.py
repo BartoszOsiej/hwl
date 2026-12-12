@@ -48,6 +48,46 @@ PROVIDES = {
     "qt6ct": "qt6ct", "gsettings": "glib2",
 }
 
+# Kontrakt linii: to, co linia obiecuje w naglowku swojego mkosi.conf.
+# requires = musi byc w linii, forbids = nie ma prawa byc (inaczej linia
+# przestaje byc soba i zjada miejsce w ISO).
+LINE_CONTRACTS = {
+    "foal": {
+        "kernel": "linux-lts",
+        "why": "codzienny system bez gier i biura",
+        "requires": ("firefox", "yazi", "cups", "sane"),
+        "forbids": ("steam", "lutris", "retroarch", "wine", "gamescope",
+                    "mangohud", "nvidia-settings", "plasma-meta",
+                    "libreoffice-fresh", "thunderbird", "metasploit", "nmap"),
+    },
+    "gaming": {
+        "kernel": "linux-zen",
+        "why": "gry; biuro i pentest nie wchodza",
+        "requires": ("steam", "lutris", "wine", "gamemode", "gamescope",
+                     "mangohud", "vulkan-intel", "firefox"),
+        "forbids": ("linux-lts", "libreoffice-fresh", "thunderbird", "metasploit"),
+    },
+    "office": {
+        "kernel": "linux-lts",
+        "why": "dokumenty i druk",
+        "requires": ("libreoffice-fresh", "thunderbird", "cups", "sane", "tesseract",
+                     "ttf-liberation", "ttf-carlito", "ttf-caladea", "remmina",
+                     "nextcloud-client"),
+        "forbids": ("steam", "lutris", "metasploit", "nmap"),
+    },
+    "cyber": {
+        "kernel": "linux-lts",
+        "why": "ofensywa i audyt; gry i biuro nie",
+        "requires": ("nmap", "wireshark-qt", "metasploit", "hashcat", "ghidra",
+                     "aircrack-ng", "tor", "keepassxc", "lynis"),
+        "forbids": ("steam", "lutris", "libreoffice-fresh", "thunderbird"),
+    },
+}
+
+# Pakiety, ktore musza byc w kazdej linii niezaleznie od kontraktu.
+COMMON_REQUIRED = ("python", "hyprland", "greetd", "greetd-regreet", "cage",
+                   "accountsservice", "waybar", "wofi", "mako")
+
 errors: list[str] = []
 warnings: list[str] = []
 
@@ -399,6 +439,47 @@ def check_settings_and_keys() -> None:
             errors.append(f"skroty: {combo} dziala w Hyprlandzie, ale nie ma go w keys.txt")
 
 
+def check_line_contracts() -> None:
+    """Kazda linia musi zgadzac sie z wlasnym zalozeniem, a Externum ma byc w systemie."""
+    for line, c in LINE_CONTRACTS.items():
+        pkgs = packages(line)
+        if c["kernel"] not in pkgs:
+            errors.append(f"{line}: brak jadra {c['kernel']} ({c['why']})")
+        for name in c["requires"]:
+            if name not in pkgs:
+                errors.append(f"{line}: kontrakt '{c['why']}' wymaga {name}")
+        for name in c["forbids"]:
+            if name in pkgs:
+                errors.append(f"{line}: {name} przeczy zalozeniu '{c['why']}'")
+        conf = (HWL / line / "mkosi.conf").read_text(encoding="utf-8")
+        if not re.search(rf"^ImageId=hwl-os-{line}$", conf, re.M):
+            errors.append(f"{line}: ImageId nie pasuje do katalogu linii")
+
+    for name in COMMON_REQUIRED:
+        for line in LINES:
+            if name not in packages(line):
+                errors.append(f"{line}: brak {name} (wspolny fundament pulpitu)")
+
+    # Externum: jezyk HWL domyslnie w kazdym systemie.
+    finalize = (HWL / "mkosi.finalize").read_text(encoding="utf-8")
+    if "externum" not in finalize:
+        errors.append("mkosi.finalize nie instaluje Externuma")
+    if "hwl-os.gpg" not in finalize:
+        errors.append("mkosi.finalize nie importuje klucza repo [hwl]")
+    key = HWL / "mkosi.extra/usr/share/pacman/keyrings/hwl-os.gpg"
+    if not key.is_file():
+        errors.append(f"brak klucza repo w drzewie obrazu: {key.name}")
+    pkgbuild = HWL.parent / "hwl-pkgs/externum/PKGBUILD"
+    if not pkgbuild.is_file():
+        errors.append("brak hwl-pkgs/externum/PKGBUILD")
+    else:
+        text = pkgbuild.read_text(encoding="utf-8")
+        if not re.search(r"^sha256sums=\('[0-9a-f]{64}'\)$", text, re.M):
+            errors.append("externum: sha256sums musi miec pin sumy (nie SKIP)")
+        if "SKIP" in text.split("sha256sums=")[1].split("\n")[0]:
+            errors.append("externum: sha256sums nie moze byc SKIP")
+
+
 def main() -> int:
     check_hyprland()
     check_palette()
@@ -410,6 +491,7 @@ def main() -> int:
     check_greetd()
     check_theme_system()
     check_settings_and_keys()
+    check_line_contracts()
     for w in warnings:
         print(f"WARN {w}")
     if errors:

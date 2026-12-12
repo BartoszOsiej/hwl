@@ -1,0 +1,34 @@
+# Maintainer: Hartwell Labs <dev@hartwell-labs.pl>
+# Externum — jezyk HWL: skladnia czytelna jak Python, kompilacja do Pythona,
+# Bash i .exbc. Paczkujemy wheel z PyPI, zeby system mial `externum` bez pip
+# i bez AUR, tak jak reszte naszych paczek.
+#
+# Zrodlo: https://github.com/Hartwell-Labs/externum (upstream), wydanie na PyPI.
+# Wheel jest pure-Python (py3-none-any), wiec paczka jest arch=('any').
+# Instalacja w obrazie: mkosi-os/mkosi.conf — pakiet bazowy wszystkich czterech linii.
+
+pkgname=externum
+pkgver=4.4.1
+pkgrel=1
+pkgdesc="Externum: typed language compiling to readable Python, standalone Bash and .exbc bytecode"
+arch=('any')
+url="https://github.com/Hartwell-Labs/externum"
+license=('MIT')
+depends=('python')
+makedepends=('python-installer')
+provides=('externum')
+source=("https://files.pythonhosted.org/packages/07/50/8dfdebc830e7a30a9fb6067b61ed5911e9e85d561bd03024e94e1dfc9c23/${pkgname}-${pkgver}-py3-none-any.whl")
+sha256sums=('deb6942c029428ec17b59db998785deebe78f18402299f9cba366c8785f36e97')
+
+package() {
+    # python-installer czyta RECORD i entry_points, wiec /usr/bin/externum
+    # powstaje z console_script upstreamu, a nie z recznie pisanego wrappera.
+    python -m installer --destdir="$pkgdir" --no-compile-bytecode \
+        "$srcdir/${pkgname}-${pkgver}-py3-none-any.whl"
+
+    # Licencja lezy w dist-info wewnatrz wheela — wyciagamy ja bez rozpakowywania.
+    install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
+    bsdtar -xOf "$srcdir/${pkgname}-${pkgver}-py3-none-any.whl" \
+        "externum-${pkgver}.dist-info/licenses/LICENSE" \
+        > "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -71,4 +71,29 @@ if [ -f "$ROOT/usr/lib/systemd/system/greetd.service" ]; then
     systemctl --root="$ROOT" enable greetd.service
 fi
 
+echo "HWL: repo [hwl] — klucz i paczki domyslne"
+# Bez tego kroku obraz nie moze uzywac wlasnego repo: klucz musi byc w keyringu
+# pacmana, inaczej SigLevel = Required odrzuca kazda nasza paczke.
+KEYRING_GPG="$ROOT/etc/pacman.d/gnupg"
+KEY_FILE="$ROOT/usr/share/pacman/keyrings/hwl-os.gpg"
+HWL_KEY_FP="913F6098D9F6C0FA186904402379EFF13B2A5F41"
+if [ -f "$KEY_FILE" ] && [ -d "$KEYRING_GPG" ]; then
+    pacman-key --gpgdir "$KEYRING_GPG" --add "$KEY_FILE" >/dev/null
+    pacman-key --gpgdir "$KEYRING_GPG" --lsign-key "$HWL_KEY_FP" >/dev/null
+else
+    echo "HWL: brak pliku klucza lub keyringu w obrazie" >&2
+    exit 1
+fi
+
+# Externum (jezyk HWL) i reszta naszych paczek: instalujemy je w obrazie z
+# podpisanego repo, a nie z kopii w drzewie, zeby pacman je znal i mogl
+# aktualizowac. Pages musi odpowiadac — inaczej build ma paść glosno.
+if [ "${HWL_SKIP_REPO_PKGS:-0}" != "1" ]; then
+    chroot "$ROOT" pacman -Sy --noconfirm --needed >/dev/null
+    chroot "$ROOT" pacman -S --noconfirm --needed externum
+    chroot "$ROOT" pacman -Q externum >/dev/null
+    # db sync zostawia smieci w obrazie — czyscimy cache, zeby nie puchl
+    chroot "$ROOT" pacman -Scc --noconfirm >/dev/null
+fi
+
 echo "HWL: gotowe"

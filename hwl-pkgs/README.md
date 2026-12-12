@@ -9,6 +9,7 @@ Repo `[hwl]` zawiera **tylko to, czego nie ma w Archu** (zasada z `Plans.md` §1
 | `hwl-mirrorlist` | gotowa do build | mirrory Archa; `[hwl]` dopisujemy w `/etc/pacman.conf` |
 | `hwl-keyring` | **wymaga wygenerowania klucza** | `cd hwl-keyring && ./generate-key.sh` |
 | `talus-monitor` | brak | binarki enterprise z release'ów Talusa (MIT/commercial) |
+| `externum` | **w repo** (4.4.1) | jezyk HWL; wheel z PyPI, `arch=('any')`, podpisany; domyslnie w kazdej linii |
 | `nvidia-580xx-utils`, `lib32-nvidia-580xx-utils` | brak | Maxwell = legacy 580xx; trzeba zbudować samemu |
 | `heroic-games-launcher-bin` | brak | AUR, do przepakowania |
 

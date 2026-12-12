@@ -124,11 +124,25 @@ publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
 8. `archisosearchuuid` działa tylko z plikiem-znacznikiem `/boot/<uuid>.uuid` — mkarchiso
    tworzy go przy buildzie ISO; przy testach trzeba brać UUID **z tego konkretnego builda**.
 9. Obrazy dysku przekraczają limit 2 GiB Release'a — wydajemy tylko ISO.
+10. **Rozwiązane 2026-12-12:** paczki w `[hwl]` leżały **bez podpisów** (`repo-add` podpisał
+    tylko bazy), więc `SigLevel = Required` odrzucał każdą z nich — repo wyglądało na
+    działające, ale nie dało się z niego zainstalować. Wszystkie paczki i bazy są podpisane,
+    sprawdzone czystym `pacman -Sy`/`-Sw`/`-S externum` w osobnym rootfs (sygnatura: good,
+    pakiet zainstalowany, `pacman -Q externum` → 4.4.1-1).
+11. **Externum 4.4.1** jest domyślnie w każdej linii: paczka w `[hwl]` z wheelu PyPI
+    (`python` w bazie), klucz repo w drzewie obrazu, `mkosi.finalize` importuje klucz do
+    keyringu pacmana i instaluje paczkę z repo (`HWL_SKIP_REPO_PKGS=1` pomija ten krok).
+    Obrazy **nie są jeszcze przebudowane**, więc w żadnym istniejącym `.raw` Externuma nie ma.
+12. Kontrakty linii w `check-rice.py`: jądro, pakiety wymagane, pakiety zabronione i `ImageId`
+    per linia + wspólny fundament (`python`, Hyprland, greetd, waybar, wofi, mako).
+    Kontrakt złapał, że Gaming nie miał **żadnej przeglądarki** — dodany `firefox`.
 
 ## 6. Następne kroki (w kolejności)
 
 1. ~~Push repo + sekrety → publikacja `[hwl]`~~ — zrobione.
-2. Przebudowa czterech linii po odkomentowaniu `[hwl]` (obrazy z 2026-12-10 go nie mają).
+2. Przebudowa czterech linii: obrazy z 2026-12-10 nie mają `[hwl]`, klucza repo ani
+   Externuma. Po przebudowie sprawdzić w VM `pacman -Q externum`, `externum --version`
+   i `externum run` na prostym pliku `.ext`.
 3. Realna instalacja na osobnym dysku (boot z QEMU już przechodzi do roota).
 4. LUKS + dual-boot w instalatorze.
 5. Podpięcie `onlyoffice-bin` i `talus-monitor` do list pakietów linii Office/Gaming po publikacji repo.

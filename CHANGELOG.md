@@ -7,6 +7,25 @@ All notable changes to HWL OS are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `externum` 4.4.1, the HWL language, ships by default in every line: a signed
+  package in `[hwl]` built from the PyPI wheel, with `python` in the base set.
+  `mkosi.finalize` imports the repository key into the image keyring and installs
+  the package from the repository, so pacman owns the files and updates them.
+- Line contracts in `check-rice.py`: each line is now checked against what its
+  header promises (kernel, required packages, packages that must not appear,
+  `ImageId`), plus a shared floor every line must meet (`python`, Hyprland,
+  greetd, waybar, wofi, mako). A line that drifts fails CI.
+- Gaming line ships `firefox`: it had no browser at all, which the contract
+  check caught.
+
+### Fixed
+- `[hwl]` packages had no detached signatures, so `SigLevel = Required` rejected
+  every one of them on install; all four packages plus the databases are now
+  signed with the repository key.
+- The keyring shipped in the image (`/usr/share/pacman/keyrings/hwl-os.gpg`), so
+  a fresh install can use the repository without manual `pacman-key` steps.
+
+### Added
 - `hwl-settings` (`SUPER + ,`): an HWL-native settings centre (theme, wallpaper,
   sound, network, brightness, lock, screenshot, keybindings, system info,
   updates, session) instead of stock desktop settings, plus `hwl-info` and

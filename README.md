@@ -23,7 +23,13 @@ Docs: [wiki.hartwell-labs.pl/projects/hwl-os](https://wiki.hartwell-labs.pl/proj
 | **Cybersecurity** | `linux-lts` | nmap, Wireshark, Metasploit, hashcat, Ghidra, aircrack-ng, tor, KeePassXC, lynis. |
 
 Every line ships the same desktop (Hyprland), the same rice from `/etc/skel`,
-the same btrfs layout and the same installer. Only the package set differs.
+the same btrfs layout and the same installer. Only the package set differs, and
+what differs is enforced: `hwl-os/tools/check-rice.py` holds a contract per line
+(kernel, packages it must have, packages that contradict it) and fails when a
+line stops matching its own promise.
+
+Every line also ships **Externum**, the HWL language (`externum run program.ext`),
+as a signed package from `[hwl]` - no pip, no AUR.
 
 ## Install in short
 
