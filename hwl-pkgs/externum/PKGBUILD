@@ -6,6 +6,10 @@
 # Zrodlo: https://github.com/Hartwell-Labs/externum (upstream), wydanie na PyPI.
 # Wheel jest pure-Python (py3-none-any), wiec paczka jest arch=('any').
 # Instalacja w obrazie: mkosi-os/mkosi.conf — pakiet bazowy wszystkich czterech linii.
+#
+# Nie uzywamy `python -m installer`: to zbedny makedepend, przez ktory build repo
+# w CI padal na "No module named installer". Wheel rozpakowuje makepkg, my tylko
+# skladamy drzewo i piszemy console_script z entry_points upstreamu.
 
 pkgname=externum
 pkgver=4.4.1
@@ -15,20 +19,25 @@ arch=('any')
 url="https://github.com/Hartwell-Labs/externum"
 license=('MIT')
 depends=('python')
-makedepends=('python-installer')
 provides=('externum')
 source=("https://files.pythonhosted.org/packages/07/50/8dfdebc830e7a30a9fb6067b61ed5911e9e85d561bd03024e94e1dfc9c23/${pkgname}-${pkgver}-py3-none-any.whl")
 sha256sums=('deb6942c029428ec17b59db998785deebe78f18402299f9cba366c8785f36e97')
+_pysite="usr/lib/python$(python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')/site-packages"
 
 package() {
-    # python-installer czyta RECORD i entry_points, wiec /usr/bin/externum
-    # powstaje z console_script upstreamu, a nie z recznie pisanego wrappera.
-    python -m installer --destdir="$pkgdir" --no-compile-bytecode \
-        "$srcdir/${pkgname}-${pkgver}-py3-none-any.whl"
+    # makepkg rozpakowuje wheel do $srcdir: modul + dist-info leza gotowe.
+    install -dm755 "$pkgdir/$_pysite"
+    cp -a "$srcdir/${pkgname}" "$srcdir/${pkgname}-${pkgver}.dist-info" "$pkgdir/$_pysite/"
 
-    # Licencja lezy w dist-info wewnatrz wheela — wyciagamy ja bez rozpakowywania.
-    install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
-    bsdtar -xOf "$srcdir/${pkgname}-${pkgver}-py3-none-any.whl" \
-        "externum-${pkgver}.dist-info/licenses/LICENSE" \
-        > "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    # console_script z entry_points.txt upstreamu: externum = externum.__main__:main
+    install -Dm755 <(printf '%s\n' \
+        '#!/usr/bin/python' \
+        'import sys' \
+        'from externum.__main__ import main' \
+        '' \
+        'if __name__ == "__main__":' \
+        '    sys.exit(main())') "$pkgdir/usr/bin/${pkgname}"
+
+    install -Dm644 "$srcdir/${pkgname}-${pkgver}.dist-info/licenses/LICENSE" \
+        "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 }
