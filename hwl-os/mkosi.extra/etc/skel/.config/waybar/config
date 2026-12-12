@@ -1,21 +1,33 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 38,
-    "margin-top": 8,
-    "margin-left": 12,
-    "margin-right": 12,
+    "height": 30,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
     "spacing": 0,
-    "modules-left": ["custom/hwl", "hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
-    "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "battery", "custom/lock"],
-
+    "modules-left": [
+        "custom/hwl",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "battery",
+        "custom/lock"
+    ],
     "custom/hwl": {
-        "format": "  HWL",
+        "format": "HWL",
         "tooltip": false,
-        "on-click": "wofi --show drun --prompt Szukaj"
+        "on-click": "wofi --show drun"
     },
-
     "hyprland/workspaces": {
         "format": "{id}",
         "on-click": "activate",
@@ -26,76 +38,63 @@
             "*": 5
         }
     },
-
     "hyprland/window": {
         "format": "{title}",
-        "max-length": 48,
+        "max-length": 46,
         "separate-outputs": true,
         "rewrite": {
-            "": "pulpit"
+            "": ""
         }
     },
-
     "clock": {
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%a, %d %B %Y}",
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b %Y}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
-
     "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-muted": "  wyciszone",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "default": ["", ""]
-        },
+        "format": "vol {volume}",
+        "format-muted": "vol mute",
         "on-click": "pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5
     },
-
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "  {ipaddr}",
-        "format-disconnected": "  offline",
+        "format-wifi": "{essid}",
+        "format-ethernet": "{ipaddr}",
+        "format-disconnected": "offline",
         "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
         "tooltip-format-ethernet": "{ipaddr}/{cidr}",
-        "tooltip-format-disconnected": "brak połączenia",
+        "tooltip-format-disconnected": "brak polaczenia",
         "on-click": "foot -e nmtui"
     },
-
     "cpu": {
-        "format": "  {usage}%",
+        "format": "cpu {usage}%",
         "interval": 5,
-        "tooltip-format": "obciążenie: {usage}%"
+        "tooltip-format": "obciazenie: {usage}%"
     },
-
     "memory": {
-        "format": "  {used:0.1f}G",
+        "format": "ram {used:0.1f}G",
         "interval": 10,
         "tooltip-format": "RAM: {used} / {total} GB"
     },
-
     "battery": {
-        "states": {"warning": 25, "critical": 10},
-        "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
-        "format-icons": ["", "", "", "", ""],
-        "tooltip-format": "pozostało: {time}",
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "bat {capacity}%",
+        "format-charging": "bat+ {capacity}%",
+        "format-plugged": "bat+ {capacity}%",
+        "tooltip-format": "pozostalo: {time}",
         "interval": 30
     },
-
     "custom/lock": {
-        "format": "",
+        "format": "lock",
         "tooltip": false,
         "on-click": "hyprlock"
     },
-
     "tray": {
-        "icon-size": 16,
-        "spacing": 10
+        "icon-size": 15,
+        "spacing": 8
     }
 }

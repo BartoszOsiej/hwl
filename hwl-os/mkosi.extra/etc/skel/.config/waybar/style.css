@@ -1,90 +1,98 @@
 /* ============================================================
-   HWL OS — waybar
-   tło #0c0e12 · powierzchnia #14171d · akcent #00aaff
+   HWL OS — pasek (waybar) · blueprint
+   Tlo #0c0e12 · akcent #00aaff · tekst #e6e6e6
+   Zalozenia: pasek jest linijka rysunku technicznego, nie wyspa:
+   zero zaokraglen, zero cieni, jedna hairline pod spodem, indeksy 01..05.
    ============================================================ */
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: 0.4px;
     border: none;
     border-radius: 0;
     min-height: 0;
     padding: 0;
     margin: 0;
+    text-shadow: none;
+    box-shadow: none;
 }
 
-/* pasek jako wyspa */
 window#waybar {
-    background: transparent;
-    color: #e6e6e6;
+    background: #0c0e12;
+    border-bottom: 1px solid rgba(0, 170, 255, 0.18);
+    color: #9ba3af;
 }
 
 window#waybar > box {
-    background: rgba(12, 14, 18, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 14px;
-    padding: 0 6px;
+    padding: 0 10px;
 }
 
-/* ── lewa strona ───────────────────────────────────────── */
+/* ── znak systemu ──────────────────────────────────────── */
 
 #custom-hwl {
-    color: #00aaff;
+    color: #0c0e12;
+    background: #00aaff;
     font-weight: 700;
-    padding: 0 14px 0 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.6px;
+    padding: 0 10px;
+    margin: 0 10px 0 0;
 }
 
+#custom-hwl:hover {
+    background: #4dc4ff;
+}
+
+/* ── obszary robocze jako indeksy ──────────────────────── */
+
 #workspaces {
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 10px;
-    padding: 3px 4px;
-    margin: 6px 6px 6px 0;
+    padding: 0;
 }
 
 #workspaces button {
-    min-width: 26px;
-    padding: 0 8px;
-    margin: 0 2px;
-    border-radius: 8px;
-    color: #6f7784;
+    min-width: 30px;
+    padding: 0 6px;
+    color: #4b5263;
     background: transparent;
-    transition: all 120ms ease-out;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    transition: color 100ms linear, border-color 100ms linear;
 }
 
 #workspaces button:hover {
-    color: #c8ccd2;
-    background: rgba(255, 255, 255, 0.06);
+    color: #e6e6e6;
+    background: rgba(0, 170, 255, 0.06);
 }
 
 #workspaces button.active {
-    color: #0c0e12;
-    background: #00aaff;
+    color: #00aaff;
+    border-bottom: 2px solid #00aaff;
     font-weight: 700;
 }
 
 #workspaces button.urgent {
-    color: #ffffff;
-    background: #ff5555;
+    color: #ff5555;
+    border-bottom-color: #ff5555;
 }
 
 #window {
-    color: #9ba3af;
-    padding: 0 12px;
+    color: #6f7784;
+    padding: 0 14px;
     font-weight: 400;
+    letter-spacing: 0.2px;
 }
 
-/* ── środek ────────────────────────────────────────────── */
+/* ── zegar ─────────────────────────────────────────────── */
 
 #clock {
-    color: #ffffff;
+    color: #e6e6e6;
     font-weight: 700;
-    padding: 0 16px;
-    letter-spacing: 0.5px;
+    letter-spacing: 2.2px;
+    padding: 0 10px;
 }
 
-/* ── prawa strona ──────────────────────────────────────── */
+/* ── telemetria ────────────────────────────────────────── */
 
 #tray,
 #pulseaudio,
@@ -93,59 +101,43 @@ window#waybar > box {
 #memory,
 #battery,
 #custom-lock {
-    padding: 0 12px;
-    color: #c8ccd2;
-    border-radius: 10px;
-    transition: all 120ms ease-out;
+    padding: 0 10px;
+    color: #9ba3af;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 #tray {
-    padding: 0 10px;
+    padding: 0 8px;
+    border-left: none;
 }
 
 #pulseaudio:hover,
 #network:hover,
+#cpu:hover,
+#memory:hover,
 #battery:hover,
 #custom-lock:hover {
-    background: rgba(0, 170, 255, 0.14);
     color: #00aaff;
+    background: rgba(0, 170, 255, 0.07);
 }
 
 #custom-lock {
     color: #6f7784;
-    padding-right: 14px;
+    padding-right: 12px;
 }
 
-#custom-lock:hover {
-    color: #00aaff;
-    background: transparent;
-}
+#battery.warning { color: #ffb454; }
+#battery.critical { color: #ff5555; }
+#network.disconnected { color: #ff5555; }
 
-#battery.warning {
-    color: #ffb454;
-}
-
-#battery.critical {
-    color: #ff5555;
-    animation: blink 1.2s steps(2) infinite;
-}
-
-#network.disconnected {
-    color: #ff5555;
-}
-
-@keyframes blink {
-    to { color: #ffffff; }
-}
-
-/* tooltip */
 tooltip {
-    background: rgba(20, 23, 29, 0.97);
+    background: #14171d;
     border: 1px solid rgba(0, 170, 255, 0.35);
-    border-radius: 10px;
+    border-radius: 2px;
 }
 
 tooltip label {
     color: #e6e6e6;
     padding: 6px;
+    font-size: 11px;
 }

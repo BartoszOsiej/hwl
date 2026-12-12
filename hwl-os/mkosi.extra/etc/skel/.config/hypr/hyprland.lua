@@ -41,12 +41,13 @@ end)
 
 hl.config({
   general = {
-    gaps_in = 4, gaps_out = 12, border_size = 2,
+    gaps_in = 6, gaps_out = 14, border_size = 2,
+    -- jedna ramka, jeden akcent; nieaktywne okna prawie znikaja (blueprint)
     col = { active_border = "rgba(00aaffee)", inactive_border = "rgba(2a2f3a88)" },
     resize_on_border = true, allow_tearing = false, layout = "dwindle",
   },
   decoration = {
-    rounding = 12, active_opacity = 1.0, inactive_opacity = 0.96, fullscreen_opacity = 1.0,
+    rounding = 6, active_opacity = 1.0, inactive_opacity = 0.97, fullscreen_opacity = 1.0,
     blur = { enabled = true, size = 6, passes = 3, new_optimizations = true, xray = true,
              noise = 0.03, contrast = 0.95, brightness = 0.85, vibrancy = 0.15 },
     shadow = { enabled = true, range = 20, render_power = 3, color = "rgba(00000066)" },

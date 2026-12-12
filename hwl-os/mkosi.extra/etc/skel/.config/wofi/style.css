@@ -1,31 +1,34 @@
-/* HWL OS — launcher (wofi) */
+/* HWL OS — launcher (wofi) · blueprint */
 
 window {
-    margin: 0px;
-    background-color: rgba(12, 14, 18, 0.96);
-    border: 1px solid rgba(0, 170, 255, 0.55);
-    border-radius: 14px;
+    margin: 0;
+    padding: 0;
+    background-color: #0c0e12;
+    border: 1px solid rgba(0, 170, 255, 0.35);
+    border-radius: 2px;
     font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 #outer-box {
-    margin: 6px;
-    padding: 6px;
+    margin: 0;
+    padding: 14px;
 }
 
 #input {
-    margin: 4px 4px 10px 4px;
-    padding: 10px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    background-color: #14171d;
+    margin: 0 0 12px 0;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid rgba(0, 170, 255, 0.45);
+    border-radius: 0;
+    background-color: transparent;
     color: #ffffff;
     caret-color: #00aaff;
+    letter-spacing: 0.6px;
 }
 
 #input:focus {
-    border: 1px solid rgba(0, 170, 255, 0.7);
+    border-bottom: 1px solid #00aaff;
 }
 
 #scroll {
@@ -33,25 +36,26 @@ window {
 }
 
 #entry {
-    padding: 9px 12px;
-    margin: 2px 2px;
-    border-radius: 9px;
+    padding: 8px 10px;
+    margin: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
     background: transparent;
-    transition: all 100ms ease-out;
 }
 
 #entry:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.04);
 }
 
 #entry:selected {
-    background-color: rgba(0, 170, 255, 0.18);
-    border: 1px solid rgba(0, 170, 255, 0.55);
+    background-color: rgba(0, 170, 255, 0.10);
+    border-left: 2px solid #00aaff;
 }
 
 #text {
     margin-left: 10px;
-    color: #e6e6e6;
+    color: #c8ccd2;
+    letter-spacing: 0.2px;
 }
 
 #entry:selected #text {

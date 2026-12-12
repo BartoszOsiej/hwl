@@ -7,6 +7,10 @@ All notable changes to HWL OS are documented here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- waybar crash loop with `"format": "{id:02}"` for workspaces (waybar requires a
+  numeric argument, aborted with `format specifier requires numeric argument`),
+  and foot 1.28 rejecting `[colors]` and `[cursor] color` (now `[colors-dark]`
+  and `cursor =`), which printed errors in every terminal.
 - Double desktop processes: `waybar`, `hyprpaper`, `mako` and `hypridle` were
   started both by `hyprland.lua` and by their own systemd user units, so the VM
   showed two bars. The Lua autostart now leaves them to systemd.
@@ -20,6 +24,14 @@ All notable changes to HWL OS are documented here. The format follows
   `hypridle` carry `ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland`, because
   under Plasma they started anyway and drew the HWL bar over the KDE desktop
   (`XDG_CURRENT_DESKTOP=KDE` confirmed in a VM).
+- Visual identity "blueprint" instead of a stock rice: the bar is a flat
+  hairline strip (accent block `HWL`, workspace indices 1-5, letterspaced clock,
+  separated telemetry) instead of a rounded island; wofi, mako and hyprlock use
+  the same rules (square corners, 1-2 px lines, one accent); Hyprland falls back
+  to 6 px rounding with a single accent border.
+- `hwl-os/tools/make-wallpaper.py` draws the desktop wallpaper from the palette
+  instead of shipping a stock photo: grid, isometric lines, arcs, corner marks,
+  grain. Reproducible and licence-free.
 ### Added
 - Hyprland configuration ported to `hyprland.lua`: since Hyprland 0.57 the legacy
   `hyprland.conf` is ignored, so 0.1.0 images would start with a generated default
