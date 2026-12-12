@@ -4,7 +4,7 @@
 > (Szczecin, Polska). Cztery linie: FOAL, Gaming, Office, Cybersecurity.
 > Instalator netinstall, własne podpisane repozytorium paczek [hwl], zero AUR w produkcji.
 
-Wygenerowane 2026-12-11 ze źródeł strony. Każda strona ma bliźniaka w markdownie:
+Wygenerowane 2026-12-12 ze źródeł strony. Każda strona ma bliźniaka w markdownie:
 dopisz `.md` do adresu strony albo weź wszystko z `/llms-full.txt`.
 
 ## Kanoniczne odpowiedzi

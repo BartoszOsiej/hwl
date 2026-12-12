@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=HWL OS
+Comment=Hyprland z konfiguracja HWL (/etc/skel)
+Exec=/usr/bin/start-hyprland
+Type=Application
+DesktopNames=Hyprland

@@ -7,7 +7,7 @@ page_type: documentation
 description: "How to add the signed [hwl] repository to Arch Linux: PGP key 913F6098, pacman.conf entry, package list, OnlyOffice from the GitHub release and manual signature verification."
 source_html: https://hwl.hartwell-labs.pl/repo/
 markdown_twin: https://hwl.hartwell-labs.pl/repo.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 

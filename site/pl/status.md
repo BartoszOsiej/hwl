@@ -7,7 +7,7 @@ page_type: report
 description: "Rzetelny status HWL OS 0.1.0: co jest zbudowane i sprawdzone, czego nie testowano (instalacja na dysk, loader z firmware, LUKS), oraz kolejność następnych kroków."
 source_html: https://hwl.hartwell-labs.pl/pl/status/
 markdown_twin: https://hwl.hartwell-labs.pl/pl/status.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -35,7 +35,7 @@ Poniżej jest to, co faktycznie zostało uruchomione i sprawdzone — oraz to, c
 |---|---|
 | ISO bootuje | QEMU dochodzi do „Welcome to HWL OS 0.1.0 (LIVE)”, montuje /dev/sr0 i squashfs. Wcześniej był realny błąd: brak hooka archiso w initramfs dawał Failed to start Switch Root — naprawiony. |
 | Repo podpisane | gpg --verify bazy: Good signature; pacman -Sy z SigLevel = Required DatabaseOptional na świeżym keyringu listuje cztery paczki. |
-| Obrazy linii | Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto hwl uid 1000, sddm, NetworkManager, PRETTY_NAME z nazwą linii. |
+| Obrazy linii | Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto hwl uid 1000, greetd, NetworkManager, PRETTY_NAME z nazwą linii. |
 | Instalator | Kompiluje się bez ostrzeżeń; --list na realnym sprzęcie pokazuje tylko dysk bez systemu; --dry-run daje 34 kroki z poprawnymi nazwami partycji dla wszystkich linii. |
 | CI | Workflow buduje paczki w kontenerze Archa i przechodzi na zielono. |
 

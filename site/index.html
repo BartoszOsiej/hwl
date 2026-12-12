@@ -87,7 +87,7 @@
       <div class="kicker">Lines</div>
       <h2>Same foundation, different toolset.</h2>
       <p>Every line is a different package set on a shared configuration core: Hyprland,
-         waybar, foot, wofi, sddm, the same rice and the same keybindings. What differs
+         waybar, foot, wofi, greetd, the same rice and the same keybindings. What differs
          is what the system is for.</p>
     </div>
     <div class="prod-grid">
@@ -177,7 +177,7 @@
         <tr><th>Component</th><th>State</th><th>How it was checked</th></tr>
         <tr><td>ISO boot</td><td><span class="badge ok">WORKS</span></td><td>QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts <code>/dev/sr0</code> and the squashfs image.</td></tr>
         <tr><td>Repository signature</td><td><span class="badge ok">WORKS</span></td><td><code>pacman -Sy</code> with <code>SigLevel = Required DatabaseOptional</code> on a clean keyring</td></tr>
-        <tr><td>Line images</td><td><span class="badge ok">BUILT</span></td><td>FOAL and Office were mounted and checked: user <code>hwl</code>, sddm, NetworkManager, <code>PRETTY_NAME</code>.</td></tr>
+        <tr><td>Line images</td><td><span class="badge ok">BUILT</span></td><td>FOAL and Office were mounted and checked: user <code>hwl</code>, greetd, NetworkManager, <code>PRETTY_NAME</code>.</td></tr>
         <tr><td>Install to disk</td><td><span class="badge warn">UNTESTED</span></td><td>Installer verified in <code>--dry-run</code>; a real install needs a spare disk.</td></tr>
         <tr><td>Boot via firmware loader</td><td><span class="badge warn">UNTESTED</span></td><td>QEMU booted with <code>-kernel</code>; syslinux and systemd-boot were not tested.</td></tr>
       </table>

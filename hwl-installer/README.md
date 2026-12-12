@@ -21,7 +21,7 @@ Linie: `foal`, `gaming`, `office`, `cyber`.
 4. **Konfiguracja** — fstab po UUID, strefa czasu, locale, hostname, `PRETTY_NAME` z nazwą linii.
 5. **Boot** — systemd-boot + wpis `hwl.conf` z jądrem LTS i microcode.
 6. **Konto** — użytkownik `hwl` w grupie `wheel`, `%wheel` w sudoers, kopia rice'a z `/etc/skel`.
-7. **Usługi** — NetworkManager, timesyncd, fstrim, sddm; snapper na `@snapshots`.
+7. **Usługi** — NetworkManager, timesyncd, fstrim, greetd; snapper na `@snapshots`.
 
 ## Bezpieczeństwo
 

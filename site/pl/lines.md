@@ -7,7 +7,7 @@ page_type: catalog
 description: "Cztery linie HWL OS na wspólnym fundamencie: FOAL (codzienny, LTS), Gaming (zen, Steam, Wine, gamescope), Office (dokumenty, druk, OnlyOffice) i Cybersecurity (ofensywa, audyt, sieć)."
 source_html: https://hwl.hartwell-labs.pl/pl/lines/
 markdown_twin: https://hwl.hartwell-labs.pl/pl/lines.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -25,7 +25,7 @@ Pomiń do treści
 
 # Cztery zestawy paczek, jeden wygląd i jedne skróty.
 
-Hyprland, waybar, foot, wofi, sddm, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie jest SUPER+Enter.
+Hyprland, waybar, foot, wofi, greetd, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie jest SUPER+Enter.
 
 ## FOAL
 
@@ -36,7 +36,7 @@ System na co dzień, projektowany pod 8 GB RAM. Bez Steama i bez biurowego balas
 | Warstwa | Zawartość |
 |---|---|
 | Jądro | linux-lts + nagłówki |
-| Pulpit | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
+| Pulpit | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, greetd |
 | Dopieszczenie | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
 | Typografia | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct i qt6-wayland dla aplikacji Qt |
 
@@ -157,7 +157,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Linie_
    - H1: _Cztery zestawy paczek, jeden wygląd i jedne skróty._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie j_
+   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, greetd, ten sam rice z /etc/skel i te same skróty klawiszowe w każdej linii. Różnica jest w jądrze i narzędziach, nie w tym, gdzie_
 3. **Sekcja `#foal`** — *FOAL*
    - Kicker: _01 · codzienny_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)

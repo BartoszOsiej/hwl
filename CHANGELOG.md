@@ -6,13 +6,31 @@ All notable changes to HWL OS are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Double desktop processes: `waybar`, `hyprpaper`, `mako` and `hypridle` were
+  started both by `hyprland.lua` and by their own systemd user units, so the VM
+  showed two bars. The Lua autostart now leaves them to systemd.
+- Missing wallpaper: hyprpaper 0.8 ignores `wallpaper = MONITOR, path`; the
+  config uses `wallpaper { monitor = ... }` blocks with an empty monitor as the
+  fallback for every output.
+- `sudo` refused every command for `hwl`: the account was in `wheel` but no
+  `/etc/sudoers.d` entry existed.
+
 ### Added
 - Hyprland configuration ported to `hyprland.lua`: since Hyprland 0.57 the legacy
   `hyprland.conf` is ignored, so 0.1.0 images would start with a generated default
   config and no keybindings or bar.
 - One palette across Hyprland, KDE Plasma, Qt (qt6ct) and GTK: `HWL.colors`,
   `kdeglobals`, `kcminputrc`, `gtk-3.0`/`gtk-4.0`, `breeze`/`breeze-icons`.
-- SDDM configuration with the `maya` theme in the HWL palette, font and cursor.
+- Lightweight login: `greetd` + ReGreet (GTK4) under `cage` instead of SDDM. SDDM
+  pulls a Qt greeter stack and, tested in a VM, failed to start at all
+  (`libQt5Quick.so.5` missing, then `libQt6Gui` abort on Wayland). greetd needs
+  no Qt and starts in ~2 s in the same VM.
+- `HWL` GTK4 theme (`/usr/share/themes/HWL`) with the shared palette, used by the
+  greeter; libadwaita overrides `regreet.css`, so the theme is forced with
+  `GTK_THEME=HWL`.
+- `hwl.desktop` session entry: the `hyprland-uwsm` entry is removed from images
+  because `uwsm` is not installed and login returned to the greeter immediately.
 - `hwl-os/tools/check-rice.py` and a CI job that validates the rice against the
   real Hyprland binary (`--verify-config`), the Nerd Font cmap, the palette,
   referenced files and per-line package sets.

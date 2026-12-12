@@ -4,7 +4,7 @@
 > Four lines: FOAL, Gaming, Office, Cybersecurity. Netinstall installer,
 > our own signed [hwl] package repository, no AUR in production.
 
-Generated 2026-12-11 from the site source. Every page has a markdown twin:
+Generated 2026-12-12 from the site source. Every page has a markdown twin:
 append `.md` to the page URL, or grab everything from `/llms-full.txt`.
 
 ## Canonical answers

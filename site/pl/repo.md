@@ -7,7 +7,7 @@ page_type: documentation
 description: "Jak dodać podpisane repozytorium [hwl] do Arch Linuksa: klucz PGP 913F6098, wpis w pacman.conf, lista paczek, OnlyOffice z wydania GitHub i weryfikacja podpisu bazy."
 source_html: https://hwl.hartwell-labs.pl/pl/repo/
 markdown_twin: https://hwl.hartwell-labs.pl/pl/repo.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 

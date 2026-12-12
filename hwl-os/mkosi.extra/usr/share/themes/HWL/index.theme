@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=HWL
+Comment=Paleta HWL OS (ciemna, akcent #00aaff)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=HWL
+MetacityTheme=HWL
+IconTheme=breeze
+CursorTheme=breeze_cursors

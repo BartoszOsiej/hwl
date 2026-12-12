@@ -55,9 +55,20 @@ for unit in NetworkManager.service systemd-timesyncd.service fstrim.timer; do
     fi
 done
 
-# SDDM istnieje tylko w liniach z GUI (FOAL, Gaming) — obraz bazowy go nie ma.
-if [ -f "$ROOT/usr/lib/systemd/system/sddm.service" ]; then
-    systemctl --root="$ROOT" enable sddm.service
+# greetd istnieje tylko w liniach z GUI — obraz bazowy go nie ma.
+if [ -f "$ROOT/usr/lib/systemd/system/greetd.service" ]; then
+    # greeter musi byc nieuprzywilejowany i bez powloki
+    if ! grep -q '^greeter:' "$ROOT/etc/passwd"; then
+        chroot "$ROOT" useradd -r -M -d /var/lib/greetd -s /sbin/nologin -c "HWL Greeter" greeter
+    fi
+    install -d -m 0755 "$ROOT/var/lib/greetd"
+    chown 1000:1000 "$ROOT/var/lib/greetd" 2>/dev/null || true
+    # regreet czyta konfiguracje jako greeter; bez +r nie wczyta CSS
+    chmod -R go+r "$ROOT/etc/greetd"
+    # hyprland-uwsm.desktop wymaga uwsm, ktorego obraz nie ma: greeter wybieral
+    # ta sesje i logowanie konczylo sie natychmiastowym powrotem do loginu (VM).
+    rm -f "$ROOT/usr/share/wayland-sessions/hyprland-uwsm.desktop"
+    systemctl --root="$ROOT" enable greetd.service
 fi
 
 echo "HWL: gotowe"

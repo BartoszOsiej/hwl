@@ -1,0 +1,11 @@
+# HWL OS — wyglad greetera (GTK4). Paleta wspolna z Hyprland/KDE/GTK.
+[background]
+path = "/usr/share/backgrounds/hwl-os/default.jpg"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+theme_name = "HWL"
+icon_theme_name = "breeze"
+cursor_theme_name = "breeze_cursors"
+font_name = "JetBrainsMono Nerd Font 11"

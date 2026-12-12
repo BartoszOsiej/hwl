@@ -1,5 +1,5 @@
 # Hartwell Labs — every page as markdown
-Generated 2026-12-11 · 5 pages · index: https://hwl.hartwell-labs.pl/llms.txt
+Generated 2026-12-12 · 5 pages · index: https://hwl.hartwell-labs.pl/llms.txt
 
 
 ---
@@ -12,7 +12,7 @@ page_type: landing
 description: "HWL OS is Hartwell Labs' Arch Linux distribution in four lines: FOAL, Gaming, Office and Cybersecurity. Netinstall installer, our own signed package repository, no AUR in production."
 source_html: https://hwl.hartwell-labs.pl/
 markdown_twin: https://hwl.hartwell-labs.pl/index.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -45,7 +45,7 @@ HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the def
 
 *Lines*
 
-Every line is a different package set on a shared configuration core: Hyprland, waybar, foot, wofi, sddm, the same rice and the same keybindings. What differs is what the system is for.
+Every line is a different package set on a shared configuration core: Hyprland, waybar, foot, wofi, greetd, the same rice and the same keybindings. What differs is what the system is for.
 
 ## Netinstall, not a disk image.
 
@@ -89,7 +89,7 @@ We would rather say it plainly than pretend 0.1.0 is ready for everything.
 |---|---|---|
 | ISO boot | WORKS | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and the squashfs image. |
 | Repository signature | WORKS | pacman -Sy with SigLevel = Required DatabaseOptional on a clean keyring |
-| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME. |
+| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, greetd, NetworkManager, PRETTY_NAME. |
 | Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk. |
 | Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux and systemd-boot were not tested. |
 
@@ -193,7 +193,7 @@ page_type: guide
 description: "How to install HWL OS: download the 0.1.0 ISO, write it to a medium, boot in BIOS/UEFI, run the netinstall installer (btrfs, systemd-boot), first steps after install and known limitations."
 source_html: https://hwl.hartwell-labs.pl/install/
 markdown_twin: https://hwl.hartwell-labs.pl/install.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -272,7 +272,7 @@ Interactive mode: pick a line, a disk, hostname and password, then a confirmatio
 | Configuration | UUID-based fstab, timezone, locale, hostname, PRETTY_NAME with the line name |
 | Boot | systemd-boot and an hwl.conf entry with the LTS kernel and microcode |
 | Account | hwl in group wheel, sudoers, rice from /etc/skel |
-| Services | NetworkManager, timesyncd, fstrim, sddm; snapper on @snapshots |
+| Services | NetworkManager, timesyncd, fstrim, greetd; snapper on @snapshots |
 
 ## First minutes after install
 
@@ -393,7 +393,7 @@ page_type: catalog
 description: "Four HWL OS lines on a shared foundation: FOAL (everyday, LTS), Gaming (zen, Steam, Wine, gamescope), Office (documents, printing, OnlyOffice) and Cybersecurity (offensive work, audits, networking)."
 source_html: https://hwl.hartwell-labs.pl/lines/
 markdown_twin: https://hwl.hartwell-labs.pl/lines.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -411,7 +411,7 @@ Skip to content
 
 # Four package sets, one look and one set of keybindings.
 
-Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
+Hyprland, waybar, foot, wofi, greetd, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
 
 ## FOAL
 
@@ -422,7 +422,7 @@ A system for daily use, designed around 8 GB of RAM. No Steam and no office bloa
 | Layer | Contents |
 |---|---|
 | Kernel | linux-lts plus headers |
-| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
+| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, greetd |
 | Polish | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
 | Typography | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps |
 
@@ -543,7 +543,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Lines_
    - H1: _Four package sets, one look and one set of keybindings._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUP_
+   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, greetd, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where S_
 3. **Sekcja `#foal`** — *FOAL*
    - Kicker: _01 · everyday_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)
@@ -586,7 +586,7 @@ page_type: documentation
 description: "How to add the signed [hwl] repository to Arch Linux: PGP key 913F6098, pacman.conf entry, package list, OnlyOffice from the GitHub release and manual signature verification."
 source_html: https://hwl.hartwell-labs.pl/repo/
 markdown_twin: https://hwl.hartwell-labs.pl/repo.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -779,7 +779,7 @@ page_type: report
 description: "An honest status of HWL OS 0.1.0: what is built and verified, what has not been tested (install to disk, firmware loader, LUKS) and the order of the next steps."
 source_html: https://hwl.hartwell-labs.pl/status/
 markdown_twin: https://hwl.hartwell-labs.pl/status.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -807,7 +807,7 @@ Below is what has actually been run and verified, and what nobody has tested yet
 |---|---|
 | ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root; now fixed. |
 | Repository signed | gpg --verify of the database: Good signature; pacman -Sy with SigLevel = Required DatabaseOptional on a fresh keyring lists four packages. |
-| Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, sddm, NetworkManager, PRETTY_NAME with the line name. |
+| Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, greetd, NetworkManager, PRETTY_NAME with the line name. |
 | Installer | Compiles without warnings; --list on real hardware shows only the disk without a system; --dry-run produces 34 steps with correct partition names for every line. |
 | CI | The workflow builds packages in an Arch container and passes green. |
 

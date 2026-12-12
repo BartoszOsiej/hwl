@@ -7,7 +7,7 @@ page_type: landing
 description: "HWL OS is Hartwell Labs' Arch Linux distribution in four lines: FOAL, Gaming, Office and Cybersecurity. Netinstall installer, our own signed package repository, no AUR in production."
 source_html: https://hwl.hartwell-labs.pl/
 markdown_twin: https://hwl.hartwell-labs.pl/index.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -40,7 +40,7 @@ HWL OS is an Arch Linux distribution built by Hartwell Labs. Hyprland is the def
 
 *Lines*
 
-Every line is a different package set on a shared configuration core: Hyprland, waybar, foot, wofi, sddm, the same rice and the same keybindings. What differs is what the system is for.
+Every line is a different package set on a shared configuration core: Hyprland, waybar, foot, wofi, greetd, the same rice and the same keybindings. What differs is what the system is for.
 
 ## Netinstall, not a disk image.
 
@@ -84,7 +84,7 @@ We would rather say it plainly than pretend 0.1.0 is ready for everything.
 |---|---|---|
 | ISO boot | WORKS | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and the squashfs image. |
 | Repository signature | WORKS | pacman -Sy with SigLevel = Required DatabaseOptional on a clean keyring |
-| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, sddm, NetworkManager, PRETTY_NAME. |
+| Line images | BUILT | FOAL and Office were mounted and checked: user hwl, greetd, NetworkManager, PRETTY_NAME. |
 | Install to disk | UNTESTED | Installer verified in --dry-run; a real install needs a spare disk. |
 | Boot via firmware loader | UNTESTED | QEMU booted with -kernel; syslinux and systemd-boot were not tested. |
 

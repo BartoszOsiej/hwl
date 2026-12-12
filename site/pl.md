@@ -7,7 +7,7 @@ page_type: landing
 description: "HWL OS to oparta na Arch Linuksie dystrybucja Hartwell Labs w czterech liniach: FOAL, Gaming, Office i Cybersecurity. Instalator netinstall, własne podpisane repozytorium paczek, zero AUR w produkcji."
 source_html: https://hwl.hartwell-labs.pl/pl/
 markdown_twin: https://hwl.hartwell-labs.pl/pl.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -40,7 +40,7 @@ HWL OS to dystrybucja oparta na Arch Linuksie, budowana przez Hartwell Labs. Hyp
 
 *Linie*
 
-Każda linia to inny zestaw paczek na wspólnym jądrze konfiguracji: Hyprland, waybar, foot, wofi, sddm, ten sam rice i te same skróty. Różni się to, co ma robić.
+Każda linia to inny zestaw paczek na wspólnym jądrze konfiguracji: Hyprland, waybar, foot, wofi, greetd, ten sam rice i te same skróty. Różni się to, co ma robić.
 
 ## Netinstall, nie obraz dysku.
 
@@ -84,7 +84,7 @@ Wolimy to powiedzieć wprost, niż udawać, że 0.1.0 jest gotowe na wszystko.
 |---|---|---|
 | Boot ISO | DZIAŁA | QEMU do „Welcome to HWL OS 0.1.0 (LIVE)”, montowanie /dev/sr0 i squashfs |
 | Podpis repo | DZIAŁA | pacman -Sy z SigLevel = Required DatabaseOptional na czystym keyringu |
-| Obrazy linii | ZBUDOWANE | FOAL i Office zamontowane: konto hwl, sddm, NetworkManager, PRETTY_NAME |
+| Obrazy linii | ZBUDOWANE | FOAL i Office zamontowane: konto hwl, greetd, NetworkManager, PRETTY_NAME |
 | Instalacja na dysk | NIETESTOWANE | Instalator sprawdzony w --dry-run; realna instalacja wymaga osobnego dysku |
 | Loader z firmware | NIETESTOWANE | QEMU bootował przez -kernel; syslinux/systemd-boot nie były użyte |
 

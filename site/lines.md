@@ -7,7 +7,7 @@ page_type: catalog
 description: "Four HWL OS lines on a shared foundation: FOAL (everyday, LTS), Gaming (zen, Steam, Wine, gamescope), Office (documents, printing, OnlyOffice) and Cybersecurity (offensive work, audits, networking)."
 source_html: https://hwl.hartwell-labs.pl/lines/
 markdown_twin: https://hwl.hartwell-labs.pl/lines.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -25,7 +25,7 @@ Skip to content
 
 # Four package sets, one look and one set of keybindings.
 
-Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
+Hyprland, waybar, foot, wofi, greetd, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUPER+Enter is.
 
 ## FOAL
 
@@ -36,7 +36,7 @@ A system for daily use, designed around 8 GB of RAM. No Steam and no office bloa
 | Layer | Contents |
 |---|---|
 | Kernel | linux-lts plus headers |
-| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, sddm |
+| Desktop | hyprland, xdg-desktop-portal-hyprland, waybar, foot, wofi, greetd |
 | Polish | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
 | Typography | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps |
 
@@ -157,7 +157,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Lines_
    - H1: _Four package sets, one look and one set of keybindings._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, sddm, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where SUP_
+   - Lede (`--txt-2`, ~19px): _Hyprland, waybar, foot, wofi, greetd, the same rice from /etc/skel and the same shortcuts in every line. The difference is the kernel and the tools, not where S_
 3. **Sekcja `#foal`** — *FOAL*
    - Kicker: _01 · everyday_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (1 akapitów)

@@ -1,0 +1,7 @@
+[terminal]
+vt = next
+
+[default_session]
+# GTK_THEME wymusza motyw HWL: regreet.css przegrywa z libadwaita.
+command = "cage -s -- env GTK_THEME=HWL regreet"
+user = "greeter"

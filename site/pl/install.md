@@ -7,7 +7,7 @@ page_type: guide
 description: "Jak zainstalować HWL OS: pobranie ISO 0.1.0, zapis na nośnik, boot w BIOS/UEFI, instalator netinstall (btrfs, systemd-boot), pierwsze kroki po instalacji i znane ograniczenia."
 source_html: https://hwl.hartwell-labs.pl/pl/install/
 markdown_twin: https://hwl.hartwell-labs.pl/pl/install.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -86,7 +86,7 @@ Tryb interaktywny: wybór linii, dysku, hostname i hasła, potem ekran potwierdz
 | Konfiguracja | fstab po UUID, strefa czasu, locale, hostname, PRETTY_NAME z nazwą linii |
 | Boot | systemd-boot i wpis hwl.conf z jądrem LTS i mikrokodem |
 | Konto | hwl w grupie wheel, sudoers, rice z /etc/skel |
-| Usługi | NetworkManager, timesyncd, fstrim, sddm; snapper na @snapshots |
+| Usługi | NetworkManager, timesyncd, fstrim, greetd; snapper na @snapshots |
 
 ## Pierwsze minuty po instalacji
 

@@ -226,7 +226,7 @@ pub fn build_steps(cfg: &InstallConfig) -> Vec<Step> {
     ));
     steps.push(Step::chroot(
         "Włączanie usług: sieć, czas, menedżer logowania",
-        "systemctl enable NetworkManager systemd-timesyncd fstrim.timer sddm",
+        "systemctl enable NetworkManager systemd-timesyncd fstrim.timer greetd",
     ));
     steps.push(Step::chroot(
         "Konfiguracja snappera na @snapshots",

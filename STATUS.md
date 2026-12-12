@@ -81,7 +81,7 @@ publikacją. Plik publiczny `hwl-os.gpg` jest w paczce `hwl-keyring`.
 ## 3. Co jest sprawdzone (dowody, nie założenia)
 
 - FOAL: montowanie obrazu → konto `hwl` uid 1000, hash w `/etc/shadow`,
-  `~/.config` z rice'em, `display-manager.service → sddm`, NetworkManager,
+  `~/.config` z rice'em, `display-manager.service → greetd`, NetworkManager,
   `PRETTY_NAME="HWL OS 0.1.0 (FOAL)"`, hostname `hwl`, `Europe/Warsaw`, `locale-archive` 5.4 MB.
 - Office: montowanie obrazu → `PRETTY_NAME="HWL OS 0.1.0 (OFFICE)"`.
 - Rice: każdy znak spoza ASCII sprawdzony w `cmap` JetBrainsMono Nerd Font (12 262 glify).

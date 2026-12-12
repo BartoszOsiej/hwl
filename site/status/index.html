@@ -63,7 +63,7 @@
         <tr><th>Component</th><th>Evidence</th></tr>
         <tr><td>ISO boots</td><td>QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts <code>/dev/sr0</code> and squashfs. There was a real bug before: a missing <code>archiso</code> hook in the initramfs caused <code>Failed to start Switch Root</code>; now fixed.</td></tr>
         <tr><td>Repository signed</td><td><code>gpg --verify</code> of the database: <code>Good signature</code>; <code>pacman -Sy</code> with <code>SigLevel = Required DatabaseOptional</code> on a fresh keyring lists four packages.</td></tr>
-        <tr><td>Line images</td><td>Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user <code>hwl</code> uid 1000, sddm, NetworkManager, <code>PRETTY_NAME</code> with the line name.</td></tr>
+        <tr><td>Line images</td><td>Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user <code>hwl</code> uid 1000, greetd, NetworkManager, <code>PRETTY_NAME</code> with the line name.</td></tr>
         <tr><td>Installer</td><td>Compiles without warnings; <code>--list</code> on real hardware shows only the disk without a system; <code>--dry-run</code> produces 34 steps with correct partition names for every line.</td></tr>
         <tr><td>CI</td><td>The workflow builds packages in an Arch container and passes green.</td></tr>
       </table>

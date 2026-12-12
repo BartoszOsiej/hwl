@@ -64,7 +64,7 @@
         <tr><th>Element</th><th>Dowód</th></tr>
         <tr><td>ISO bootuje</td><td>QEMU dochodzi do „Welcome to HWL OS 0.1.0 (LIVE)”, montuje <code>/dev/sr0</code> i squashfs. Wcześniej był realny błąd: brak hooka <code>archiso</code> w initramfs dawał <code>Failed to start Switch Root</code> — naprawiony.</td></tr>
         <tr><td>Repo podpisane</td><td><code>gpg --verify</code> bazy: <code>Good signature</code>; <code>pacman -Sy</code> z <code>SigLevel = Required DatabaseOptional</code> na świeżym keyringu listuje cztery paczki.</td></tr>
-        <tr><td>Obrazy linii</td><td>Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto <code>hwl</code> uid 1000, sddm, NetworkManager, <code>PRETTY_NAME</code> z nazwą linii.</td></tr>
+        <tr><td>Obrazy linii</td><td>Cztery obrazy mkosi zbudowane (FOAL 2,1 GiB; Gaming 3,5 GB; Office 2,9 GB; Cyber 3,7 GB). FOAL i Office zamontowane i sprawdzone: konto <code>hwl</code> uid 1000, greetd, NetworkManager, <code>PRETTY_NAME</code> z nazwą linii.</td></tr>
         <tr><td>Instalator</td><td>Kompiluje się bez ostrzeżeń; <code>--list</code> na realnym sprzęcie pokazuje tylko dysk bez systemu; <code>--dry-run</code> daje 34 kroki z poprawnymi nazwami partycji dla wszystkich linii.</td></tr>
         <tr><td>CI</td><td>Workflow buduje paczki w kontenerze Archa i przechodzi na zielono.</td></tr>
       </table>

@@ -7,7 +7,7 @@ page_type: report
 description: "An honest status of HWL OS 0.1.0: what is built and verified, what has not been tested (install to disk, firmware loader, LUKS) and the order of the next steps."
 source_html: https://hwl.hartwell-labs.pl/status/
 markdown_twin: https://hwl.hartwell-labs.pl/status.md
-last_generated: 2026-12-11
+last_generated: 2026-12-12
 generator: tools/build-ai-pages.py
 ---
 
@@ -35,7 +35,7 @@ Below is what has actually been run and verified, and what nobody has tested yet
 |---|---|
 | ISO boots | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts /dev/sr0 and squashfs. There was a real bug before: a missing archiso hook in the initramfs caused Failed to start Switch Root; now fixed. |
 | Repository signed | gpg --verify of the database: Good signature; pacman -Sy with SigLevel = Required DatabaseOptional on a fresh keyring lists four packages. |
-| Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, sddm, NetworkManager, PRETTY_NAME with the line name. |
+| Line images | Four mkosi images built (FOAL 2.1 GiB; Gaming 3.5 GB; Office 2.9 GB; Cyber 3.7 GB). FOAL and Office mounted and checked: user hwl uid 1000, greetd, NetworkManager, PRETTY_NAME with the line name. |
 | Installer | Compiles without warnings; --list on real hardware shows only the disk without a system; --dry-run produces 34 steps with correct partition names for every line. |
 | CI | The workflow builds packages in an Arch container and passes green. |
 

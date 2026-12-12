@@ -41,7 +41,7 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 | Konto `hwl` (uid 1000, grupa `wheel`) | ✔ `hwl:x:1000:1000:HWL User:/home/hwl:/bin/bash` |
 | Hasło startowe | ✔ hash yescrypt w `/etc/shadow` — **login: `hwl` / hasło: `hwl`, zmień po pierwszym zalogowaniu** |
 | Dotfiles w `~/.config` | ✔ `hypr/ waybar/ foot/ wofi/` (z `/etc/skel`) |
-| Display manager | ✔ `display-manager.service → sddm.service` |
+| Display manager | ✔ `display-manager.service → greetd.service` |
 | Sieć | ✔ `NetworkManager.service` włączony |
 | Tożsamość | ✔ `/etc/os-release` = "HWL OS 0.1.0 (FOAL)", `ID=arch` (zgodność) |
 | Hostname / strefa | ✔ `hwl` / `Europe/Warsaw` |
@@ -51,7 +51,7 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 **Pułapki mkosi 27, na które już się nacięliśmy (nie powtarzać):**
 - `mkosi.extra/` i `mkosi.finalize` **nie są auto-wykrywane**, gdy plik główny leży w katalogu profilu — trzeba `ExtraTrees=../mkosi.extra` i `FinalizeScripts=../mkosi.finalize` w każdym profilu.
 - Skrypt finalize dostaje katalog obrazu w **`$BUILDROOT`**, nie w `$1`. Użycie `$1` z `set -u` = ciche wyjście z kodem 1.
-- `systemctl --root=` przy `enable` ustawia `display-manager.service` (alias), a nie link w `graphical.target.wants` — to jest poprawne, nie szukać `sddm.service` w `wants`.
+- `systemctl --root=` przy `enable` ustawia `display-manager.service` (alias), a nie link w `graphical.target.wants` — to jest poprawne, nie szukać `greetd.service` w `wants`.
 - `mkosi ... build` bez `--force` kończy się natychmiast, jeśli artefakt już istnieje (kod 0, zero pracy).
 
 **Do zrobienia:** mkosi włącza też `systemd-networkd.service` obok NetworkManagera — dwa stosy sieciowe w jednym obrazie; finalize wyłącza go przy następnym buildzie (linia dodana, jeszcze nieprzebudowana).
@@ -72,13 +72,14 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 | `qt6ct/qt6ct.conf` | aplikacje Qt poza KDE: styl Fusion, paleta `HWL`, ta sama czcionka i ikony |
 | `gtk-3.0/`, `gtk-4.0/` | `Adwaita-dark` + `gtk.css` z paletą HWL: Firefox i dialogi GTK nie są już jasne |
 | `/usr/share/color-schemes/HWL.colors` | jedno źródło palety dla KDE i Qt (te same wartości co w rice) |
-| `/etc/sddm.conf.d/10-hwl.conf` | ekran logowania: motyw `maya` w palecie HWL, font i kursor |
+| `/etc/greetd/config.toml` | ekran logowania: greetd + ReGreet pod cage, bez Qt |
+| `/usr/share/themes/HWL` | motyw GTK4 w palecie HWL — greeter i aplikacje GTK |
 
 **Weryfikacja:** `hwl-os/tools/check-rice.py` (uruchamiany w CI) sprawdza:
 `Hyprland --verify-config` na prawdziwym binarce (Hyprland 0.57.2 — wynik `config ok`),
 komplet glifów w `cmap` JetBrainsMono Nerd Font, brak kolorów poza paletą,
 istnienie plików tapety i ekranu blokady, obecność wymaganych pakietów w każdej linii,
-spójność `HWL.colors`/`kdeglobals`/`qt6ct` oraz konfigurację SDDM.
+spójność `HWL.colors`/`kdeglobals`/`qt6ct` oraz konfigurację greetd.
 
 **Weryfikacja wizualna: NIEWYKONANA.** Sesji nie da się uruchomić w tym środowisku (brak DRM/seatu; backend headless Aquamarine kończy się `CBackend::create() failed`), więc wyglądu nie obejrzano. Sprawdzone: parsowanie konfiguracji przez sam Hyprland, glify, paleta, pakiety. Zrzut ekranu pulpitu i ekranu logowania to pierwsza rzecz do zrobienia na sprzęcie.
 

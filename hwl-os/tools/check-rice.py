@@ -134,7 +134,7 @@ def check_glyphs() -> None:
         warnings.append("brak fontu Nerd — pomijam test glifow")
         return
     cmap = set(TTFont(font_path, fontNumber=0).getBestCmap())
-    for f in list(SKEL.rglob("*")) + [HWL / "mkosi.extra/usr/share/sddm/themes/maya/theme.conf.user"]:
+    for f in SKEL.rglob("*"):
         if not f.is_file():
             continue
         if f.suffix not in {".lua", ".css", ".ini", ".conf", ".config"} and f.name != "config":
@@ -241,18 +241,29 @@ def check_gtk() -> None:
             errors.append(f"gtk-{v}: aplikacje GTK nie sa wymuszone na ciemny motyw")
 
 
-def check_sddm() -> None:
-    conf = HWL / "mkosi.extra/etc/sddm.conf.d/10-hwl.conf"
+def check_greetd() -> None:
+    base = HWL / "mkosi.extra/etc/greetd"
+    conf = base / "config.toml"
     if not conf.exists():
-        warnings.append("brak konfiguracji SDDM")
+        errors.append("greetd: brak /etc/greetd/config.toml")
         return
-    cp = configparser.ConfigParser(strict=False)
-    cp.read(conf)
-    theme = cp.get("Theme", "Current", fallback="")
-    if not theme:
-        errors.append("SDDM: brak motywu")
-    if not (HWL / f"mkosi.extra/usr/share/sddm/themes/{theme}").exists():
-        errors.append(f"SDDM: brak katalogu motywu {theme} w obrazie")
+    text = conf.read_text(encoding="utf-8")
+    if "cage" not in text or "regreet" not in text:
+        errors.append("greetd: greeter nie startuje przez cage + regreet")
+    if 'user = "greeter"' not in text:
+        errors.append("greetd: greeter nie jest uruchamiany jako uzytkownik greeter")
+    theme = HWL / "mkosi.extra/usr/share/themes/HWL/gtk-4.0/gtk.css"
+    if not theme.exists():
+        errors.append("greetd: brak motywu GTK4 HWL (login bez palety)")
+    else:
+        c = theme.read_text(encoding="utf-8")
+        for color in ("#0c0e12", "#14171d", "#00aaff", "#e6e6e6"):
+            if color not in c:
+                errors.append(f"greetd: w motywie HWL brak koloru {color}")
+    if "GTK_THEME=HWL" not in text:
+        errors.append("greetd: greeter nie wymusza motywu HWL (libadwaita nadpisze style)")
+    if not (base / "regreet.toml").exists():
+        warnings.append("greetd: brak regreet.toml (domyslne tlo i font)")
 
 
 def main() -> int:
@@ -263,7 +274,7 @@ def main() -> int:
     check_paths()
     check_packages()
     check_gtk()
-    check_sddm()
+    check_greetd()
     for w in warnings:
         print(f"WARN {w}")
     if errors:
