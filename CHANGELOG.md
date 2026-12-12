@@ -7,6 +7,14 @@ All notable changes to HWL OS are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `hwl-settings` (`SUPER + ,`): an HWL-native settings centre (theme, wallpaper,
+  sound, network, brightness, lock, screenshot, keybindings, system info,
+  updates, session) instead of stock desktop settings, plus `hwl-info` and
+  `hwl-keys` (`SUPER + /`) with the full keymap in `/usr/share/hwl/keys.txt`.
+  `check-rice.py` fails when a `hl.bind` in `hyprland.lua` is missing from the
+  keymap, so shortcuts cannot drift from documentation.
+
+### Added
 - `hwl-theme`: a theme system with one palette file per theme rendering every
   surface of the session (waybar, wofi, mako, hyprlock, hyprpaper, Hyprland
   borders, foot, GTK 3/4, KDE colour scheme) plus a generated wallpaper.

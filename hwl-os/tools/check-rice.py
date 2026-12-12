@@ -362,6 +362,43 @@ def check_theme_system() -> None:
                 errors.append(f"motywy: skel/{rel} rozjezdza sie z motywem blueprint")
 
 
+def check_settings_and_keys() -> None:
+    """Ustawienia i mapa skrotow: skrypty, plik skrotow, zgodnosc z hyprland.lua."""
+    bin_dir = HWL / "mkosi.extra/usr/local/bin"
+    for name in ("hwl-settings", "hwl-keys", "hwl-info"):
+        f = bin_dir / name
+        if not f.exists():
+            errors.append(f"ustawienia: brak {name}")
+        elif not os.access(f, os.X_OK):
+            errors.append(f"ustawienia: {name} nie jest wykonywalny")
+    keys = HWL / "mkosi.extra/usr/share/hwl/keys.txt"
+    if not keys.exists():
+        errors.append("skroty: brak /usr/share/hwl/keys.txt")
+        return
+    text = keys.read_text(encoding="utf-8")
+    for section in ("[OKNO]", "[PRZESTRZENIE]", "[SYSTEM]"):
+        if section not in text:
+            errors.append(f"skroty: brak sekcji {section}")
+    combos = set()
+    for line in text.splitlines():
+        if "|" in line and not line.startswith("#"):
+            combos.add(line.split("|", 1)[0].strip().lower())
+
+    lua = (HYPR / "hyprland.lua").read_text(encoding="utf-8")
+    for tool in ("hwl-settings", "hwl-keys"):
+        if tool not in lua:
+            errors.append(f"skroty: hyprland.lua nie wiaze {tool}")
+    alias = {"left": "strzalki", "right": "strzalki", "up": "strzalki", "down": "strzalki",
+             "mouse:272": "LPM + przeciagnij", "mouse:273": "PPM + przeciagnij",
+             "mouse_down": "kolo myszy", "mouse_up": "kolo myszy",
+             "comma": ",", "question": "?", "slash": "/"}
+    for combo in re.findall(r'hl\.bind\(mainMod \.\. " \+ ((?:[A-Z]+ \+ )*[A-Za-z0-9_:]+)"', lua):
+        parts = [alias.get(p, p) for p in combo.split(" + ")]
+        normalized = "super + " + " + ".join(parts).lower()
+        if normalized not in combos:
+            errors.append(f"skroty: {combo} dziala w Hyprlandzie, ale nie ma go w keys.txt")
+
+
 def main() -> int:
     check_hyprland()
     check_palette()
@@ -372,13 +409,14 @@ def main() -> int:
     check_gtk()
     check_greetd()
     check_theme_system()
+    check_settings_and_keys()
     for w in warnings:
         print(f"WARN {w}")
     if errors:
         for e in errors:
             print(f"FAIL {e}")
         return 1
-    print("OK rice: Hyprland, paleta, glify, motywy KDE/Qt/GTK, system motywow, pakiety")
+    print("OK rice: Hyprland, paleta, glify, motywy KDE/Qt/GTK, system motywow, ustawienia i skroty, pakiety")
     return 0
 
 

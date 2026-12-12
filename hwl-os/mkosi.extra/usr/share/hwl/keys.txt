@@ -1,0 +1,37 @@
+# HWL OS — skroty klawiszowe (Super = klawisz Windows)
+# Format: kombinacja|opis  (jedno zrodlo prawdy dla hwl-keys i check-rice)
+
+[OKNO]
+SUPER + Return|terminal (foot)
+SUPER + Q|zamknij okno
+SUPER + F|pelny ekran
+SUPER + SHIFT + F|maksymalizacja
+SUPER + V|przypnij / odepnij okno (float)
+SUPER + P|pseudo-kafel
+SUPER + J|przelacz podzial
+SUPER + strzalki|fokus na okno
+SUPER + SHIFT + strzalki|przesun okno
+SUPER + LPM + przeciagnij|przesun okno mysza
+SUPER + PPM + przeciagnij|zmien rozmiar mysza
+
+[PRZESTRZENIE]
+SUPER + 1..5|przejdz do przestrzeni
+SUPER + SHIFT + 1..5|przenies okno na przestrzen
+SUPER + Tab|nastepna przestrzen
+SUPER + SHIFT + Tab|poprzednia przestrzen
+SUPER + kolo myszy|przelacz przestrzen
+
+[SYSTEM]
+SUPER + D|launcher aplikacji (wofi)
+SUPER + E|pliki (yazi)
+SUPER + C|historia schowka
+SUPER + L|zablokuj ekran
+SUPER + S|zrzut fragmentu ekranu
+SUPER + SHIFT + S|zrzut calego ekranu
+SUPER + ,|ustawienia systemu (hwl-settings)
+SUPER + /|ta lista skrotow
+SUPER + SHIFT + M|wyloguj z sesji
+
+[SPRZET]
+klawisze multimedialne|glosnosc, mute, odtwarzanie
+klawisze jasnosci|jasnosc ekranu (brightnessctl)

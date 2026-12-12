@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# hwl-info — krotki, uczciwy raport o systemie (SUPER + , -> Informacje)
+set -euo pipefail
+ACC=$'\033[38;2;0;170;255m'; DIM=$'\033[38;2;155;163;175m'; BOLD=$'\033[1m'; OFF=$'\033[0m'
+row() { printf '  %s%-14s%s %s\n' "$DIM" "$1" "$OFF" "$2"; }
+
+. /etc/os-release 2>/dev/null || true
+printf '%s\n\n' "${BOLD}${ACC}HWL OS${OFF}  ${DIM}${PRETTY_NAME:-HWL OS}${OFF}"
+row "jądro" "$(uname -r)"
+row "sesja" "${XDG_CURRENT_DESKTOP:-?} / ${XDG_SESSION_TYPE:-?}"
+row "motyw" "$(hwl-theme current 2>/dev/null || echo '?')"
+row "host" "$(uname -m) · $(nproc) wątki"
+row "pamięć" "$(free -h | awk '/^Mem:/ {print $3 " / " $2}')"
+row "dysk /" "$(df -h / | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')"
+row "grafika" "$(lspci 2>/dev/null | awk -F': ' '/VGA|3D/ {print $2; exit}' || echo '?')"
+row "kompozytor" "$(hyprctl version 2>/dev/null | awk -F'v' '/^Hyprland/ {print "Hyprland " $2; exit}' || echo '?')"
+row "sieć" "$(nmcli -t -f STATE general 2>/dev/null || echo 'brak NetworkManager')"
+row "pakiety" "$(pacman -Q 2>/dev/null | wc -l) zainstalowanych"
+printf '\n%s\n' "${DIM}Ustawienia: SUPER + ,   ·   Skróty: SUPER + ?${OFF}"

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# hwl-keys — mapa skrotow HWL OS (SUPER + ?)
+# Czyta /usr/share/hwl/keys.txt; ten sam plik jest sprawdzany przez check-rice.
+set -euo pipefail
+FILE="${HWL_KEYS_FILE:-/usr/share/hwl/keys.txt}"
+[ -r "$FILE" ] || { echo "hwl-keys: brak $FILE" >&2; exit 1; }
+
+ACC=$'\033[38;2;0;170;255m'
+DIM=$'\033[38;2;155;163;175m'
+BOLD=$'\033[1m'
+OFF=$'\033[0m'
+
+printf '%s\n' "${BOLD}${ACC}HWL OS${OFF}  ${DIM}skroty klawiszowe · Super = klawisz Windows${OFF}"
+printf '%s\n' "${DIM}SUPER + ,  ustawienia systemu   ·   SUPER + ?  ta lista${OFF}"
+printf '\n'
+awk -F'|' -v acc="$ACC" -v dim="$DIM" -v bold="$BOLD" -v off="$OFF" '
+  /^\[/ { gsub(/^\[|\]$/, ""); printf "%s%s%s\n", acc, $0, off; next }
+  /^#/ || /^$/ { next }
+  { printf "  %s%-28s%s %s\n", bold, $1, off, $2 }
+' "$FILE"
+printf '\n%s\n' "${DIM}Plik: $FILE${OFF}"
+if [ -t 1 ]; then
+    printf '%s\n' "${DIM}Enter — zamknij${OFF}"
+    read -r _ || true
+fi

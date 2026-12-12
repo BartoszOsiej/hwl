@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# hwl-settings — centrum ustawien HWL OS (SUPER + ,)
+# Wszystko w jednym miejscu, w motywie HWL: motyw, tapeta, dzwiek, siec,
+# jasnosc, blokada, zrzuty, skroty, informacje, aktualizacje, sesja.
+set -euo pipefail
+
+THEMES_DIR="${HWL_THEMES_DIR:-/usr/share/hwl/themes}"
+WALL_DIR="${HWL_WALLPAPER_DIR:-/usr/share/backgrounds/hwl-os}"
+STATE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hwl"
+ACCENT="#00aaff"
+
+die() { printf 'hwl-settings: %s\n' "$*" >&2; exit 1; }
+command -v wofi >/dev/null 2>&1 || die "brak wofi (launcher ustawien)"
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send -a "HWL OS" "$1" "${2:-}" || true
+}
+
+pick() {
+    local prompt=$1; shift
+    printf '%s\n' "$@" | wofi --dmenu --prompt "$prompt" --width 560 --height 460 \
+        --cache-file /dev/null --no-actions 2>/dev/null || true
+}
+
+confirm() {
+    [ "$(pick "$1" "Tak" "Nie")" = "Tak" ]
+}
+
+set_wallpaper() {
+    local file=$1
+    [ -r "$file" ] || return 1
+    install -d "${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers"
+    local dst="${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/hwl-custom.jpg"
+    cp -f "$file" "$dst"
+    hyprctl hyprpaper wallpaper ",$dst" >/dev/null 2>&1 || true
+    printf '%s\n' "$dst" > "$STATE_DIR/wallpaper"
+    notify "Tapeta zmieniona" "$(basename "$file")"
+}
+
+menu_theme() {
+    local cur slug name choice
+    cur=$(hwl-theme current 2>/dev/null || echo blueprint)
+    local entries=()
+    for d in "$THEMES_DIR"/*/; do
+        [ -r "$d/theme.conf" ] || continue
+        slug=$(basename "$d")
+        name=$(sed -n 's/^NAME="\?\([^"]*\)"\?$/\1/p' "$d/theme.conf")
+        if [ "$slug" = "$cur" ]; then entries+=("* $name ($slug)"); else entries+=("  $name ($slug)"); fi
+    done
+    choice=$(pick "Motyw" "${entries[@]}")
+    [ -n "$choice" ] || return 0
+    slug=$(printf '%s' "$choice" | sed -n 's/.*(\([a-z0-9-]*\))$/\1/p')
+    [ -n "$slug" ] || return 0
+    hwl-theme set "$slug" >/dev/null && notify "Motyw: $slug" "Cały pulpit przerenderowany"
+}
+
+menu_wallpaper() {
+    local choice file
+    local entries=()
+    for d in "$THEMES_DIR"/*/; do
+        [ -r "$d/wallpaper.jpg" ] || continue
+        entries+=("$(basename "$d") · tapeta motywu")
+    done
+    for f in "$WALL_DIR"/*.jpg "$WALL_DIR"/*.png; do
+        [ -r "$f" ] || continue
+        entries+=("$(basename "$f") · systemowa")
+    done
+    choice=$(pick "Tapeta" "${entries[@]}")
+    [ -n "$choice" ] || return 0
+    case "$choice" in
+        *"· tapeta motywu") file="$THEMES_DIR/${choice%% *}/wallpaper.jpg" ;;
+        *) file="$WALL_DIR/${choice%% *}" ;;
+    esac
+    set_wallpaper "$file"
+}
+
+menu_brightness() {
+    local choice
+    choice=$(pick "Jasność" "20%" "40%" "60%" "80%" "100%")
+    [ -n "$choice" ] || return 0
+    brightnessctl set "$choice" >/dev/null 2>&1 || notify "Jasność" "brak sterowania jasnością (brightnessctl)"
+}
+
+menu_session() {
+    local choice
+    choice=$(pick "Sesja" "Zablokuj ekran" "Wyloguj" "Uruchom ponownie" "Wyłącz")
+    case "$choice" in
+        "Zablokuj ekran") hyprlock & ;;
+        "Wyloguj") confirm "Wylogować z sesji?" && hyprctl dispatch exit >/dev/null ;;
+        "Uruchom ponownie") confirm "Uruchomić ponownie?" && systemctl reboot ;;
+        "Wyłącz") confirm "Wyłączyć komputer?" && systemctl poweroff ;;
+    esac
+}
+
+menu_updates() {
+    confirm "Uruchomić aktualizacje systemu (pacman -Syu)?" || return 0
+    foot -a hwl-update -e sudo pacman -Syu
+}
+
+main_menu() {
+    local theme
+    theme=$(hwl-theme current 2>/dev/null || echo '?')
+    local entries=(
+        "Motyw · $theme"
+        "Tapeta"
+        "Dźwięk"
+        "Sieć"
+        "Jasność"
+        "Ekran blokady"
+        "Zrzut ekranu"
+        "Skróty klawiszowe"
+        "Informacje o systemie"
+        "Aktualizacje systemu"
+        "Sesja"
+    )
+    local choice
+    choice=$(pick "HWL OS" "${entries[@]}")
+    [ -n "$choice" ] || return 0
+    case "$choice" in
+        Motyw*) menu_theme ;;
+        Tapeta) menu_wallpaper ;;
+        Dźwięk) pavucontrol >/dev/null 2>&1 & ;;
+        Sieć) foot -a hwl-network -e nmtui ;;
+        Jasność) menu_brightness ;;
+        "Ekran blokady") hyprlock & ;;
+        "Zrzut ekranu") grim -g "$(slurp -d)" - | wl-copy && notify "Zrzut ekranu" "Skopiowany do schowka" ;;
+        "Skróty klawiszowe") foot -a hwl-keys -e hwl-keys ;;
+        "Informacje o systemie") foot -a hwl-info -e hwl-info ;;
+        "Aktualizacje systemu") menu_updates ;;
+        Sesja) menu_session ;;
+    esac
+}
+
+main_menu

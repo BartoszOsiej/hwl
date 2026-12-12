@@ -5,6 +5,8 @@ local mainMod  = "SUPER"
 local terminal = "foot"
 local menu     = "wofi --show drun --prompt Szukaj"
 local files    = "foot -e yazi"
+local settings = "hwl-settings"
+local keys     = "foot -a hwl-keys -e hwl-keys"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
@@ -86,6 +88,8 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit())
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd(settings))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(keys))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(files))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized" }))

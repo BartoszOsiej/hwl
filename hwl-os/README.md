@@ -104,10 +104,28 @@ Nowy motyw to katalog z `theme.conf` i tapeta — bez zmian w kodzie.
 bez pozostawionych tokenow, a `etc/skel` jest dokladnie wynikiem renderu
 motywu `blueprint` (brak rozjazdu miedzy dokumentacja, skel i motywem).
 
+### Ustawienia i skróty (własne, nie stockowe)
+
+`SUPER + ,` otwiera `hwl-settings` — centrum ustawień w motywie HWL, bez
+ustawień GNOME/KDE: motyw (lista z `hwl-theme`), tapeta, dźwięk, sieć (nmtui),
+jasność, blokada, zrzut ekranu, skróty, informacje o systemie, aktualizacje,
+sesja (blokada/wylogowanie/restart/wyłączenie z potwierdzeniem).
+`SUPER + /` otwiera `hwl-keys` — pełną mapę skrótów z `/usr/share/hwl/keys.txt`.
+
+| Element | Plik |
+|---|---|
+| Centrum ustawień | `mkosi.extra/usr/local/bin/hwl-settings` |
+| Mapa skrótów (okno) | `mkosi.extra/usr/local/bin/hwl-keys` + `usr/share/hwl/keys.txt` |
+| Raport o systemie | `mkosi.extra/usr/local/bin/hwl-info` |
+| Bindowanie | `hypr/hyprland.lua`: `comma` → ustawienia, `slash` → skróty |
+
+`check-rice.py` sprawdza, że każdy `hl.bind` z `hyprland.lua` ma odpowiednik
+w `keys.txt` — skrót nie może istnieć tylko w kodzie albo tylko w dokumentacji.
+
 **Weryfikacja:** `hwl-os/tools/check-rice.py` (uruchamiany w CI) sprawdza:
 `Hyprland --verify-config` na prawdziwym binarce (Hyprland 0.57.2 — wynik `config ok`),
 komplet glifów w `cmap` JetBrainsMono Nerd Font, brak kolorów poza paletą,
-istnienie plików tapety i ekranu blokady, obecność wymaganych pakietów w każdej linii,
+istnienie plików tapety i ekranu blokady, obecność wymaganych pakietów w każdej linii, zgodność skrótów z `keys.txt`,
 spójność `HWL.colors`/`kdeglobals`/`qt6ct` oraz konfigurację greetd.
 
 **Weryfikacja wizualna:** wykonana w QEMU (KVM, `-vga std`, llvmpipe): pasek,
