@@ -63,8 +63,8 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 | `hypr/hyprland.lua` | **Lua**: od Hyprlanda 0.57 `hyprland.conf` nie jest czytany. Gapy 4/12, zaokrąglenie 12, blur (6/3, xray, vibrancy), cienie, krzywe animacji, gesty swipe (3 palce), reguły warstw (blur pod waybarem i wofi), keybindy sesji/okien/mediów/zrzutów/schowka, `kb_layout=pl` |
 | `hypr/hyprlock.conf` | ekran blokady: tapeta z blur, zegar 96 px, data, akcent #00aaff, obsługa Caps Locka i błędnego hasła |
 | `hypr/hypridle.conf` | 4 min przygaszenie, 8 min blokada, 15 min suspend |
-| `hypr/hyprpaper.conf` | tapeta `/usr/share/backgrounds/hwl-os/default.jpg` |
-| `waybar/config` + `style.css` | pasek-wyspa (margin 8/12, radius 14, półprzezroczysty + blur), aktywne workspace jako akcentowe pille, ikony Nerd Font, moduły: launcher, workspace, okno, zegar, tray, audio, sieć, CPU, RAM, bateria, blokada |
+| `hypr/hyprpaper.conf` | tapeta motywu (`~/.local/share/wallpapers/hwl-<motyw>.jpg`); domyslnie `/usr/share/backgrounds/hwl-os/default.jpg` |
+| `waybar/config` + `style.css` | pasek jako linia rysunku technicznego: blok `HWL`, indeksy 01..05, zegar z rozstrzeleniem, telemetria; zero zaokraglen i cieni, jedna hairline pod paskiem |
 | `mako/config` | powiadomienia w palecie HWL, krytyczne bez timeoutu |
 | `wofi/style.css` | launcher z blur, akcentową ramką i podświetleniem wyboru |
 | `foot/foot.ini` | JetBrainsMono Nerd Font 11, padding 14×10, paleta zgodna z akcentem |
@@ -75,13 +75,45 @@ FOAL zbudowany i sprawdzony przez montowanie obrazu:
 | `/etc/greetd/config.toml` | ekran logowania: greetd + ReGreet pod cage, bez Qt |
 | `/usr/share/themes/HWL` | motyw GTK4 w palecie HWL — greeter i aplikacje GTK |
 
+### Motywy — `hwl-theme` (jedno zrodlo palety)
+
+Sesja nie jest zbiorem recznie strojonych plikow: kolory pochodza z jednego pliku
+motywu, a wszystkie komponenty sa z niego renderowane.
+
+| Element | Plik |
+|---|---|
+| Zrodlo prawdy | `mkosi.extra/usr/share/hwl/themes/<motyw>/theme.conf` (same kolory hex) |
+| Szablony | `mkosi.extra/usr/share/hwl/templates/*.in` (`{{ACCENT}}`, `{{BG_RGB}}`, ...) |
+| Render + przelaczanie | `mkosi.extra/usr/local/bin/hwl-theme` (bash, bez Pythona w obrazie) |
+| Tapeta per motyw | `themes/<motyw>/wallpaper.jpg` (generowana `tools/make-wallpaper.py --accent`) |
+
+`hwl-theme set <motyw>` renderuje: waybar, wofi, mako, hyprlock, hyprpaper,
+Hyprland (ramki), foot, GTK 3/4, schemat KDE (`~/.local/share/color-schemes`),
+kopiuje tapete, przeladowuje Hyprland/waybar (SIGUSR2)/mako i ustawia tapete
+w hyprpaperze. Bez restartu sesji i bez logowania ponownie.
+
+Motywy w obrazie:
+
+| Motyw | Akcent | Charakter |
+|---|---|---|
+| `blueprint` (domyslny) | `#00aaff` | chlodny blekit na grafitcie |
+| `ember` | `#ff8a3d` | cieply amber na grafitcie |
+
+Nowy motyw to katalog z `theme.conf` i tapeta — bez zmian w kodzie.
+`check-rice.py` pilnuje, ze kazdy motyw ma komplet kluczy, szablony renderuja sie
+bez pozostawionych tokenow, a `etc/skel` jest dokladnie wynikiem renderu
+motywu `blueprint` (brak rozjazdu miedzy dokumentacja, skel i motywem).
+
 **Weryfikacja:** `hwl-os/tools/check-rice.py` (uruchamiany w CI) sprawdza:
 `Hyprland --verify-config` na prawdziwym binarce (Hyprland 0.57.2 — wynik `config ok`),
 komplet glifów w `cmap` JetBrainsMono Nerd Font, brak kolorów poza paletą,
 istnienie plików tapety i ekranu blokady, obecność wymaganych pakietów w każdej linii,
 spójność `HWL.colors`/`kdeglobals`/`qt6ct` oraz konfigurację greetd.
 
-**Weryfikacja wizualna: NIEWYKONANA.** Sesji nie da się uruchomić w tym środowisku (brak DRM/seatu; backend headless Aquamarine kończy się `CBackend::create() failed`), więc wyglądu nie obejrzano. Sprawdzone: parsowanie konfiguracji przez sam Hyprland, glify, paleta, pakiety. Zrzut ekranu pulpitu i ekranu logowania to pierwsza rzecz do zrobienia na sprzęcie.
+**Weryfikacja wizualna:** wykonana w QEMU (KVM, `-vga std`, llvmpipe): pasek,
+tapeta, wofi, foot i przelaczanie motywow `blueprint`/`ember` na zywo.
+Ograniczenie: brak akceleracji GPU, wiec blur jest programowy, a `hyprlock` nie
+renderuje tapety (screencopy bez dmabuf) - na sprzetu z GPU do potwierdzenia.
 
 **Uwaga o rozmiarze:** po dodaniu rice obraz FOAL ma **2.10 GiB** (2 252 613 903 B) — o 100 MB ponad limit 2 GiB Release'a. Kolejny argument, że wydajemy netinstall ISO, nie obraz dysku.
 

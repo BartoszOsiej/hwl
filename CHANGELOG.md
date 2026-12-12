@@ -6,6 +6,14 @@ All notable changes to HWL OS are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `hwl-theme`: a theme system with one palette file per theme rendering every
+  surface of the session (waybar, wofi, mako, hyprlock, hyprpaper, Hyprland
+  borders, foot, GTK 3/4, KDE colour scheme) plus a generated wallpaper.
+  Ships `blueprint` (default, `#00aaff`) and `ember` (`#ff8a3d`); switching is
+  `hwl-theme set ember` with no session restart. `check-rice.py` validates theme
+  keys, template rendering and that `etc/skel` equals the rendered `blueprint`.
+
 ### Fixed
 - waybar crash loop with `"format": "{id:02}"` for workspaces (waybar requires a
   numeric argument, aborted with `format specifier requires numeric argument`),

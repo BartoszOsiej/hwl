@@ -24,6 +24,11 @@ SURFACE = (20, 23, 29)
 ACCENT = (0, 170, 255)
 TEXT = (230, 230, 230)
 
+
+def hex_to_rgb(value: str) -> tuple[int, int, int]:
+    v = value.lstrip("#")
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
+
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUT = HERE.parent / "mkosi.extra/usr/share/backgrounds/hwl-os/default.jpg"
 
@@ -140,7 +145,10 @@ def main() -> int:
     ap.add_argument("-o", "--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--width", type=int, default=2560)
     ap.add_argument("--height", type=int, default=1440)
+    ap.add_argument("--accent", default="#00aaff", help="kolor akcentu, np. #ff8a3d")
     args = ap.parse_args()
+    global ACCENT
+    ACCENT = hex_to_rgb(args.accent)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     build(args.width, args.height).save(args.out, quality=92, optimize=True)
     print(f"OK {args.out} ({args.out.stat().st_size // 1024} KiB)")

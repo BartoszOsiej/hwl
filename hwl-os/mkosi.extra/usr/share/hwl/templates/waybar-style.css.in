@@ -1,0 +1,143 @@
+/* ============================================================
+   HWL OS — pasek (waybar) · blueprint
+   Tlo #{{BG}} · akcent #{{ACCENT}} · tekst #{{TEXT}}
+   Zalozenia: pasek jest linijka rysunku technicznego, nie wyspa:
+   zero zaokraglen, zero cieni, jedna hairline pod spodem, indeksy 01..05.
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: #{{BG}};
+    border-bottom: 1px solid rgba({{ACCENT_RGB}}, 0.18);
+    color: #{{TEXT_DIM}};
+}
+
+window#waybar > box {
+    padding: 0 10px;
+}
+
+/* ── znak systemu ──────────────────────────────────────── */
+
+#custom-hwl {
+    color: #{{BG}};
+    background: #{{ACCENT}};
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 0 10px;
+    margin: 0 10px 0 0;
+}
+
+#custom-hwl:hover {
+    background: #{{ACCENT_BRIGHT}};
+}
+
+/* ── obszary robocze jako indeksy ──────────────────────── */
+
+#workspaces {
+    padding: 0;
+}
+
+#workspaces button {
+    min-width: 30px;
+    padding: 0 6px;
+    color: #4b5263;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    transition: color 100ms linear, border-color 100ms linear;
+}
+
+#workspaces button:hover {
+    color: #{{TEXT}};
+    background: rgba({{ACCENT_RGB}}, 0.06);
+}
+
+#workspaces button.active {
+    color: #{{ACCENT}};
+    border-bottom: 2px solid #{{ACCENT}};
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    color: #{{ERROR}};
+    border-bottom-color: #{{ERROR}};
+}
+
+#window {
+    color: #{{TEXT_MUTED}};
+    padding: 0 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+/* ── zegar ─────────────────────────────────────────────── */
+
+#clock {
+    color: #{{TEXT}};
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    padding: 0 10px;
+}
+
+/* ── telemetria ────────────────────────────────────────── */
+
+#tray,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#custom-lock {
+    padding: 0 10px;
+    color: #{{TEXT_DIM}};
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#tray {
+    padding: 0 8px;
+    border-left: none;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover,
+#battery:hover,
+#custom-lock:hover {
+    color: #{{ACCENT}};
+    background: rgba({{ACCENT_RGB}}, 0.07);
+}
+
+#custom-lock {
+    color: #{{TEXT_MUTED}};
+    padding-right: 12px;
+}
+
+#battery.warning { color: #{{WARN}}; }
+#battery.critical { color: #{{ERROR}}; }
+#network.disconnected { color: #{{ERROR}}; }
+
+tooltip {
+    background: #{{SURFACE}};
+    border: 1px solid rgba({{ACCENT_RGB}}, 0.35);
+    border-radius: 2px;
+}
+
+tooltip label {
+    color: #{{TEXT}};
+    padding: 6px;
+    font-size: 11px;
+}

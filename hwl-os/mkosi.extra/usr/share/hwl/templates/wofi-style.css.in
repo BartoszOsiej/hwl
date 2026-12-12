@@ -1,0 +1,67 @@
+/* HWL OS — launcher (wofi) · blueprint */
+
+window {
+    margin: 0;
+    padding: 0;
+    background-color: #{{BG}};
+    border: 1px solid rgba({{ACCENT_RGB}}, 0.35);
+    border-radius: 2px;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+#outer-box {
+    margin: 0;
+    padding: 14px;
+}
+
+#input {
+    margin: 0 0 12px 0;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid rgba({{ACCENT_RGB}}, 0.45);
+    border-radius: 0;
+    background-color: transparent;
+    color: #{{WHITE}};
+    caret-color: #{{ACCENT}};
+    letter-spacing: 0.6px;
+}
+
+#input:focus {
+    border-bottom: 1px solid #{{ACCENT}};
+}
+
+#scroll {
+    margin: 0;
+}
+
+#entry {
+    padding: 8px 10px;
+    margin: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+}
+
+#entry:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+#entry:selected {
+    background-color: rgba({{ACCENT_RGB}}, 0.10);
+    border-left: 2px solid #{{ACCENT}};
+}
+
+#text {
+    margin-left: 10px;
+    color: #{{TEXT_SOFT}};
+    letter-spacing: 0.2px;
+}
+
+#entry:selected #text {
+    color: #{{WHITE}};
+}
+
+#img {
+    margin-right: 8px;
+}

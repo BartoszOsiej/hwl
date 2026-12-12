@@ -1,0 +1,11 @@
+# HWL OS — tapeta pulpitu (hyprpaper 0.8+: bloki wallpaper { }, stara skladnia
+# "wallpaper = MONITOR, sciezka" jest ignorowana: "Monitor X has no target")
+# Pusty monitor = fallback dla kazdego wyjscia (Virtual-1, eDP-1, HDMI-A-1...)
+wallpaper {
+    monitor =
+    path = {{WALLPAPER}}
+    fit_mode = cover
+}
+
+splash = false
+ipc = on

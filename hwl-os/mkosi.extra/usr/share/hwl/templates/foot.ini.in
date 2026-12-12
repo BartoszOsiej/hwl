@@ -1,0 +1,33 @@
+# HWL OS — domyślny terminal (foot)
+
+[main]
+font=JetBrainsMono Nerd Font:size=11
+pad=14x10
+dpi-aware=yes
+
+[colors-dark]
+alpha=0.96
+background={{BG}}
+foreground={{TEXT}}
+regular0={{SURFACE_ALT}}
+regular1={{ERROR}}
+regular2={{OK}}
+regular3={{WARN}}
+regular4={{ACCENT}}
+regular5=c792ea
+regular6=8be9fd
+regular7={{TEXT_SOFT}}
+bright0=4b5263
+bright1=ff6e6e
+bright2=69ff94
+bright3=ffd479
+bright4={{ACCENT_BRIGHT}}
+bright5=d6a5ff
+bright6=a4f0ff
+bright7={{WHITE}}
+cursor={{ACCENT}} {{TEXT}}
+
+
+[key-bindings]
+clipboard-copy=Control+Shift+c XF86Copy
+clipboard-paste=Control+Shift+v XF86Paste

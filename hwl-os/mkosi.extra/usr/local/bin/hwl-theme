@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# hwl-theme — motywy HWL OS (jak w Omarchy: jedna paleta rzadzi calym pulpitem)
+#
+# Uzycie:
+#   hwl-theme                # pokaz aktualny motyw
+#   hwl-theme list           # lista motywow
+#   hwl-theme set <nazwa>    # przelacz motyw (waybar, wofi, mako, hyprlock,
+#                            # foot, GTK, Hyprland, KDE, tapeta)
+#
+# Zrodlo prawdy: /usr/share/hwl/themes/<nazwa>/theme.conf (same kolory hex).
+# Render: szablony /usr/share/hwl/templates/*.in -> ~/.config/...
+set -euo pipefail
+
+THEMES_DIR="${HWL_THEMES_DIR:-/usr/share/hwl/themes}"
+TPL_DIR="${HWL_TEMPLATES_DIR:-/usr/share/hwl/templates}"
+STATE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hwl"
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+die() { printf 'hwl-theme: %s\n' "$*" >&2; exit 1; }
+
+current_slug() {
+    [ -r "$STATE_DIR/theme" ] && head -n1 "$STATE_DIR/theme" || printf 'blueprint\n'
+}
+
+load_theme() {
+    local slug=$1 file="$THEMES_DIR/$1/theme.conf"
+    [ -r "$file" ] || die "nie znam motywu: $slug"
+    BG=; SURFACE=; SURFACE_ALT=; TEXT=; TEXT_DIM=; TEXT_SOFT=; TEXT_MUTED=; BORDER=
+    ERROR=; WARN=; OK=; WHITE=; NAME=; DESC=; ACCENT=; ACCENT_DIM=; ACCENT_BRIGHT=; DESKTOP=
+    # shellcheck disable=SC1090
+    . "$file"
+    [ -n "${ACCENT:-}" ] || die "motyw $slug nie ma ACCENT"
+    ACCENT_RGB="$(rgb "$ACCENT")"
+    ACCENT_RGB_N="$(rgbn "$ACCENT")"
+    ACCENT_BRIGHT_RGB_N="$(rgbn "$ACCENT_BRIGHT")"
+    ACCENT_DIM_RGB_N="$(rgbn "$ACCENT_DIM")"
+    BG_RGB="$(rgb "$BG")";            BG_RGB_N="$(rgbn "$BG")"
+    SURFACE_RGB="$(rgb "$SURFACE")";  SURFACE_RGB_N="$(rgbn "$SURFACE")"
+    SURFACE_ALT_RGB_N="$(rgbn "$SURFACE_ALT")"
+    TEXT_RGB="$(rgb "$TEXT")";        TEXT_RGB_N="$(rgbn "$TEXT")"
+    TEXT_DIM_RGB_N="$(rgbn "$TEXT_DIM")"
+    TEXT_SOFT_RGB_N="$(rgbn "$TEXT_SOFT")"
+    TEXT_MUTED_RGB_N="$(rgbn "$TEXT_MUTED")"
+    BORDER_RGB="$(rgb "$BORDER")";    BORDER_RGB_N="$(rgbn "$BORDER")"
+    ERROR_RGB_N="$(rgbn "$ERROR")"
+    WARN_RGB_N="$(rgbn "$WARN")"
+    OK_RGB_N="$(rgbn "$OK")"
+    WALLPAPER="$DATA_DIR/wallpapers/hwl-$slug.jpg"
+}
+
+rgb()  { printf '%d, %d, %d' "0x${1:0:2}" "0x${1:2:2}" "0x${1:4:2}"; }
+rgbn() { printf '%d,%d,%d' "0x${1:0:2}" "0x${1:2:2}" "0x${1:4:2}"; }
+
+render() {
+    local src=$1 dst=$2 content
+    [ -r "$src" ] || die "brak szablonu: $src"
+    content=$(<"$src")
+    local var
+    for var in BG BG_RGB BG_RGB_N SURFACE SURFACE_RGB SURFACE_RGB_N SURFACE_ALT SURFACE_ALT_RGB_N TEXT TEXT_RGB TEXT_RGB_N \
+               TEXT_DIM TEXT_DIM_RGB_N TEXT_SOFT TEXT_SOFT_RGB_N TEXT_MUTED TEXT_MUTED_RGB_N \
+               BORDER BORDER_RGB BORDER_RGB_N ACCENT ACCENT_RGB ACCENT_RGB_N ACCENT_DIM \
+               ACCENT_DIM_RGB_N ACCENT_BRIGHT ACCENT_BRIGHT_RGB_N ERROR ERROR_RGB_N \
+               WARN WARN_RGB_N OK OK_RGB_N WHITE NAME WALLPAPER; do
+        content=${content//"{{$var}}"/${!var:-}}
+    done
+    printf '%s\n' "$content" > "$dst"
+}
+
+cmd_list() {
+    local cur slug name desc
+    cur=$(current_slug)
+    for d in "$THEMES_DIR"/*/; do
+        [ -r "$d/theme.conf" ] || continue
+        slug=$(basename "$d")
+        name=$(sed -n 's/^NAME="\{0,1\}\(.*\)"\{0,1\}$/\1/p' "$d/theme.conf")
+        desc=$(sed -n 's/^DESC="\{0,1\}\(.*\)"\{0,1\}$/\1/p' "$d/theme.conf")
+        if [ "$slug" = "$cur" ]; then mark='*'; else mark=' '; fi
+        printf '%s %-10s %-18s %s\n' "$mark" "$slug" "$name" "$desc"
+    done
+}
+
+cmd_set() {
+    local slug=${1:-}
+    [ -n "$slug" ] || die "uzycie: hwl-theme set <nazwa>  (lista: hwl-theme list)"
+    load_theme "$slug"
+
+    install -d "$CONF_DIR/waybar" "$CONF_DIR/wofi" "$CONF_DIR/mako" "$CONF_DIR/hypr" \
+               "$CONF_DIR/foot" "$CONF_DIR/gtk-3.0" "$CONF_DIR/gtk-4.0" "$STATE_DIR" \
+               "$DATA_DIR/wallpapers" "$DATA_DIR/color-schemes"
+    install -d "$(dirname "$WALLPAPER")"
+
+    # tapeta motywu: gotowa grafika z paczki albo domyslna
+    if [ -r "$THEMES_DIR/$slug/wallpaper.jpg" ]; then
+        cp -f "$THEMES_DIR/$slug/wallpaper.jpg" "$WALLPAPER"
+    else
+        cp -f /usr/share/backgrounds/hwl-os/default.jpg "$WALLPAPER"
+    fi
+
+    render "$TPL_DIR/waybar-style.css.in"   "$CONF_DIR/waybar/style.css"
+    render "$TPL_DIR/wofi-style.css.in"     "$CONF_DIR/wofi/style.css"
+    render "$TPL_DIR/mako-config.in"        "$CONF_DIR/mako/config"
+    render "$TPL_DIR/hyprlock.conf.in"      "$CONF_DIR/hypr/hyprlock.conf"
+    render "$TPL_DIR/hyprpaper.conf.in"     "$CONF_DIR/hypr/hyprpaper.conf"
+    render "$TPL_DIR/hyprland.lua.in"       "$CONF_DIR/hypr/hyprland.lua"
+    render "$TPL_DIR/foot.ini.in"           "$CONF_DIR/foot/foot.ini"
+    render "$TPL_DIR/gtk-3.0.css.in"        "$CONF_DIR/gtk-3.0/gtk.css"
+    render "$TPL_DIR/gtk-4.0.css.in"        "$CONF_DIR/gtk-4.0/gtk.css"
+    render "$TPL_DIR/HWL.colors.in"         "$DATA_DIR/color-schemes/$NAME.colors"
+
+    printf '%s\n' "$slug" > "$STATE_DIR/theme"
+
+    # KDE: schemat kolorow, jesli Plasma jest zainstalowana
+    if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+        plasma-apply-colorscheme "$NAME" >/dev/null 2>&1 || true
+    fi
+
+    # przeładowanie sesji (bez bledow, gdy dany komponent nie dziala)
+    if command -v hyprctl >/dev/null 2>&1; then
+        hyprctl reload >/dev/null 2>&1 || true
+        hyprctl hyprpaper wallpaper ",$WALLPAPER" >/dev/null 2>&1 || true
+    fi
+    # waybar/mako przeładowuja CSS w miejscu (SIGUSR2 / makoctl), bez restartu
+    pkill -USR2 -x waybar >/dev/null 2>&1 || true
+    command -v makoctl >/dev/null 2>&1 && makoctl reload >/dev/null 2>&1 || true
+
+    printf 'motyw: %s (%s)\n' "$NAME" "$slug"
+    printf 'tapeta: %s\n' "$WALLPAPER"
+}
+
+case "${1:-show}" in
+    list) cmd_list ;;
+    set)  shift; cmd_set "${1:-}" ;;
+    current|show) printf '%s\n' "$(current_slug)" ;;
+    -h|--help|help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' ;;
+    *) die "nieznana komenda: $1 (uzyj: list, set <nazwa>, current)" ;;
+esac

@@ -266,6 +266,102 @@ def check_greetd() -> None:
         warnings.append("greetd: brak regreet.toml (domyslne tlo i font)")
 
 
+def check_theme_system() -> None:
+    """Motywy: kazdy motyw kompletny, szablony renderuja sie, skel = blueprint."""
+    themes = HWL / "mkosi.extra/usr/share/hwl/themes"
+    tpl = HWL / "mkosi.extra/usr/share/hwl/templates"
+    script = HWL / "mkosi.extra/usr/local/bin/hwl-theme"
+    if not script.exists():
+        errors.append("motywy: brak /usr/local/bin/hwl-theme")
+        return
+    if not os.access(script, os.X_OK):
+        errors.append("motywy: hwl-theme nie jest wykonywalny")
+    if not themes.is_dir() or not any(themes.iterdir()):
+        errors.append("motywy: brak /usr/share/hwl/themes")
+        return
+    required = {"BG", "SURFACE", "TEXT", "TEXT_DIM", "BORDER", "ACCENT", "ACCENT_DIM",
+                "ACCENT_BRIGHT", "NAME", "DESC"}
+    slugs = []
+    for d in sorted(themes.iterdir()):
+        if not d.is_dir():
+            continue
+        slugs.append(d.name)
+        conf = d / "theme.conf"
+        if not conf.exists():
+            errors.append(f"motywy: {d.name} bez theme.conf")
+            continue
+        keys = {}
+        for line in conf.read_text(encoding="utf-8").splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                keys[k.strip()] = v.strip().strip('"')
+        missing = required - keys.keys()
+        if missing:
+            errors.append(f"motywy: {d.name} nie ma kluczy {sorted(missing)}")
+        for k, v in keys.items():
+            if k in {"ACCENT", "ACCENT_DIM", "ACCENT_BRIGHT", "BG", "SURFACE", "TEXT",
+                     "TEXT_DIM", "BORDER"} and not re.fullmatch(r"[0-9a-fA-F]{6}", v):
+                errors.append(f"motywy: {d.name} {k}={v} nie jest kolorem hex")
+        if not (d / "wallpaper.jpg").exists():
+            warnings.append(f"motywy: {d.name} bez wlasnej tapety")
+    if "blueprint" not in slugs:
+        errors.append("motywy: brak motywu domyslnego blueprint")
+
+    known = {"BG", "BG_RGB", "BG_RGB_N", "SURFACE", "SURFACE_RGB", "SURFACE_RGB_N",
+             "SURFACE_ALT", "SURFACE_ALT_RGB_N", "TEXT", "TEXT_RGB", "TEXT_RGB_N",
+             "TEXT_DIM", "TEXT_DIM_RGB_N", "TEXT_SOFT", "TEXT_SOFT_RGB_N",
+             "TEXT_MUTED", "TEXT_MUTED_RGB_N", "BORDER", "BORDER_RGB", "BORDER_RGB_N",
+             "ACCENT", "ACCENT_RGB", "ACCENT_RGB_N", "ACCENT_DIM", "ACCENT_DIM_RGB_N",
+             "ACCENT_BRIGHT", "ACCENT_BRIGHT_RGB_N", "ERROR", "ERROR_RGB_N", "WARN",
+             "WARN_RGB_N", "OK", "OK_RGB_N", "WHITE", "NAME", "WALLPAPER"}
+    for f in sorted(tpl.glob("*.in")):
+        for tok in set(re.findall(r"\{\{([A-Z_]+)\}\}", f.read_text(encoding="utf-8"))):
+            if tok not in known:
+                errors.append(f"szablon {f.name}: nieznany token {{{{{tok}}}}}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, HWL_THEMES_DIR=str(themes), HWL_TEMPLATES_DIR=str(tpl),
+                   XDG_CONFIG_HOME=tmp, XDG_DATA_HOME=os.path.join(tmp, "data"))
+        for slug in ("blueprint", "ember"):
+            r = subprocess.run(["bash", str(script), "set", slug], env=env,
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                errors.append(f"motywy: set {slug} nie dziala: {r.stderr.strip()[:120]}")
+                continue
+            for f in Path(tmp).rglob("*"):
+                if f.is_file() and f.suffix in {".css", ".conf", ".ini", ".lua", ".colors"}:
+                    if "{{" in f.read_text(encoding="utf-8", errors="replace"):
+                        errors.append(f"motywy: {slug} zostawia tokeny w {f.name}")
+        # skel musi byc wynikiem renderu blueprintu (jedno zrodlo prawdy)
+        env["XDG_CONFIG_HOME"] = os.path.join(tmp, "skel")
+        subprocess.run(["bash", str(script), "set", "blueprint"], env=env,
+                       capture_output=True, text=True)
+        pairs = {
+            "waybar/style.css": "waybar-style.css.in",
+            "wofi/style.css": "wofi-style.css.in",
+            "mako/config": "mako-config.in",
+            "hypr/hyprlock.conf": "hyprlock.conf.in",
+            "hypr/hyprpaper.conf": "hyprpaper.conf.in",
+            "hypr/hyprland.lua": "hyprland.lua.in",
+            "foot/foot.ini": "foot.ini.in",
+            "gtk-3.0/gtk.css": "gtk-3.0.css.in",
+            "gtk-4.0/gtk.css": "gtk-4.0.css.in",
+        }
+        for rel in pairs:
+            rendered = Path(tmp, "skel", rel)
+            shipped = SKEL / ".config" / rel
+            if not rendered.exists() or not shipped.exists():
+                errors.append(f"motywy: brak {rel} w renderze albo w skel")
+                continue
+            a = rendered.read_text(encoding="utf-8").rstrip()
+            # skel wskazuje systemowa tapete domyslna, render - plik motywu w ~
+            a = a.replace(os.path.join(tmp, "data/wallpapers/hwl-blueprint.jpg"),
+                          "/usr/share/backgrounds/hwl-os/default.jpg")
+            b = shipped.read_text(encoding="utf-8").rstrip()
+            if a != b:
+                errors.append(f"motywy: skel/{rel} rozjezdza sie z motywem blueprint")
+
+
 def main() -> int:
     check_hyprland()
     check_palette()
@@ -275,13 +371,14 @@ def main() -> int:
     check_packages()
     check_gtk()
     check_greetd()
+    check_theme_system()
     for w in warnings:
         print(f"WARN {w}")
     if errors:
         for e in errors:
             print(f"FAIL {e}")
         return 1
-    print("OK rice: Hyprland, paleta, glify, motywy KDE/Qt/GTK, pakiety")
+    print("OK rice: Hyprland, paleta, glify, motywy KDE/Qt/GTK, system motywow, pakiety")
     return 0
 
 

@@ -1,0 +1,14 @@
+/* HWL OS — paleta wspolna z Hyprlandem i Plasmą */
+@define-color theme_bg_color #{{BG}};
+@define-color theme_fg_color #{{TEXT}};
+@define-color theme_base_color #{{SURFACE}};
+@define-color theme_text_color #{{TEXT}};
+@define-color theme_selected_bg_color #{{ACCENT}};
+@define-color theme_selected_fg_color #{{BG}};
+@define-color insensitive_bg_color #0f1116;
+@define-color insensitive_fg_color #{{TEXT_DIM}};
+@define-color borders #23262e;
+@define-color warning_color #{{WARN}};
+@define-color error_color #{{ERROR}};
+@define-color success_color #{{OK}};
+@define-color link_color #{{ACCENT}};

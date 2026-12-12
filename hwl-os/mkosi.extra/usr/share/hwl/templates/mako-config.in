@@ -1,0 +1,27 @@
+# HWL OS — powiadomienia (mako) · blueprint
+
+font=JetBrainsMono Nerd Font 10
+background-color=#{{BG}}
+text-color=#{{TEXT}}
+border-color=#{{ACCENT}}
+border-size=1
+border-radius=2
+padding=12
+margin=14
+width=340
+height=140
+max-visible=4
+anchor=top-right
+layer=overlay
+default-timeout=6000
+ignore-timeout=0
+progress-color=over rgba({{ACCENT_RGB}}, 0.25)
+icons=1
+max-icon-size=24
+
+[urgency=critical]
+border-color=#{{ERROR}}
+default-timeout=0
+
+[app-name="Spotify"]
+border-color=#1db954

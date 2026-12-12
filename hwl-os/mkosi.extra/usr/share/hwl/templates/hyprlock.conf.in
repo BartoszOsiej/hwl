@@ -1,0 +1,86 @@
+# HWL OS — ekran blokady (hyprlock) · blueprint
+# Tapeta rozmyta, jeden akcent, cienka linia pod zegarem, pole hasla jako podkreslenie.
+
+background {
+    monitor =
+    path = {{WALLPAPER}}
+    blur_passes = 2
+    blur_size = 8
+    noise = 0.03
+    contrast = 0.85
+    brightness = 0.45
+    vibrancy = 0.08
+    color = rgba({{BG_RGB}}, 0.78)
+}
+
+# znak systemu nad zegarem
+label {
+    monitor =
+    text = H W L  ·  H A R T W E L L  L A B S
+    color = rgba({{ACCENT_RGB}}, 0.9)
+    font_size = 12
+    font_family = JetBrainsMono Nerd Font
+    position = 0, 132
+    halign = center
+    valign = center
+}
+
+# zegar
+label {
+    monitor =
+    text = $TIME
+    color = rgb(255, 255, 255)
+    font_size = 88
+    font_family = JetBrainsMono Nerd Font
+    position = 0, 50
+    halign = center
+    valign = center
+}
+
+# linia pod zegarem
+shape {
+    monitor =
+    size = 220, 2
+    color = rgba({{ACCENT_RGB}}, 0.75)
+    position = 0, -18
+    halign = center
+    valign = center
+}
+
+# data
+label {
+    monitor =
+    text = cmd[update:60000] date +"%A, %d %B"
+    color = rgba(155, 163, 175, 0.95)
+    font_size = 13
+    font_family = JetBrainsMono Nerd Font
+    position = 0, -48
+    halign = center
+    valign = center
+}
+
+# pole hasla: cienkie podkreslenie zamiast pudelka
+input-field {
+    monitor =
+    size = 260, 34
+    outline_thickness = 2
+    dots_size = 0.18
+    dots_spacing = 0.32
+    dots_center = true
+    dots_rounding = -1
+    outer_color = rgba({{ACCENT_RGB}}, 0.9)
+    inner_color = rgba({{BG_RGB}}, 0.55)
+    font_color = rgb({{TEXT_RGB}})
+    font_family = JetBrainsMono Nerd Font
+    fade_on_empty = false
+    rounding = 1
+    placeholder_text = <i>haslo</i>
+    hide_input = false
+    check_color = rgba({{ACCENT_RGB}}, 0.9)
+    fail_color = rgba(255, 85, 85, 0.95)
+    fail_text = <i>$FAIL <b>($ATTEMPTS)</b></i>
+    capslock_color = rgba(255, 180, 84, 0.95)
+    position = 0, -120
+    halign = center
+    valign = center
+}
